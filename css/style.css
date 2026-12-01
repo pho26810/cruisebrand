@@ -73,8 +73,8 @@
     width: 100%;
     transform-origin: calc(679 / 1920 * 100%) calc(38 / 1000 * 100%); /* 以太陽中心旋轉（設計稿 679, 38） */
     animation:
-        hero-light-glow 1.6s ease-in-out infinite alternate, /* 明暗：和稜鏡同節奏（亮→暗 1.6 秒，來回 3.2 秒） */
-        hero-light-sway 7s ease-in-out infinite alternate; /* 光芒擺動（速度不同，兩種效果交錯） */
+        hero-light-glow 1.6s ease-in-out infinite alternate,
+        /* 明暗：和稜鏡同節奏（亮→暗 1.6 秒，來回 3.2 秒） */ hero-light-sway 7s ease-in-out infinite alternate; /* 光芒擺動（速度不同，兩種效果交錯） */
 }
 
 /* 陽光明暗：透明度 35% ↔ 100% */
@@ -183,7 +183,6 @@
     }
 }
 
-
 /*-----------------------------------------------
     標題
 -----------------------------------------------*/
@@ -196,9 +195,9 @@
 
 @media (max-width: 768px) {
     .hero-title {
-        left: calc(31 / 450 * 100cqw);
-        top: calc(84 / 450 * 100cqw);
-        width: calc(394 / 450 * 100cqw);
+        left: calc(7 / 450 * 100cqw);
+        top: calc(46 / 450 * 100cqw);
+        width: calc(434 / 450 * 100cqw);
     }
 }
 
@@ -207,16 +206,16 @@
 -----------------------------------------------*/
 
 .hero-subtitle {
-    left: calc(1288 / 1920 * 100cqw);
-    top: calc(615 / 1920 * 100cqw);
-    width: calc(455 / 1920 * 100cqw);
+    left: calc(1345 / 1920 * 100cqw);
+    top: calc(680 / 1920 * 100cqw);
+    width: calc(340 / 1920 * 100cqw);
 }
 
 @media (max-width: 768px) {
     .hero-subtitle {
-        left: calc(38 / 450 * 100cqw);
-        top: calc(445 / 450 * 100cqw);
-        width: calc(372 / 450 * 100cqw);
+        left: calc(102 / 450 * 100cqw);
+        top: calc(511 / 450 * 100cqw);
+        width: calc(256 / 450 * 100cqw);
     }
 }
 
@@ -243,6 +242,8 @@
     justify-content: center;
     background: url("../images/laurel01.png") center / contain no-repeat;
     color: #fff;
+    font-family: "Noto Serif TC", serif; /* 桂冠文字改用思源明體 */
+    font-weight: 700; /* base.css 的 Google Fonts 網址要有載入 700 才會生效 */
     font-size: calc(14 / 1920 * 100cqw);
     line-height: 1.25;
     text-align: center;
@@ -300,7 +301,6 @@
         transform: scale(1.1);
     }
 }
-
 
 /*-----------------------------------------------
     稜鏡光

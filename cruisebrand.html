@@ -8,26 +8,13 @@
         <title>全球遊輪品牌專頁｜百威旅遊</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta
-            name="keywords"
-            runat="server"
-            content="這裡設定關鍵字1,關鍵字2,可多組"
-        />
-        <meta
-            name="description"
-            content="百威旅遊，遊輪，日不落航線。專業團隊 操盤遊輪大小事！"
-        />
-        <meta
-            property="og:url"
-            content="https://<%=p_server_name %>/action/設定您的專頁網址"
-        />
+        <meta name="keywords" runat="server" content="這裡設定關鍵字1,關鍵字2,可多組" />
+        <meta name="description" content="百威旅遊，遊輪，日不落航線。專業團隊 操盤遊輪大小事！" />
+        <meta property="og:url" content="https://<%=p_server_name %>/action/設定您的專頁網址" />
         <meta property="og:type" content="website" />
         <meta property="og:title" content="全球遊輪品牌專頁｜百威旅遊" />
         <meta property="og:description" content="百威旅遊，遊輪，日不落航線。專業團隊 操盤遊輪大小事！" />
-        <meta
-            property="og:image"
-            content="https://<%=p_server_name %>/action/設定FB縮圖片網址"
-        />
+        <meta property="og:image" content="https://<%=p_server_name %>/action/設定FB縮圖片網址" />
         <!-- ↓↓↓ 其他需要引用的CSS和JS可以放這裡或是最後面，記得注意先後順序 ↓↓↓ -->
         <link rel="stylesheet" href="css/base.css" type="text/css" />
         <link rel="stylesheet" href="css/default.css" type="text/css" />
@@ -35,7 +22,6 @@
 
         <!-- /public裡有共用CSS和JS可以使用，如果需要其他版本可以放在自己資料夾內或使用cdn -->
         <!-- jquery的JS請勿再重複引用，引免造成版本錯誤!! -->
-
     </head>
 
     <body class="<%=bodyclass%>">
@@ -47,7 +33,8 @@
                 <div class="hero-kv">
                     <picture>
                         <source media="(max-width: 768px)" srcset="images/kv-m.png" />
-                        <img class="hero-img hero-kv-img"
+                        <img
+                            class="hero-img hero-kv-img"
                             src="images/kv.jpg"
                             fetchpriority="high"
                             alt="公主遊輪、意鉑遊輪、MSC 地中海郵輪、皇家加勒比遊輪及維京遊輪航行於海上"
@@ -68,7 +55,7 @@
 
                 <h1 class="hero-title" id="hero-title">
                     <picture>
-                        <source media="(max-width: 768px)" srcset="images/h1-m_2x.png" />
+                        <source media="(max-width: 768px)" srcset="images/h1-m_3x.png" />
                         <img class="hero-img" src="images/h1_2x.png" alt="百威旅遊｜遊輪，日不落航線" />
                     </picture>
                 </h1>
@@ -124,32 +111,31 @@
             <div id="hero-end"></div>
             <!-- ========== /Banner ========== -->
 
-        <!--以下開始放置網頁內容，如有BBC不要露出的項目，請於該項目添加上class值「.no_bbc」，BBC就會隱藏-->
+            <!--以下開始放置網頁內容，如有BBC不要露出的項目，請於該項目添加上class值「.no_bbc」，BBC就會隱藏-->
 
-        <div mgrup="TWC03MZG01">
-            行程名稱：<span data-column="GRUP_SNM"></span><br />
-            行程亮點：<span data-column="GRUP_POINT"></span><br />
-            優惠活動：<span data-column="GRUP_DISCOUNT"></span><br />
-            出發日期：<span data-column="GRUP_DT"></span><br />
-            $售價：<span data-column="GRUP_PRICE"></span>起<br />
-            IMG圖片：
-            <div data-column="GRUP_IMG"><img src="" /></div>
-            <br />
-            <a href="#" data-column="GRUP_LINK">查看行程介紹</a>
-        </div>
+            <div mgrup="TWC03MZG01">
+                行程名稱：<span data-column="GRUP_SNM"></span><br />
+                行程亮點：<span data-column="GRUP_POINT"></span><br />
+                優惠活動：<span data-column="GRUP_DISCOUNT"></span><br />
+                出發日期：<span data-column="GRUP_DT"></span><br />
+                $售價：<span data-column="GRUP_PRICE"></span>起<br />
+                IMG圖片：
+                <div data-column="GRUP_IMG"><img src="" /></div>
+                <br />
+                <a href="#" data-column="GRUP_LINK">查看行程介紹</a>
+            </div>
 
-        <div grup="OSA05170124Q" mgrup="TWC03MZG01">
-            行程名稱：<span data-column="GRUP_SNM"></span><br />
-            行程亮點：<span data-column="GRUP_POINT"></span><br />
-            優惠活動：<span data-column="GRUP_DISCOUNT"></span><br />
-            出發日期：<span data-column="GRUP_DT"></span><br />
-            $售價：<span data-column="GRUP_PRICE"></span><br />
-            IMG圖片：
-            <div data-column="GRUP_IMG"><img src="" /></div>
-            <br />
-            <a href="#" data-column="GRUP_LINK">查看行程介紹</a>
-        </div>
-
+            <div grup="OSA05170124Q" mgrup="TWC03MZG01">
+                行程名稱：<span data-column="GRUP_SNM"></span><br />
+                行程亮點：<span data-column="GRUP_POINT"></span><br />
+                優惠活動：<span data-column="GRUP_DISCOUNT"></span><br />
+                出發日期：<span data-column="GRUP_DT"></span><br />
+                $售價：<span data-column="GRUP_PRICE"></span><br />
+                IMG圖片：
+                <div data-column="GRUP_IMG"><img src="" /></div>
+                <br />
+                <a href="#" data-column="GRUP_LINK">查看行程介紹</a>
+            </div>
         </div>
         <!-- /wrapper -->
 

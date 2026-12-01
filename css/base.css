@@ -11,7 +11,7 @@
 /*Noto Serif Traditional Chinese 明體*/
 /*font-family: "Noto Serif TC", serif;*/
 /*@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@200..900&display=swap');*/
-@import url("https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@200;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@200;600;700&display=swap");
 
 /*Noto Serif Japanese 明體*/
 /*font-family: "Noto Serif JP", serif;*/
@@ -79,16 +79,11 @@
     --bezier: cubic-bezier(0.25, 0.8, 0.25, 1);
 
     /*font-family*/
-    --font-family:
-        "Noto Sans TC", "Microsoft JhengHei", "Heiti TC", "PingFang TC", Arial,
-        sans-serif;
+    --font-family: "Noto Sans TC", "Microsoft JhengHei", "Heiti TC", "PingFang TC", Arial, sans-serif;
     /*明體*/
-    --font-family2:
-        "Noto Serif JP", "Noto Serif TC", "Microsoft JhengHei", Arial,
-        sans-serif;
+    --font-family2: "Noto Serif TC", "Noto Serif JP", "Microsoft JhengHei", Arial, sans-serif;
     /*英文手寫*/
-    --font-family-eng: /*'Segoe Script',  "Cormorant",*/
-        "Nuosu SIL", sans-serif;
+    --font-family-eng: /*'Segoe Script',  "Cormorant",*/ "Nuosu SIL", sans-serif;
 
     /*英文標題大字*/
     --font-family-eng2: "Cormorant Unicase", serif;
@@ -140,11 +135,7 @@
     --pale09: rgba(255, 255, 255, 0.1);
 
     /*color*/
-    --navy: rgb(
-        19,
-        56,
-        97
-    ); /* #133861 cruisebrand 深藍（波浪 SVG 檔裡直接寫色碼，改色要一起改） */
+    --navy: rgb(19, 56, 97); /* #133861 cruisebrand 深藍（波浪 SVG 檔裡直接寫色碼，改色要一起改） */
     --purple: rgb(111, 66, 193);
     --purple2: rgb(155, 89, 182);
     --pink: rgb(214, 51, 132);
