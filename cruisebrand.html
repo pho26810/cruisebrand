@@ -1,0 +1,166 @@
+﻿<!doctype html>
+<html lang="zh-Hant">
+    <head>
+        <meta charset="utf-8" />
+        <!-- ↓↓↓ 引用header(header_app為活動頁專用) ↓↓↓ -->
+        <!--#include virtual="/public/header_app.asp" -->
+        <%=strlink%>
+        <title>全球遊輪品牌專頁｜百威旅遊</title>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="keywords"
+            runat="server"
+            content="這裡設定關鍵字1,關鍵字2,可多組"
+        />
+        <meta
+            name="description"
+            content="百威旅遊，遊輪，日不落航線。專業團隊 操盤遊輪大小事！"
+        />
+        <meta
+            property="og:url"
+            content="https://<%=p_server_name %>/action/設定您的專頁網址"
+        />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="全球遊輪品牌專頁｜百威旅遊" />
+        <meta property="og:description" content="百威旅遊，遊輪，日不落航線。專業團隊 操盤遊輪大小事！" />
+        <meta
+            property="og:image"
+            content="https://<%=p_server_name %>/action/設定FB縮圖片網址"
+        />
+        <!-- ↓↓↓ 其他需要引用的CSS和JS可以放這裡或是最後面，記得注意先後順序 ↓↓↓ -->
+        <link rel="stylesheet" href="css/base.css" type="text/css" />
+        <link rel="stylesheet" href="css/default.css" type="text/css" />
+        <link rel="stylesheet" href="css/style.css" type="text/css" />
+
+        <!-- /public裡有共用CSS和JS可以使用，如果需要其他版本可以放在自己資料夾內或使用cdn -->
+        <!-- jquery的JS請勿再重複引用，引免造成版本錯誤!! -->
+
+    </head>
+
+    <body class="<%=bodyclass%>">
+        <%=strbanner %>
+
+        <div class="wrapper">
+            <!-- ========== Banner ========== -->
+            <section class="hero" aria-labelledby="hero-title">
+                <div class="hero-kv">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="images/kv-m.png" />
+                        <img class="hero-img hero-kv-img"
+                            src="images/kv.jpg"
+                            fetchpriority="high"
+                            alt="公主遊輪、意鉑遊輪、MSC 地中海郵輪、皇家加勒比遊輪及維京遊輪航行於海上"
+                        />
+                    </picture>
+                    <img class="hero-light pc" src="images/light_2x.png" alt="" />
+                </div>
+
+                <!-- 手機版才有的圖層（.tablet = 768 以下顯示，含手機；見 default.css） -->
+                <img class="hero-ships tablet" src="images/ships-m.png" alt="" />
+                <img class="hero-water tablet" src="images/water-m.png" alt="" />
+                <img class="hero-logos tablet" src="images/logos-m.png" alt="" />
+
+                <!-- 波浪：圖片在 CSS 設定（images/wave-*.svg） -->
+                <div class="hero-wave hero-wave--dark" aria-hidden="true"></div>
+                <div class="hero-wave hero-wave--white" aria-hidden="true"></div>
+                <div class="hero-wave-fill" aria-hidden="true"></div>
+
+                <h1 class="hero-title" id="hero-title">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="images/h1-m_2x.png" />
+                        <img class="hero-img" src="images/h1_2x.png" alt="百威旅遊｜遊輪，日不落航線" />
+                    </picture>
+                </h1>
+
+                <p class="hero-subtitle">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="images/h2-m_2x.png" />
+                        <img class="hero-img" src="images/h2_2x.png" alt="專業團隊 操盤遊輪大小事！" />
+                    </picture>
+                </p>
+
+                <!-- 桂冠：文字直接改這裡 -->
+                <ul class="hero-laurels">
+                    <li class="hero-laurel">網羅<br />全球名輪</li>
+                    <li class="hero-laurel">集結<br />人氣品牌</li>
+                    <li class="hero-laurel">匯聚<br />頂級名輪</li>
+                    <li class="hero-laurel">涵蓋<br />探險度假</li>
+                    <li class="hero-laurel">囊括<br />全球航線</li>
+                    <li class="hero-laurel">配備<br />專業領隊</li>
+                    <li class="hero-laurel">深耕<br />郵輪操作</li>
+                </ul>
+
+                <!-- 稜鏡光（center 有兩層，第二層較淡） -->
+                <div class="hero-prisms" aria-hidden="true">
+                    <picture class="hero-prism hero-prism--center">
+                        <source media="(max-width: 768px)" srcset="images/prism-center-m.png" />
+                        <img class="hero-img" src="images/prism-center.png" alt="" />
+                    </picture>
+                    <picture class="hero-prism hero-prism--center hero-prism--faint">
+                        <source media="(max-width: 768px)" srcset="images/prism-center-m.png" />
+                        <img class="hero-img" src="images/prism-center.png" alt="" />
+                    </picture>
+                    <picture class="hero-prism hero-prism--top">
+                        <source media="(max-width: 768px)" srcset="images/prism-top-m.png" />
+                        <img class="hero-img" src="images/prism-top.png" alt="" />
+                    </picture>
+                    <picture class="hero-prism hero-prism--right">
+                        <source media="(max-width: 768px)" srcset="images/prism-right-m.png" />
+                        <img class="hero-img" src="images/prism-right.png" alt="" />
+                    </picture>
+                    <picture class="hero-prism hero-prism--lower">
+                        <source media="(max-width: 768px)" srcset="images/prism-lower-m.png" />
+                        <img class="hero-img" src="images/prism-lower.png" alt="" />
+                    </picture>
+                    <picture class="hero-prism hero-prism--left">
+                        <source media="(max-width: 768px)" srcset="images/prism-left-m.png" />
+                        <img class="hero-img" src="images/prism-left.png" alt="" />
+                    </picture>
+                </div>
+
+                <a class="hero-scroll" href="#hero-end" aria-label="scroll 向下捲動">scroll</a>
+            </section>
+            <div id="hero-end"></div>
+            <!-- ========== /Banner ========== -->
+
+        <!--以下開始放置網頁內容，如有BBC不要露出的項目，請於該項目添加上class值「.no_bbc」，BBC就會隱藏-->
+
+        <div mgrup="TWC03MZG01">
+            行程名稱：<span data-column="GRUP_SNM"></span><br />
+            行程亮點：<span data-column="GRUP_POINT"></span><br />
+            優惠活動：<span data-column="GRUP_DISCOUNT"></span><br />
+            出發日期：<span data-column="GRUP_DT"></span><br />
+            $售價：<span data-column="GRUP_PRICE"></span>起<br />
+            IMG圖片：
+            <div data-column="GRUP_IMG"><img src="" /></div>
+            <br />
+            <a href="#" data-column="GRUP_LINK">查看行程介紹</a>
+        </div>
+
+        <div grup="OSA05170124Q" mgrup="TWC03MZG01">
+            行程名稱：<span data-column="GRUP_SNM"></span><br />
+            行程亮點：<span data-column="GRUP_POINT"></span><br />
+            優惠活動：<span data-column="GRUP_DISCOUNT"></span><br />
+            出發日期：<span data-column="GRUP_DT"></span><br />
+            $售價：<span data-column="GRUP_PRICE"></span><br />
+            IMG圖片：
+            <div data-column="GRUP_IMG"><img src="" /></div>
+            <br />
+            <a href="#" data-column="GRUP_LINK">查看行程介紹</a>
+        </div>
+
+        </div>
+        <!-- /wrapper -->
+
+        <!--在頁面最後</body>前 需要引用以下這隻JS就才可以生效-->
+        <script src="https://cdn.jsdelivr.net/npm/vue/dist/vue.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/0.21.0/axios.min.js"></script>
+        <script src="/action/public/js/act_grup_multi_new.js"></script>
+
+        <!-- ↓↓↓ 引用footer ↓↓↓ -->
+        <footer class="footer">
+            <!--#include virtual="/action/public/footer.asp" -->
+        </footer>
+    </body>
+</html>

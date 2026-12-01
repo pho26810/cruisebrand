@@ -1,0 +1,619 @@
+/*-----------------------------------------------
+    reset
+-----------------------------------------------*/
+
+html {
+    box-sizing: border-box;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: inherit;
+    margin: 0;
+    padding: 0;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+    word-break: inherit;
+    color: inherit;
+}
+
+body .wrapper {
+    font-size: var(--fs-df);
+}
+
+button,
+input,
+select,
+textarea,
+option {
+    font: inherit;
+    color: inherit;
+    line-height: inherit;
+    background: transparent;
+    border: none;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+button::-moz-focus-inner,
+input::-moz-focus-inner {
+    padding: 0;
+    border: 0;
+}
+
+button:focus,
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+}
+
+/*-----------------------------------------------
+    font
+-----------------------------------------------*/
+
+p {
+    word-break: break-word;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: normal;
+    word-break: break-word;
+    color: inherit;
+}
+
+strong,
+b {
+    font-weight: bold;
+}
+
+small {
+    font-size: 0.875em;
+    opacity: 0.8;
+}
+
+em,
+i {
+    font-style: italic;
+}
+
+section,
+article,
+header,
+footer,
+.df-width {
+    position: relative;
+    display: flow-root;
+    /*清除浮動*/
+}
+
+.ellipsis {
+    display: -webkit-box;
+    height: 72px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    /*
+    height: 72px;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    */
+}
+
+/*-----------------------------------------------
+    wrapper
+-----------------------------------------------*/
+
+.wrapper,
+#wrapper {
+    font-family: var(--font-family);
+    font-weight: 400;
+    line-height: 1.7;
+    letter-spacing: 0;
+    word-break: break-word;
+    color: var(--text-color);
+    background: var(--bg-color);
+    margin: auto;
+    padding: 0;
+    margin: auto;
+    max-width: 1920px;
+    overflow: hidden;
+}
+
+@media screen and (min-width: 1921px) {
+    .wrapper,
+    #wrapper {
+        max-width: initial;
+    }
+}
+
+/*-----------------------------------------------
+    df-width
+-----------------------------------------------*/
+
+.df-width {
+    position: relative;
+    margin: auto;
+    padding-right: 15px;
+    padding-left: 15px;
+    width: 100%;
+    max-width: var(--max-width);
+}
+
+/*-----------------------------------------------
+    df-link
+-----------------------------------------------*/
+
+a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--text-color);
+    text-decoration: none;
+    outline: none;
+    transition: all 0.3s;
+    pointer-events: auto;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+}
+
+a:focus,
+.a:hover {
+    outline: none;
+    text-decoration: none;
+}
+
+/*寫在a裡修改 */
+.hover {
+    color: var(--text-color);
+    text-decoration: none;
+    transition: all 0.3s;
+}
+.hover:hover {
+    color: #06c;
+    text-decoration: underline;
+}
+
+a .inline {
+    display: inline-block;
+    width: auto;
+    height: auto;
+}
+
+/*-----------------------------------------------
+    df-img
+-----------------------------------------------*/
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border: 0;
+}
+
+/*-----------------------------------------------
+    df-button
+-----------------------------------------------*/
+.btn {
+    all: unset;
+    padding: 0.5em 1em;
+    border: 1px solid var(--text-color);
+    border-radius: 4px;
+    font-size: var(--fs-s1);
+    background-color: transparent;
+    color: var(--line-color);
+    text-align: center;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    letter-spacing: 0.1rem;
+    box-sizing: border-box;
+}
+
+/*-----------------------------------------------
+    df-list
+-----------------------------------------------*/
+
+ul {
+    padding: 0;
+    margin: 0;
+    height: 100%;
+    list-style: none;
+}
+
+ul li {
+    margin: 0;
+    padding: 0;
+}
+
+ol li {
+    margin: 0.5em 0;
+}
+
+ol li a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+@media screen and (max-width: 768px) {
+    ol li,
+    ol li a {
+        font-family:
+            "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+    }
+}
+
+/*-----------------------------------------------
+    df-video
+-----------------------------------------------*/
+video[autoplay]:not([muted]) {
+    display: none;
+}
+
+.df-video {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+}
+
+.df-video::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--dark07);
+    pointer-events: none;
+    box-sizing: border-box;
+}
+
+/* 實際嵌入的影片元素 */
+.df-video-item {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/*-----------------------------------------------
+    df-hr
+-----------------------------------------------*/
+
+hr {
+    display: block;
+    margin-top: 50px;
+    margin-bottom: 50px;
+    width: 100%;
+    height: 5px;
+    border: 0;
+    border-top: 1px solid var(--line-color);
+    /*border-bottom:5px dotted #fff;*/
+}
+
+/*  df-box
+-------------------------------------------------
+    - df-close
+    - df-mask
+    - box-content
+    - box-open & close
+------------------------------------------------*/
+
+/*-----------------------------------------------
+    df-close
+-----------------------------------------------*/
+.df-close:hover {
+    transform: rotateZ(180deg);
+}
+
+.df-close {
+    display: inline-block;
+    position: absolute;
+    top: -40px;
+    right: 0;
+    z-index: 10;
+    opacity: 1;
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.5s;
+    transform-origin: 50% 50%;
+}
+
+.df-close::before,
+.df-close::after {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    height: 0.18rem;
+    border-radius: 5px;
+    content: "";
+    background: #fff;
+}
+
+.df-close::before {
+    -webkit-transform: rotate(45deg);
+    transform: rotate(45deg);
+}
+
+.df-close::after {
+    -webkit-transform: rotate(-45deg);
+    transform: rotate(-45deg);
+}
+
+/*-----------------------------------------------
+    df-mask
+-----------------------------------------------*/
+.df-mask {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 99;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--dark01);
+}
+
+/*-----------------------------------------------
+    df-box
+-----------------------------------------------*/
+.df-box {
+    position: fixed;
+    top: 0;
+    left: 0;
+    margin: auto;
+    z-index: 100;
+    width: 100%;
+    height: 100%;
+}
+
+/*-----------------------------------------------
+    box-content
+-----------------------------------------------*/
+.box-content {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    margin: 0;
+    padding: 10px;
+    z-index: 2;
+    width: 95%;
+    height: 80vh;
+    max-width: 800px;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    transform: translate(-50%, -50%);
+    background: #fff;
+}
+
+.box-text {
+    margin: 0;
+    padding: 2%;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 5px;
+    text-align: justify;
+}
+
+/*-----------------------------------------------
+    box-open & close
+-----------------------------------------------*/
+
+.box-open {
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+    pointer-events: auto;
+    transition: all 0.3s cubic-bezier(0.39, 0.575, 0.565, 1);
+}
+
+.box-close {
+    opacity: 0;
+    transform: translateY(-1000px);
+    visibility: hidden;
+    pointer-events: none;
+    transition: all 0.2s cubic-bezier(0.39, 0.575, 0.565, 1);
+}
+
+/*-----------------------------------------------
+    df-form
+-----------------------------------------------*/
+
+.df-form {
+    display: block;
+    width: 100%;
+    max-width: 620px;
+    margin: 5% auto;
+    padding: 13px 14px;
+
+    font-family: var(--font-family);
+    font-size: var(--fs-df);
+    font-weight: 500;
+
+    color: #333;
+    background-color: #fff;
+    border: 1px solid var(--line-color);
+    border-radius: 3px;
+
+    box-sizing: border-box;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.df-form:focus {
+    border-color: #66afe9;
+    box-shadow:
+        inset 0 1px 1px rgba(0, 0, 0, 0.075),
+        0 0 8px rgba(102, 175, 233, 0.6);
+    outline: none;
+}
+
+/*-----------------------------------------------
+    blur
+-----------------------------------------------*/
+
+@keyframes blur {
+    0% {
+        opacity: 0;
+        -webkit-filter: blur(15px);
+        filter: blur(15px);
+    }
+    100% {
+        opacity: 1;
+        -webkit-filter: blur(0);
+        filter: blur(0);
+    }
+}
+
+/*-----------------------------------------------
+    df-gotop
+-----------------------------------------------*/
+
+.gotop {
+    display: none;
+    position: fixed;
+    right: 2rem;
+    bottom: 2rem;
+    z-index: 99;
+
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 100px;
+    box-sizing: border-box;
+
+    background: #000;
+    color: #fff;
+
+    cursor: pointer;
+    opacity: 0.5;
+
+    transform: scale(1);
+    transform-origin: 50%;
+    transition: all 0.3s ease;
+}
+
+.gotop::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 10px;
+    margin: auto;
+
+    width: 0.8rem;
+    height: 0.8rem;
+
+    border-top: 1px solid currentColor;
+    border-right: 1px solid currentColor;
+
+    transform: rotate(-45deg);
+    box-sizing: border-box;
+    display: block;
+}
+
+.gotop:focus {
+    outline: none;
+}
+
+.gotop:hover {
+    opacity: 0.9;
+    transform: scale(1.2);
+}
+
+@media screen and (min-width: 1921px) {
+    .gotop {
+        right: 21rem;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .gotop {
+        right: 5px;
+        transform: scale(0.7);
+    }
+
+    .gotop:hover {
+        transform: scale(1);
+    }
+}
+
+/*-----------------------------------------------
+    RWD
+-----------------------------------------------*/
+
+.pc,
+.tablet,
+.mobile {
+    display: none;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.pc {
+    display: block;
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+@media screen and (max-width: 768px) {
+    .pc {
+        display: none;
+        visibility: hidden;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .tablet {
+        display: block;
+        visibility: visible;
+        opacity: 1;
+        pointer-events: auto;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .mobile {
+        display: block;
+        visibility: visible;
+        opacity: 1;
+        pointer-events: auto;
+    }
+}
+
+/*-----------------------------------------------
+    公司用
+-----------------------------------------------*/
+/*隱藏標頭*/
+.topbanner,
+.topbanner_b2b,
+.topbanner_bbc {
+    display: none;
+    height: 0;
+}
+.findout {
+    /*下架商品用*/
+    display: none;
+}

@@ -1,0 +1,477 @@
+@charset "UTF-8";
+
+/*-----------------------------------------------
+    cruisebrand 頁面樣式
+    （base.css 變數、default.css 重置之後載入）
+-----------------------------------------------*/
+
+/*===============================================
+    Banner（.hero）
+
+    【定位怎麼看】
+    所有數字都是設計稿上量到的 px，一律寫成：
+      設計稿數字 ÷ 設計稿寬 × 100cqw    （電腦 ÷1920、手機 ÷450）
+    left、top、width、height、字級、間距都一樣。
+    例：left: calc(891 / 1920 * 100cqw) = 設計稿上 x=891 的位置
+
+    【cqw 是什麼】
+    1cqw = banner 寬度的 1%。
+    所以 banner 縮放時，所有位置、大小、文字都會一起等比例縮放。
+
+    【高度】
+    圖片高度都交給圖片原始比例撐開（height: auto），
+    只有 .hero 本身寫一次整體比例。
+
+    斷點：768px（和範本 default.css 一致）
+===============================================*/
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate; /* 讓稜鏡的混色只作用在 banner 內 */
+    container-type: inline-size; /* 讓裡面可以用 cqw */
+    aspect-ratio: 1920 / 1000;
+}
+
+/* banner 內所有圖層都用絕對定位，預設滿版，
+   需要別的位置或寬度時，在下面各自的區塊覆寫。
+   （唯一不用 class 的例外：.hero 底下直接放的元素都會自動變成圖層，新增時不必另外加 class） */
+.hero > * {
+    position: absolute;
+    margin: 0;
+    width: 100%;
+}
+
+/* <picture> 裡的圖片：撐滿外框寬度 */
+.hero-img {
+    display: block;
+    width: 100%;
+}
+
+/* 只在電腦 / 只在手機顯示：用 default.css 的 .pc / .tablet（斷點同樣是 768） */
+
+@media (max-width: 768px) {
+    .hero {
+        aspect-ratio: 450 / 750;
+    }
+}
+
+/*-----------------------------------------------
+    背景主視覺
+-----------------------------------------------*/
+
+.hero-kv {
+    left: 0;
+    top: 0;
+    overflow: hidden; /* 光暈比主視覺高，超出的部分裁掉 */
+}
+
+.hero-light {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    transform-origin: calc(679 / 1920 * 100%) calc(38 / 1000 * 100%); /* 以太陽中心旋轉（設計稿 679, 38） */
+    animation:
+        hero-light-glow 1.6s ease-in-out infinite alternate, /* 明暗：和稜鏡同節奏（亮→暗 1.6 秒，來回 3.2 秒） */
+        hero-light-sway 7s ease-in-out infinite alternate; /* 光芒擺動（速度不同，兩種效果交錯） */
+}
+
+/* 陽光明暗：透明度 35% ↔ 100% */
+@keyframes hero-light-glow {
+    from {
+        opacity: 0.35;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* 光芒擺動：以太陽為中心左右轉 3 度 */
+@keyframes hero-light-sway {
+    from {
+        transform: rotate(-3deg);
+    }
+
+    to {
+        transform: rotate(3deg);
+    }
+}
+
+@media (max-width: 768px) {
+    /* 依原始設計，手機版主視覺拉長到 699 高（圖片本身是 601） */
+    .hero-kv {
+        height: calc(699 / 450 * 100cqw);
+    }
+
+    .hero-kv-img {
+        height: 100%;
+    }
+}
+
+/*-----------------------------------------------
+    手機版圖層：船、海水、品牌 logo
+-----------------------------------------------*/
+
+@media (max-width: 768px) {
+    .hero-ships {
+        left: 0;
+        top: calc(232 / 450 * 100cqw);
+    }
+
+    .hero-water {
+        left: 0;
+        top: calc(357 / 450 * 100cqw);
+    }
+
+    .hero-logos {
+        left: calc(33 / 450 * 100cqw);
+        top: calc(226 / 450 * 100cqw);
+        width: calc(373 / 450 * 100cqw);
+    }
+}
+
+/*-----------------------------------------------
+    波浪
+    形狀照設計稿；動畫寫在 images/wave-*.svg 檔案裡：
+    中間（scroll）不動，左右兩側輕輕上下起伏。
+    SVG 上方多留了一點空間給浪往上起伏，
+    所以 top 比設計稿高一點、height 多一點（註解寫的是設計稿原始數字）。
+-----------------------------------------------*/
+
+.hero-wave {
+    left: 0;
+    background-size: 100% 100%;
+}
+
+.hero-wave--dark {
+    top: calc(779 / 1920 * 100cqw); /* 設計稿 789，往上留 10 */
+    height: calc(115 / 1920 * 100cqw); /* 設計稿 105，多 10 */
+    background-image: url("../images/wave-dark.svg");
+}
+
+.hero-wave--white {
+    top: calc(831 / 1920 * 100cqw); /* 設計稿 841，往上留 10 */
+    height: calc(59 / 1920 * 100cqw); /* 設計稿 49，多 10 */
+    background-image: url("../images/wave-white.svg");
+}
+
+/* 白浪下方補白色，接到 banner 底部 */
+.hero-wave-fill {
+    left: 0;
+    top: calc(889 / 1920 * 100cqw);
+    bottom: 0;
+    background-color: #fff;
+}
+
+@media (max-width: 768px) {
+    .hero-wave--dark {
+        top: calc(569 / 450 * 100cqw); /* 設計稿 575，往上留 6 */
+        height: calc(83 / 450 * 100cqw); /* 設計稿 77，多 6 */
+        background-image: url("../images/wave-dark-m.svg");
+    }
+
+    .hero-wave--white {
+        top: calc(606 / 450 * 100cqw); /* 設計稿 612，往上留 6 */
+        height: calc(42 / 450 * 100cqw); /* 設計稿 36，多 6 */
+        background-image: url("../images/wave-white-m.svg");
+    }
+
+    .hero-wave-fill {
+        top: calc(647 / 450 * 100cqw);
+    }
+}
+
+
+/*-----------------------------------------------
+    標題
+-----------------------------------------------*/
+
+.hero-title {
+    left: calc(891 / 1920 * 100cqw);
+    top: calc(106 / 1920 * 100cqw);
+    width: calc(694 / 1920 * 100cqw);
+}
+
+@media (max-width: 768px) {
+    .hero-title {
+        left: calc(31 / 450 * 100cqw);
+        top: calc(84 / 450 * 100cqw);
+        width: calc(394 / 450 * 100cqw);
+    }
+}
+
+/*-----------------------------------------------
+    副標
+-----------------------------------------------*/
+
+.hero-subtitle {
+    left: calc(1288 / 1920 * 100cqw);
+    top: calc(615 / 1920 * 100cqw);
+    width: calc(455 / 1920 * 100cqw);
+}
+
+@media (max-width: 768px) {
+    .hero-subtitle {
+        left: calc(38 / 450 * 100cqw);
+        top: calc(445 / 450 * 100cqw);
+        width: calc(372 / 450 * 100cqw);
+    }
+}
+
+/*-----------------------------------------------
+    桂冠
+-----------------------------------------------*/
+
+/* 電腦版：ul 不設寬度，由 7 個 li 加上間距撐開（7 × 102 + 6 × 11 = 780）
+   ul 沒有寬度，所以 li 的寬度、間距不能用 %，改用 cqw（相對於 banner 寬度） */
+.hero-laurels {
+    left: calc(1111 / 1920 * 100cqw);
+    top: calc(718 / 1920 * 100cqw);
+    width: auto; /* 由 li 撐開 */
+    height: auto; /* 蓋掉 default.css 的 ul { height: 100% } */
+    display: flex;
+    column-gap: calc(11 / 1920 * 100cqw); /* 只設左右間距 */
+}
+
+.hero-laurel {
+    width: calc(102 / 1920 * 100cqw); /* 每個桂冠在設計稿上寬 102 */
+    aspect-ratio: 204 / 126; /* 桂冠圖的比例 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: url("../images/laurel01.png") center / contain no-repeat;
+    color: #fff;
+    font-size: calc(14 / 1920 * 100cqw);
+    line-height: 1.25;
+    text-align: center;
+    padding-bottom: calc(6 / 1920 * 100cqw);
+}
+
+@media (max-width: 768px) {
+    /* 手機版排兩行：上 4 個、下 3 個，每行置中 */
+    .hero-laurels {
+        left: 0;
+        right: 0; /* 左右貼齊 banner，再用 justify-content 讓每行置中 */
+        top: calc(460 / 450 * 100cqw);
+        flex-wrap: wrap;
+        justify-content: center;
+        column-gap: calc(6 / 450 * 100cqw);
+    }
+
+    /* 在第 4 個後面強制換行：
+       第 5 個以後排到最後，中間夾一個寬 100% 的空元素把它們擠到下一行 */
+    .hero-laurel:nth-child(n + 5) {
+        order: 1;
+        /* 兩行之間的距離（不用 row-gap，因為換行的空元素也算一行，會多算一次） */
+        margin-top: calc(33 / 450 * 100cqw);
+    }
+
+    .hero-laurels::after {
+        content: "";
+        width: 100%;
+    }
+
+    .hero-laurel {
+        width: calc(72 / 450 * 100cqw);
+        aspect-ratio: 144 / 88;
+        background-image: url("../images/laurel01-m.png");
+        font-size: calc(10 / 450 * 100cqw);
+        padding-bottom: calc(6 / 450 * 100cqw);
+    }
+}
+
+/* 滑鼠移入：該桂冠稍微放大，其他稍微縮小
+   （只在「有滑鼠」而且是「電腦版排版（大於 768）」時） */
+@media (hover: hover) and (min-width: 769px) {
+    .hero-laurel {
+        transition: transform 0.3s ease; /* 放大、縮小時平滑過渡 */
+    }
+
+    /* 當列表裡有桂冠被 hover 時（:has），其他的（:not(:hover)）縮小；
+       滑鼠停在空隙時沒有 li 被 hover，所以不會全部縮小 */
+    .hero-laurels:has(.hero-laurel:hover) .hero-laurel:not(:hover) {
+        transform: scale(0.92);
+    }
+
+    /* 滑鼠所在的那個放大 */
+    .hero-laurel:hover {
+        transform: scale(1.1);
+    }
+}
+
+
+/*-----------------------------------------------
+    稜鏡光
+-----------------------------------------------*/
+
+.hero-prisms {
+    inset: 0;
+    pointer-events: none;
+}
+
+.hero-prism {
+    position: absolute;
+    mix-blend-mode: color-dodge;
+    animation: hero-prism-shimmer 1.6s ease-in-out infinite alternate; /* 和陽光同節奏 */
+}
+
+/* 稜鏡閃爍＋變色：
+   opacity 忽隱忽現、brightness 變亮變暗、hue-rotate 讓彩虹色相流動 */
+@keyframes hero-prism-shimmer {
+    from {
+        opacity: 0.5;
+        filter: brightness(0.85) hue-rotate(-25deg);
+    }
+
+    to {
+        opacity: 1;
+        filter: brightness(1.4) hue-rotate(25deg);
+    }
+}
+
+/* 速度都和陽光一樣，只把開始時間錯開，讓稜鏡輪流亮起
+   （delay 用負數 = 一開始就從動畫中間開始播） */
+.hero-prism--center {
+    animation-delay: 0s;
+}
+
+.hero-prism--top {
+    animation-delay: -0.64s;
+}
+
+.hero-prism--right {
+    animation-delay: -1.28s;
+}
+
+.hero-prism--lower {
+    animation-delay: -1.92s;
+}
+
+.hero-prism--left {
+    animation-delay: -2.56s;
+}
+
+.hero-prism--faint {
+    opacity: 0.145;
+    animation: none; /* 動畫的 opacity 會蓋掉 0.145，所以這層不動，維持淡淡的 */
+}
+
+.hero-prism--center {
+    left: calc(695 / 1920 * 100cqw);
+    top: calc(104 / 1920 * 100cqw);
+    width: calc(646 / 1920 * 100cqw);
+}
+
+.hero-prism--top {
+    left: calc(1575 / 1920 * 100cqw);
+    top: 0;
+    width: calc(297 / 1920 * 100cqw);
+}
+
+.hero-prism--right {
+    left: calc(1521 / 1920 * 100cqw);
+    top: calc(122 / 1920 * 100cqw);
+    width: calc(280 / 1920 * 100cqw);
+}
+
+.hero-prism--lower {
+    left: calc(1074 / 1920 * 100cqw);
+    top: calc(511 / 1920 * 100cqw);
+    width: calc(728 / 1920 * 100cqw);
+}
+
+.hero-prism--left {
+    left: 0;
+    top: calc(366 / 1920 * 100cqw);
+    width: calc(515 / 1920 * 100cqw);
+}
+
+@media (max-width: 768px) {
+    .hero-prism--center {
+        left: auto;
+        right: 0; /* 貼齊右邊 */
+        top: calc(181 / 450 * 100cqw);
+        width: calc(199 / 450 * 100cqw);
+    }
+
+    .hero-prism--top {
+        left: auto;
+        right: 0; /* 貼齊右邊 */
+        top: calc(63 / 450 * 100cqw);
+        width: calc(94 / 450 * 100cqw);
+    }
+
+    .hero-prism--right {
+        left: auto;
+        right: 0; /* 貼齊右邊 */
+        top: calc(138 / 450 * 100cqw);
+        width: calc(90 / 450 * 100cqw);
+    }
+
+    .hero-prism--lower {
+        left: auto;
+        right: 0; /* 貼齊右邊 */
+        top: calc(299 / 450 * 100cqw);
+        width: calc(153 / 450 * 100cqw);
+    }
+
+    .hero-prism--left {
+        left: 0;
+        top: calc(221 / 450 * 100cqw);
+        width: calc(130 / 450 * 100cqw);
+    }
+}
+
+/*-----------------------------------------------
+    向下捲動
+-----------------------------------------------*/
+
+.hero-scroll {
+    left: 0;
+    right: 0;
+    margin-inline: auto; /* 左右自動留白 → 水平置中（不用 transform，避免和浮動動畫衝突） */
+    top: calc(828 / 1920 * 100cqw);
+    width: 62px; /* 例外：按鈕固定大小，不隨 banner 縮放 */
+    aspect-ratio: 1; /* 正圓 */
+    border-radius: 50%;
+    background-color: var(--navy);
+    color: #fff;
+    font-size: 13px;
+    animation: hero-float 2s ease-in-out infinite alternate; /* 上 2 秒、下 2 秒 = 來回 4 秒，和波浪同週期 */
+    transition: none; /* 取消 default.css 對所有 a 設的 transition，避免載入時樣式漸變閃一下 */
+}
+
+.hero-scroll:focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: 3px;
+}
+
+@keyframes hero-float {
+    to {
+        transform: translateY(-20%);
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-scroll {
+        top: calc(613 / 450 * 100cqw);
+        width: 55px;
+        font-size: 11px;
+    }
+}
+
+/* 使用者在系統設定「減少動態效果」時，關掉動畫
+   （波浪的動畫寫在 SVG 檔裡，CSS 關不掉） */
+@media (prefers-reduced-motion: reduce) {
+    .hero-scroll,
+    .hero-light,
+    .hero-prism {
+        animation: none;
+    }
+
+    .hero-laurel {
+        transition: none; /* 大小直接切換，不播縮放過程 */
+    }
+}

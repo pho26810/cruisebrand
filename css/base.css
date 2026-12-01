@@ -1,0 +1,237 @@
+@charset "UTF-8";
+
+/*Noto Sans Traditional Chinese 預設-思源黑體*/
+/*font-family: "Noto Sans TC", sans-serif;*/
+/*@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@100..900&display=swap');*/
+
+/*Montserrat 預設-英文字體*/
+/*font-family: "Montserrat", sans-serif;*/
+/*@import url('https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300..700;1,300..700&display=swap');*/
+@import url("https://fonts.googleapis.com/css2?family=Nuosu+SIL&display=swap");
+/*Noto Serif Traditional Chinese 明體*/
+/*font-family: "Noto Serif TC", serif;*/
+/*@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@200..900&display=swap');*/
+@import url("https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@200;600&display=swap");
+
+/*Noto Serif Japanese 明體*/
+/*font-family: "Noto Serif JP", serif;*/
+/*@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@200..900&display=swap');*/
+
+/*LXGW WenKai TC 手寫字體*/
+/*font-family: "LXGW WenKai TC", cursive;*/
+/*@import url('https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&display=swap');*/
+
+/*Noto Serif Traditional Chinese 斜體手寫英文*/
+/*font-family: "Caveat", cursive;*/
+/*@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap');*/
+
+/*Solitreo 手寫粗體英文*/
+/*font-family: "Solitreo", cursive;*/
+/*@import url('https://fonts.cdnfonts.com/css/segoe-script');*/
+
+/*Baskervville 標題大字英文*/
+/*font-family: "Playfair Display", serif;*/
+/*@import url('https://fonts.googleapis.com/css2?family=Cormorant+Unicase:wght@300;400;500;600;700&display=swap');*/
+
+/* index
+-------------------------------------------------
+    - Import
+    - root
+    - text
+-------------------------------------------------*/
+
+/*-----------------------------------------------
+     Import
+-----------------------------------------------*/
+
+:root {
+    /* font-size */
+    --fs-df: 17px;
+
+    --fs-5xs: 0.4rem;
+    --fs-4xs: 0.55rem;
+    --fs-3xs: 0.6rem;
+    --fs-2xs: 0.74rem;
+    --fs-xs: 0.85rem;
+    --fs-s: 0.92rem;
+    /* 16px */
+    --fs-p: 1rem;
+    --fs-h6: 1.0625rem;
+    --fs-h5: 1.15rem;
+    --fs-h4: 1.25rem;
+    --fs-h3: 1.4rem;
+    --fs-h2: 1.7rem;
+    --fs-h1: 1.97rem;
+    --fs-l: 2.37rem;
+    --fs-xl: 2.8rem;
+    --fs-2xl: 3rem;
+    --fs-3xl: 3.2rem;
+    --fs-4xl: 13rem;
+    --fs-5xl: 9.4rem;
+
+    --text-color: rgb(20, 20, 20);
+    --line-color: rgba(0, 0, 0, 0.1);
+    --line-color2: rgba(0, 0, 0, 0.6);
+    --bg-color: rgb(255, 255, 255);
+    --max-width: 1200px;
+    --feature-max-width: 1150px;
+
+    --bezier: cubic-bezier(0.25, 0.8, 0.25, 1);
+
+    /*font-family*/
+    --font-family:
+        "Noto Sans TC", "Microsoft JhengHei", "Heiti TC", "PingFang TC", Arial,
+        sans-serif;
+    /*明體*/
+    --font-family2:
+        "Noto Serif JP", "Noto Serif TC", "Microsoft JhengHei", Arial,
+        sans-serif;
+    /*英文手寫*/
+    --font-family-eng: /*'Segoe Script',  "Cormorant",*/
+        "Nuosu SIL", sans-serif;
+
+    /*英文標題大字*/
+    --font-family-eng2: "Cormorant Unicase", serif;
+
+    /*black*/
+    --black01: rgb(0, 0, 0);
+    --black02: rgb(20, 20, 20);
+    --black03: rgb(38, 38, 38);
+    --black04: rgb(56, 56, 56);
+    --black05: rgb(74, 74, 74);
+    --black06: rgb(92, 92, 92);
+    --black07: rgb(122, 122, 122);
+    --black08: rgb(153, 153, 153);
+    --black09: rgb(190, 190, 190);
+    --black10: rgb(225, 225, 225);
+
+    /*dark*/
+    --dark01: rgba(0, 0, 0, 0.95);
+    --dark02: rgba(0, 0, 0, 0.9);
+    --dark03: rgba(0, 0, 0, 0.85);
+    --dark04: rgba(0, 0, 0, 0.8);
+    --dark05: rgba(0, 0, 0, 0.5);
+    --dark06: rgba(0, 0, 0, 0.4);
+    --dark07: rgba(0, 0, 0, 0.3);
+    --dark08: rgba(0, 0, 0, 0.2);
+    --dark09: rgba(0, 0, 0, 0.1);
+
+    /*white*/
+    --white01: rgb(255, 255, 255);
+    --white02: rgb(248, 248, 248);
+    --white03: rgb(240, 240, 240);
+    --white04: rgb(230, 230, 230);
+    --white05: rgb(220, 220, 220);
+    --white06: rgb(205, 205, 205);
+    --white07: rgb(190, 190, 190);
+    --white08: rgb(170, 170, 170);
+    --white09: rgb(150, 150, 150);
+    --white10: rgb(130, 130, 130);
+
+    /*pale*/
+    --pale01: rgba(255, 255, 255, 0.95);
+    --pale02: rgba(255, 255, 255, 0.8);
+    --pale03: rgba(255, 255, 255, 0.7);
+    --pale04: rgba(255, 255, 255, 0.6);
+    --pale05: rgba(255, 255, 255, 0.5);
+    --pale06: rgba(255, 255, 255, 0.4);
+    --pale07: rgba(255, 255, 255, 0.3);
+    --pale08: rgba(255, 255, 255, 0.2);
+    --pale09: rgba(255, 255, 255, 0.1);
+
+    /*color*/
+    --navy: rgb(
+        19,
+        56,
+        97
+    ); /* #133861 cruisebrand 深藍（波浪 SVG 檔裡直接寫色碼，改色要一起改） */
+    --purple: rgb(111, 66, 193);
+    --purple2: rgb(155, 89, 182);
+    --pink: rgb(214, 51, 132);
+    --pink2: rgb(232, 62, 140);
+    --red: rgb(214, 23, 7);
+    --red2: rgb(192, 39, 54);
+    --orange: rgb(255, 102, 0);
+    --orange2: rgb(255, 240, 234);
+    --yellow: rgb(255, 193, 7);
+    --yellow2: rgb(255, 223, 0);
+    --green: rgb(25, 135, 84);
+    --green2: rgb(62, 180, 137);
+    --blue: rgb(13, 202, 240);
+    --blue2: rgb(23, 162, 184);
+}
+
+/*-----------------------------------------------
+     text
+-----------------------------------------------*/
+
+html {
+    font-size: var(--fs-df);
+}
+
+h4 {
+    font-size: var(--fs-h4);
+}
+
+h5 {
+    font-size: var(--fs-h5);
+}
+
+h6 {
+    font-size: var(--fs-p);
+}
+
+section article p {
+    line-height: 1.8;
+    color: var(--text-color);
+    font-size: var(--fs-s1);
+    letter-spacing: 0.05rem;
+    min-width: 0;
+    text-indent: 1.5em;
+}
+
+@media screen and (max-width: 1800px) {
+    :root {
+        --fs-df: 17px;
+    }
+}
+
+@media screen and (max-width: 1600px) {
+    :root {
+        --fs-df: calc(17px * 0.95);
+    }
+}
+
+@media screen and (max-width: 1440px) {
+    :root {
+        --fs-df: calc(17px * 0.94);
+    }
+}
+
+@media screen and (max-width: 1280px) {
+    :root {
+        --fs-df: calc(16px * 0.95);
+    }
+}
+
+@media screen and (max-width: 768px) {
+    :root {
+        --fs-df: calc(16px * 0.92);
+    }
+}
+
+@media screen and (max-width: 320px) {
+    :root {
+        --fs-df: calc(16px * 0.91);
+    }
+}
+
+/*-----------------------------------------------
+    df-width
+-----------------------------------------------*/
+
+.df-width {
+    /*! height: 100%; */
+    max-width: 1200px;
+    overflow: hidden;
+}
