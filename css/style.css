@@ -88,21 +88,21 @@
     }
 }
 
-/* 光芒擺動：以太陽為中心左右轉 3 度 */
+/* 光芒擺動：以太陽為中心左右轉 10 度 */
 @keyframes hero-light-sway {
     from {
-        transform: rotate(-3deg);
+        transform: rotate(-10deg);
     }
 
     to {
-        transform: rotate(3deg);
+        transform: rotate(10deg);
     }
 }
 
 @media (max-width: 768px) {
-    /* 依原始設計，手機版主視覺拉長到 699 高（圖片本身是 601） */
+    /* 依原始設計，手機版主視覺高度為 601） */
     .hero-kv {
-        height: calc(699 / 450 * 100cqw);
+        height: calc(601 / 450 * 100cqw);
     }
 
     .hero-kv-img {
@@ -127,7 +127,7 @@
 
     .hero-logos {
         left: calc(33 / 450 * 100cqw);
-        top: calc(226 / 450 * 100cqw);
+        top: calc(186 / 450 * 100cqw);
         width: calc(373 / 450 * 100cqw);
     }
 }
@@ -195,8 +195,8 @@
 
 @media (max-width: 768px) {
     .hero-title {
-        left: calc(7 / 450 * 100cqw);
-        top: calc(46 / 450 * 100cqw);
+        left: calc(4 / 450 * 100cqw);
+        top: calc(22 / 450 * 100cqw);
         width: calc(434 / 450 * 100cqw);
     }
 }
