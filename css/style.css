@@ -134,8 +134,8 @@
 
 /*-----------------------------------------------
     波浪
-    形狀照設計稿；動畫寫在 images/wave-*.svg 檔案裡：
-    中間（scroll）不動，左右兩側輕輕上下起伏。
+    形狀以設計稿為底（高低差有減少）；動畫寫在 images/wave-*.svg 檔案裡：
+    起伏由中間往左右兩邊傳，中間（scroll 後面）跟 scroll 同步升降。
     SVG 上方多留了一點空間給浪往上起伏，
     所以 top 比設計稿高一點、height 多一點（註解寫的是設計稿原始數字）。
 -----------------------------------------------*/
@@ -143,6 +143,7 @@
 .hero-wave {
     left: 0;
     background-size: 100% 100%;
+    background-repeat: no-repeat; /* 不重複貼圖，避免上緣出現白線 */
 }
 
 .hero-wave--dark {
@@ -439,7 +440,7 @@
     background-color: var(--navy);
     color: #fff;
     font-size: 13px;
-    animation: hero-float 2s ease-in-out infinite alternate; /* 上 2 秒、下 2 秒 = 來回 4 秒，和波浪同週期 */
+    animation: hero-float 2.5s ease-in-out infinite alternate; /* 上 2.5 秒、下 2.5 秒 = 來回 5 秒，和波浪同週期 */
     transition: none; /* 取消 default.css 對所有 a 設的 transition，避免載入時樣式漸變閃一下 */
 }
 
@@ -450,7 +451,7 @@
 
 @keyframes hero-float {
     to {
-        transform: translateY(-20%);
+        transform: translateY(-40%);
     }
 }
 
