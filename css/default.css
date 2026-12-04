@@ -255,8 +255,7 @@ ol li a {
 @media screen and (max-width: 768px) {
     ol li,
     ol li a {
-        font-family:
-            "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+        font-family: "Noto Serif TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
     }
 }
 

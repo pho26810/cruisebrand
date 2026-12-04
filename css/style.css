@@ -243,7 +243,6 @@
     justify-content: center;
     background: url("../images/laurel01.png") center / contain no-repeat;
     color: #fff;
-    font-family: "Noto Serif TC", serif; /* 桂冠文字改用思源明體 */
     font-weight: 700; /* base.css 的 Google Fonts 網址要有載入 700 才會生效 */
     font-size: calc(14 / 1920 * 100cqw);
     line-height: 1.25;
