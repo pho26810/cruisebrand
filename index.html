@@ -111,6 +111,264 @@
             <div id="hero-end"></div>
             <!-- ========== /Banner ========== -->
 
+            <!-- ========== 航線地圖 ========== -->
+            <!-- 電腦版：6 個區域的名稱與品牌清單直接排在地圖上
+                 手機版：地圖上只有小標，按下方區域按鈕切換顯示哪一區的品牌清單（JS 在頁面最下面） -->
+            <section class="map" aria-label="遊輪航線地圖">
+                <!-- 背景（地圖、光柱、光點都已畫在圖裡） -->
+                <picture class="map-bg">
+                    <source media="(max-width: 768px)" srcset="images/section01-m_bg_2x.jpg" />
+                    <img class="map-bg-img" src="images/section01_bg.jpg" alt="" loading="lazy" />
+                </picture>
+
+                <a class="map-seminar" href="#">
+                    <span class="map-seminar-line">報名</span>
+                    <span class="map-seminar-line">遊輪講座</span>
+                </a>
+
+                <!-- 手機版：地圖上的小標 -->
+                <div class="tablet" aria-hidden="true">
+                    <p class="map-label map-label--med">地中海、北歐</p>
+                    <p class="map-label map-label--polar">極地</p>
+                    <p class="map-label map-label--alaska">阿拉斯加</p>
+                    <p class="map-label map-label--river">萊茵河、多瑙河</p>
+                    <p class="map-label map-label--japan">日本</p>
+                    <p class="map-label map-label--keelung">基隆港</p>
+                </div>
+
+                <!-- 手機版：區域按鈕（aria-controls 寫要切換的清單 id） -->
+                <div class="tablet">
+                    <div class="map-tabs">
+                        <button
+                            class="map-tab map-tab--med"
+                            type="button"
+                            aria-controls="map-region-med"
+                            aria-pressed="true"
+                        >
+                            地中海、北歐
+                        </button>
+                        <button
+                            class="map-tab map-tab--polar"
+                            type="button"
+                            aria-controls="map-region-polar"
+                            aria-pressed="false"
+                        >
+                            極地
+                        </button>
+                        <button
+                            class="map-tab map-tab--alaska"
+                            type="button"
+                            aria-controls="map-region-alaska"
+                            aria-pressed="false"
+                        >
+                            阿拉斯加
+                        </button>
+                        <button
+                            class="map-tab map-tab--river"
+                            type="button"
+                            aria-controls="map-region-river"
+                            aria-pressed="false"
+                        >
+                            萊茵河、多瑙河
+                        </button>
+                        <button
+                            class="map-tab map-tab--japan"
+                            type="button"
+                            aria-controls="map-region-japan"
+                            aria-pressed="false"
+                        >
+                            日本
+                        </button>
+                        <button
+                            class="map-tab map-tab--keelung"
+                            type="button"
+                            aria-controls="map-region-keelung"
+                            aria-pressed="false"
+                        >
+                            基隆港
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 區域：電腦版全部顯示；手機版只顯示有 is-active 的那一個 -->
+                <div class="map-region map-region--med is-active" id="map-region-med">
+                    <div class="pc">
+                        <div class="map-region-head">
+                            <h2 class="map-region-name">地中海、北歐</h2>
+                            <p class="map-region-en">Mediterranean<br />Northern Europe</p>
+                        </div>
+                    </div>
+                    <ul class="map-brands map-brands--med">
+                        <li class="map-brand-item">
+                            <a class="map-brand" href="#">
+                                <span class="map-brand-logo"
+                                    ><img class="map-logo map-logo--msc" src="images/logo01.png" alt=""
+                                /></span>
+                                <span class="map-brand-text">
+                                    <span class="map-brand-name">MSC 地中海遊輪</span>
+                                    <span class="map-brand-slogan">歐式時尚度假</span>
+                                </span>
+                            </a>
+                        </li>
+                        <li class="map-brand-item">
+                            <a class="map-brand" href="#">
+                                <span class="map-brand-logo"
+                                    ><img class="map-logo map-logo--rci" src="images/logo02.png" alt=""
+                                /></span>
+                                <span class="map-brand-text">
+                                    <span class="map-brand-name">RCI 皇家加勒比</span>
+                                    <span class="map-brand-slogan">海上娛樂旗艦</span>
+                                </span>
+                            </a>
+                        </li>
+                        <li class="map-brand-item">
+                            <a class="map-brand" href="#">
+                                <span class="map-brand-logo"
+                                    ><img class="map-logo map-logo--princess" src="images/logo03.png" alt=""
+                                /></span>
+                                <span class="map-brand-text">
+                                    <span class="map-brand-name">公主遊輪</span>
+                                    <span class="map-brand-slogan">海上優雅假期</span>
+                                </span>
+                            </a>
+                        </li>
+                        <li class="map-brand-item">
+                            <a class="map-brand" href="#">
+                                <span class="map-brand-logo"
+                                    ><img class="map-logo map-logo--viking" src="images/logo04.png" alt=""
+                                /></span>
+                                <span class="map-brand-text">
+                                    <span class="map-brand-name">維京遊輪</span>
+                                    <span class="map-brand-slogan">成人寧靜海上之家</span>
+                                </span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="map-region map-region--polar" id="map-region-polar">
+                    <div class="pc">
+                        <div class="map-region-head">
+                            <h2 class="map-region-name">極地</h2>
+                            <p class="map-region-en">Polar Region</p>
+                        </div>
+                    </div>
+                    <ul class="map-brands map-brands--polar">
+                        <li class="map-brand-item">
+                            <a class="map-brand" href="#">
+                                <span class="map-brand-logo"
+                                    ><img class="map-logo map-logo--hx" src="images/logo05.png" alt=""
+                                /></span>
+                                <span class="map-brand-text">
+                                    <span class="map-brand-name">HX遊輪</span>
+                                    <span class="map-brand-slogan">專家領航探索秘境</span>
+                                </span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="map-region map-region--alaska" id="map-region-alaska">
+                    <div class="pc">
+                        <div class="map-region-head">
+                            <h2 class="map-region-name">阿拉斯加</h2>
+                            <p class="map-region-en">Alaska</p>
+                        </div>
+                    </div>
+                    <ul class="map-brands map-brands--alaska">
+                        <li class="map-brand-item">
+                            <a class="map-brand" href="#">
+                                <span class="map-brand-logo"
+                                    ><img class="map-logo map-logo--princess" src="images/logo03.png" alt=""
+                                /></span>
+                                <span class="map-brand-text">
+                                    <span class="map-brand-name">公主遊輪</span>
+                                    <span class="map-brand-slogan">海上優雅假期</span>
+                                </span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="map-region map-region--river" id="map-region-river">
+                    <div class="pc">
+                        <div class="map-region-head">
+                            <h2 class="map-region-name">萊茵河、多瑙河</h2>
+                            <p class="map-region-en">River</p>
+                        </div>
+                    </div>
+                    <ul class="map-brands map-brands--river">
+                        <li class="map-brand-item">
+                            <a class="map-brand" href="#">
+                                <span class="map-brand-logo"
+                                    ><img class="map-logo map-logo--viking" src="images/logo04.png" alt=""
+                                /></span>
+                                <span class="map-brand-text">
+                                    <span class="map-brand-name">維京河輪</span>
+                                    <span class="map-brand-slogan">萊茵河．多瑙河之旅</span>
+                                </span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="map-region map-region--japan" id="map-region-japan">
+                    <div class="pc">
+                        <div class="map-region-head">
+                            <h2 class="map-region-name">日本</h2>
+                            <p class="map-region-en">Japan</p>
+                        </div>
+                    </div>
+                    <ul class="map-brands map-brands--japan">
+                        <li class="map-brand-item">
+                            <a class="map-brand" href="#">
+                                <span class="map-brand-logo"
+                                    ><img class="map-logo map-logo--viking" src="images/logo04.png" alt=""
+                                /></span>
+                                <span class="map-brand-text">
+                                    <span class="map-brand-name">維京遊輪</span>
+                                    <span class="map-brand-slogan">成人寧靜海上之家</span>
+                                </span>
+                            </a>
+                        </li>
+                        <li class="map-brand-item">
+                            <a class="map-brand" href="#">
+                                <span class="map-brand-logo"
+                                    ><img class="map-logo map-logo--ej" src="images/logo06.png" alt=""
+                                /></span>
+                                <span class="map-brand-text">
+                                    <span class="map-brand-name">EJ 意鉑遊輪</span>
+                                    <span class="map-brand-slogan">海上陶朱隱園</span>
+                                </span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="map-region map-region--keelung" id="map-region-keelung">
+                    <div class="pc">
+                        <div class="map-region-head">
+                            <h2 class="map-region-name">基隆港</h2>
+                            <p class="map-region-en">Keelung</p>
+                        </div>
+                    </div>
+                    <ul class="map-brands map-brands--keelung">
+                        <li class="map-brand-item">
+                            <a class="map-brand" href="#">
+                                <span class="map-brand-logo"
+                                    ><img class="map-logo map-logo--msc" src="images/logo01.png" alt=""
+                                /></span>
+                                <span class="map-brand-text">
+                                    <span class="map-brand-name">MSC 地中海遊輪</span>
+                                    <span class="map-brand-slogan">歐式時尚度假</span>
+                                </span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+            <!-- ========== /航線地圖 ========== -->
+
             <!--以下開始放置網頁內容，如有BBC不要露出的項目，請於該項目添加上class值「.no_bbc」，BBC就會隱藏-->
 
             <div mgrup="TWC03MZG01">
@@ -143,6 +401,28 @@
         <script src="https://cdn.jsdelivr.net/npm/vue/dist/vue.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/0.21.0/axios.min.js"></script>
         <script src="/action/public/js/act_grup_multi_new.js"></script>
+
+        <!-- 航線地圖（手機版）：按區域按鈕，切換下方顯示的品牌清單 -->
+        <script>
+            // 監聽整個頁面的點擊，再判斷是不是點到區域按鈕
+            //（不直接綁在按鈕上，萬一頁面被其他程式重新產生，按鈕仍然有效）
+            document.addEventListener("click", function (event) {
+                var tab = event.target.closest(".map-tab");
+                if (!tab) return;
+
+                // 先全部取消
+                document.querySelectorAll(".map-tab").forEach(function (item) {
+                    item.setAttribute("aria-pressed", "false");
+                });
+                document.querySelectorAll(".map-region").forEach(function (item) {
+                    item.classList.remove("is-active");
+                });
+
+                // 再打開被按的那一個
+                tab.setAttribute("aria-pressed", "true");
+                document.getElementById(tab.getAttribute("aria-controls")).classList.add("is-active");
+            });
+        </script>
 
         <!-- ↓↓↓ 引用footer ↓↓↓ -->
         <footer class="footer">

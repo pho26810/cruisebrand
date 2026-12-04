@@ -33,6 +33,16 @@
 /*font-family: "Playfair Display", serif;*/
 /*@import url('https://fonts.googleapis.com/css2?family=Cormorant+Unicase:wght@300;400;500;600;700&display=swap');*/
 
+/*Perpetua Titling MT Light 地圖區域英文小字（字型檔在 font 資料夾）*/
+/*font-family: "Perpetua Titling MT", serif;*/
+/*@font-face 一定要寫在所有 @import 後面，否則 @import 會失效*/
+@font-face {
+    font-family: "Perpetua Titling MT";
+    src: url("../font/Perpetua Titling MT/PERTILI.TTF") format("truetype");
+    font-weight: 300;
+    font-display: swap; /* 字型下載完成前先用備用字型顯示，避免文字空白 */
+}
+
 /* index
 -------------------------------------------------
     - Import
