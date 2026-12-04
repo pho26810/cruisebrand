@@ -807,35 +807,19 @@
         letter-spacing: 0.05em;
         white-space: nowrap;
         cursor: pointer;
+        background: linear-gradient(to top, #012749 0%, #063756 100%);
+    }
+
+    /* 選中的按鈕（JS 切換 is-active）
+       注意：漸層算是背景「圖片」，會蓋在背景「顏色」上面，
+       所以這裡用 background（不是 background-color），才能把漸層一起換掉 */
+    .map-tab.is-active {
+        background: #075e80;
     }
 
     .map-tab:focus-visible {
         outline: 2px solid #fff;
         outline-offset: 2px;
-    }
-
-    .map-tab--med {
-        background-color: #075e80;
-    }
-
-    .map-tab--polar {
-        background-color: #326b7d;
-    }
-
-    .map-tab--alaska {
-        background-color: #557eae;
-    }
-
-    .map-tab--river {
-        background-color: #59912d;
-    }
-
-    .map-tab--japan {
-        background-color: #903266;
-    }
-
-    .map-tab--keelung {
-        background-color: #0f8164;
     }
 }
 

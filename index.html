@@ -140,7 +140,7 @@
                 <div class="tablet">
                     <div class="map-tabs">
                         <button
-                            class="map-tab map-tab--med"
+                            class="map-tab map-tab--med is-active"
                             type="button"
                             aria-controls="map-region-med"
                             aria-pressed="true"
@@ -413,6 +413,7 @@
                 // 先全部取消
                 document.querySelectorAll(".map-tab").forEach(function (item) {
                     item.setAttribute("aria-pressed", "false");
+                    item.classList.remove("is-active");
                 });
                 document.querySelectorAll(".map-region").forEach(function (item) {
                     item.classList.remove("is-active");
@@ -420,6 +421,7 @@
 
                 // 再打開被按的那一個
                 tab.setAttribute("aria-pressed", "true");
+                tab.classList.add("is-active");
                 document.getElementById(tab.getAttribute("aria-controls")).classList.add("is-active");
             });
         </script>

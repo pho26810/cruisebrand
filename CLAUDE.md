@@ -73,7 +73,8 @@ BBC 不要露出的元素，請加上 class `.no_bbc`。
 - `.pc` / `.tablet` 會設定 `display`，會蓋掉（或被蓋掉）元素自己的 `display: flex / grid`。所以要用 flex、grid 的元素不直接加 `.pc` / `.tablet`，而是外面多包一層 div 來加。
 - 區域名稱框（膠囊形白框，左右留 12，寬度由文字撐開）、手機版區域按鈕、清單框都用 CSS 畫，不用 Figma 的 SVG；只有講座按鈕的不規則圓形底用 `images/btn-circle.svg`（CSS 背景，電腦／手機共用）。
 - 品牌項目：每一行是 `<a>`，logo 格固定寬、logo 置中，後面是品牌名（Noto Serif TC 粗體）＋標語（黑體）。電腦版 17px / 15px，手機版都是 16px。hover 底線只在 `@media (hover: hover) and (min-width: 769px)` 出現，鍵盤 focus 時也會顯示。
-- 待補：品牌項目與「報名 遊輪講座」的連結目前都是 `#`；手機版區域按鈕的「目前選中」樣式還沒決定（設計稿 6 顆一樣）。
+- 手機版區域按鈕：未選中是漸層 `linear-gradient(to top, #012749, #063756)`，選中（`.map-tab.is-active`，JS 同時切換按鈕和區域的 `is-active`）是 `#075e80`。漸層屬於背景圖片，選中樣式要用 `background` 而不是 `background-color` 才蓋得掉。
+- 待補：品牌項目與「報名 遊輪講座」的連結目前都是 `#`。
 
 ## 圖片
 
