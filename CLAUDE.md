@@ -51,14 +51,15 @@ BBC 不要露出的元素，請加上 class `.no_bbc`。
 
 ## Banner（`.hero`）定位寫法
 
-- `.hero` 只寫一次整體比例（電腦 `1920 / 1000`、手機 `450 / 750`），裡面的圖層全部 `position: absolute`。
+- `.hero` 只寫一次整體比例（電腦 `1920 / 890`、手機 `450 / 608`，高度只算到青色浪底部，下面直接接地圖），裡面的圖層全部 `position: absolute`。
+- `.hero` 沒有 `overflow: hidden`（固定大小的 scroll 按鈕在窄螢幕會超出底部，要壓在地圖上），並設 `z-index: 1` 疊在地圖上。需要裁切的圖層自己裁：陽光靠 `.hero-kv`、稜鏡靠 `.hero-prisms`。新增會超出 banner 的圖層時要記得自己加裁切。
 - 所有位置、尺寸、字級、間距一律寫成「設計稿數字 ÷ 設計稿寬 × 100cqw」（電腦 ÷1920、手機 ÷450），例如 `top: calc(106 / 1920 * 100cqw)`。`.hero` 有 `container-type: inline-size`，所以 `cqw` = banner 寬度的 1%。
 - 高度交給圖片原始比例。貼齊右邊的元素用 `right: 0`，不要算 left。
 - 電腦 / 手機換圖用 HTML 的 `<picture>`，CSS 不寫圖片網址（桂冠背景例外）。只在單一裝置出現的元素用 `default.css` 的 `.pc`（>768 顯示）/ `.tablet`（≤768 顯示，含手機）；不要用 `.mobile`，它只在 ≤480 顯示。
 - 同一元素的電腦版與手機版樣式寫在同一區塊，斷點 768px。
 - 例外：`.hero-scroll` 是固定大小，不跟著 banner 縮放，只有 `top` 跟著比例走。
 - 命名：區塊用 `hero-xxx`，同一種東西的不同款式用 BEM 的 `--`（例如 `hero-wave--dark`、`hero-prism--center`），`is-` 只留給狀態（如 `is-active`）。主視覺叫 `.hero-kv`，對應圖檔 `kv.jpg`。
-- 稜鏡（`.hero-prism`）與電腦版陽光（`.hero-light`）用 CSS `filter` 動畫（`brightness`、`hue-rotate`）做閃爍／變色，稜鏡與陽光明暗同節奏，各稜鏡只用負的 `animation-delay` 錯開。波浪與 scroll 浮動同週期；中間的波浪跟 scroll 同步升降，越往兩側白浪越比深藍浪慢一點。手機版太陽畫在 `kv-m.png` 裡，沒有獨立圖層。
+- 稜鏡（`.hero-prism`）與電腦版陽光（`.hero-light`）用 CSS `filter` 動畫（`brightness`、`hue-rotate`）做閃爍／變色，稜鏡與陽光明暗同節奏，各稜鏡只用負的 `animation-delay` 錯開。波浪與 scroll 浮動同週期；中間的波浪跟 scroll 同步升降，越往兩側青色浪越比深藍浪慢一點。手機版太陽畫在 `kv-m.png` 裡，沒有獨立圖層。
 - 品牌深藍色用 `base.css` 的 `--navy`；`images/wave-*.svg` 裡是直接寫色碼，改色要一起改。
 - 波浪：`images/wave-*.svg` 以設計稿輪廓為底（高低差有減少）；動畫用 SVG 內的 `<animate>`（SMIL，Safari 也支援）讓起伏由中間往左右兩邊傳；電腦版深藍浪任何時候都不可低於主視覺圖底部，否則會穿幫。SVG 上方預留起伏空間，CSS 的 `top`/`height` 因此和設計稿不同（數字見 CSS 註解）。動畫寫在 SVG 裡，`prefers-reduced-motion` 關不掉。重新產生 SVG 的腳本不在專案內。
 

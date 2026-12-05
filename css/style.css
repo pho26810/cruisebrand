@@ -21,16 +21,23 @@
     【高度】
     圖片高度都交給圖片原始比例撐開（height: auto），
     只有 .hero 本身寫一次整體比例。
+    banner 高度只算到青色浪的底部（電腦 831+59=890、手機 566+42=608），
+    下面直接接航線地圖，中間不留白。
+
+    【沒有 overflow: hidden】
+    scroll 按鈕是固定大小，螢幕變窄時會超出 banner 底部，
+    所以 .hero 不裁切，讓按鈕壓在地圖上（z-index: 1 讓 banner 疊在地圖上面）。
+    需要裁切的圖層各自處理：陽光由 .hero-kv 裁、稜鏡由 .hero-prisms 裁。
 
     斷點：768px（和範本 default.css 一致）
 ===============================================*/
 
 .hero {
     position: relative;
-    overflow: hidden;
+    z-index: 1; /* 疊在地圖上面，超出底部的 scroll 按鈕才不會被地圖蓋住 */
     isolation: isolate; /* 讓稜鏡的混色只作用在 banner 內 */
     container-type: inline-size; /* 讓裡面可以用 cqw */
-    aspect-ratio: 1920 / 1000;
+    aspect-ratio: 1920 / 890;
 }
 
 /* banner 內所有圖層都用絕對定位，預設滿版，
@@ -52,7 +59,7 @@
 
 @media (max-width: 768px) {
     .hero {
-        aspect-ratio: 450 / 750;
+        aspect-ratio: 450 / 608;
     }
 }
 
@@ -111,20 +118,10 @@
 }
 
 /*-----------------------------------------------
-    手機版圖層：船、海水、品牌 logo
+    手機版圖層：品牌 logo
 -----------------------------------------------*/
 
 @media (max-width: 768px) {
-    .hero-ships {
-        left: 0;
-        top: calc(232 / 450 * 100cqw);
-    }
-
-    .hero-water {
-        left: 0;
-        top: calc(357 / 450 * 100cqw);
-    }
-
     .hero-logos {
         left: calc(33 / 450 * 100cqw);
         top: calc(186 / 450 * 100cqw);
@@ -148,40 +145,30 @@
 
 .hero-wave--dark {
     top: calc(779 / 1920 * 100cqw); /* 設計稿 789，往上留 10 */
-    height: calc(115 / 1920 * 100cqw); /* 設計稿 105，多 10 */
+    height: calc(111 / 1920 * 100cqw); /* 設計稿 105，多 10；再少 4，底部對齊 banner 底（779+111=890），不超出 */
     background-image: url("../images/wave-dark.svg");
 }
 
-.hero-wave--white {
+.hero-wave--teal {
     top: calc(831 / 1920 * 100cqw); /* 設計稿 841，往上留 10 */
     height: calc(59 / 1920 * 100cqw); /* 設計稿 49，多 10 */
-    background-image: url("../images/wave-white.svg");
+    background-image: url("../images/wave-teal.svg");
 }
 
-/* 白浪下方補白色，接到 banner 底部 */
-.hero-wave-fill {
-    left: 0;
-    top: calc(889 / 1920 * 100cqw);
-    bottom: 0;
-    background-color: #fff;
-}
 
 @media (max-width: 768px) {
     .hero-wave--dark {
-        top: calc(569 / 450 * 100cqw); /* 設計稿 575，往上留 6 */
-        height: calc(83 / 450 * 100cqw); /* 設計稿 77，多 6 */
+        top: calc(529 / 450 * 100cqw); /* 設計稿 575，往上留 6，再整體上移 40 */
+        height: calc(79 / 450 * 100cqw); /* 設計稿 77，多 6；再少 4，底部對齊 banner 底（529+79=608），不超出 */
         background-image: url("../images/wave-dark-m.svg");
     }
 
-    .hero-wave--white {
-        top: calc(606 / 450 * 100cqw); /* 設計稿 612，往上留 6 */
+    .hero-wave--teal {
+        top: calc(566 / 450 * 100cqw); /* 設計稿 612，往上留 6，再整體上移 40 */
         height: calc(42 / 450 * 100cqw); /* 設計稿 36，多 6 */
-        background-image: url("../images/wave-white-m.svg");
+        background-image: url("../images/wave-teal-m.svg");
     }
 
-    .hero-wave-fill {
-        top: calc(647 / 450 * 100cqw);
-    }
 }
 
 /*-----------------------------------------------
@@ -215,7 +202,7 @@
 @media (max-width: 768px) {
     .hero-subtitle {
         left: calc(102 / 450 * 100cqw);
-        top: calc(511 / 450 * 100cqw);
+        top: calc(471 / 450 * 100cqw); /* 設計稿 511，整體上移 40 */
         width: calc(256 / 450 * 100cqw);
     }
 }
@@ -255,7 +242,7 @@
     .hero-laurels {
         left: 0;
         right: 0; /* 左右貼齊 banner，再用 justify-content 讓每行置中 */
-        top: calc(460 / 450 * 100cqw);
+        top: calc(420 / 450 * 100cqw); /* 設計稿 460，整體上移 40 */
         flex-wrap: wrap;
         justify-content: center;
         column-gap: calc(6 / 450 * 100cqw);
@@ -308,6 +295,7 @@
 
 .hero-prisms {
     inset: 0;
+    overflow: hidden; /* .hero 沒有裁切，稜鏡超出 banner 的部分在這裡裁掉 */
     pointer-events: none;
 }
 
@@ -456,7 +444,7 @@
 
 @media (max-width: 768px) {
     .hero-scroll {
-        top: calc(613 / 450 * 100cqw);
+        top: calc(573 / 450 * 100cqw); /* 設計稿 613，整體上移 40 */
         width: 55px;
         font-size: 11px;
     }
