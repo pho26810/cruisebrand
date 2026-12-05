@@ -155,7 +155,6 @@
     background-image: url("../images/wave-teal.svg");
 }
 
-
 @media (max-width: 768px) {
     .hero-wave--dark {
         top: calc(529 / 450 * 100cqw); /* 設計稿 575，往上留 6，再整體上移 40 */
@@ -168,7 +167,6 @@
         height: calc(42 / 450 * 100cqw); /* 設計稿 36，多 6 */
         background-image: url("../images/wave-teal-m.svg");
     }
-
 }
 
 /*-----------------------------------------------
@@ -502,12 +500,27 @@
     display: flex;
     flex-direction: column; /* 兩行字上下排 */
     padding-bottom: calc(8 / 1920 * 100cqw); /* 文字稍微往上，對齊設計稿 */
-    background: url("../images/btn-circle.svg") center / contain no-repeat; /* 不規則的圓形底 */
     color: #021d4c;
     font-weight: 700;
     font-size: calc(19 / 1920 * 100cqw);
     line-height: calc(22 / 1920 * 100cqw);
     letter-spacing: 0.05em;
+}
+
+/* 不規則的圓形底：放在 ::before，只轉底圖、文字不動 */
+.map-seminar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1; /* 在文字後面（.map-seminar 有 z-index，不會跑到地圖後面） */
+    background: url("../images/btn-circle.svg") center / contain no-repeat;
+    animation: map-seminar-spin 10s linear infinite; /* 10 秒轉一圈，等速 */
+}
+
+@keyframes map-seminar-spin {
+    to {
+        rotate: 360deg;
+    }
 }
 
 .map-seminar:focus-visible {
@@ -716,7 +729,7 @@
     right: 0;
     top: calc(100% + 11 / 1920 * 100cqw);
     height: 1px; /* 固定 1px，不跟著縮放（用比例算，小螢幕會小於 1px 而變模糊或消失） */
-    background-color: rgba(255, 255, 255, 0.6);
+    background-color: #fff;
     opacity: 0;
     translate: 0 calc(-8 / 1920 * 100cqw); /* 往上 8（設計稿數字） */
     transition:
@@ -767,6 +780,51 @@
     .map-brand:hover .map-brand-text::after {
         opacity: 1;
         translate: 0 0;
+    }
+}
+
+/*-----------------------------------------------
+    區域標題：捲到地圖時從模糊到清楚（只播一次）
+    JS（js/map.js）先在 <html> 加 .map-anim，標題捲進畫面再加 .map-seen
+    JS 沒執行時兩個 class 都沒有，標題直接正常顯示
+-----------------------------------------------*/
+
+.map-anim .map-region-head {
+    filter: blur(calc(8 / 1920 * 100cqw));
+}
+
+.map-anim .map-label {
+    filter: blur(calc(4 / 450 * 100cqw));
+}
+
+.map-anim.map-seen .map-region-head,
+.map-anim.map-seen .map-label {
+    filter: blur(0);
+    transition: filter 1s ease-out;
+}
+
+/*-----------------------------------------------
+    品牌 logo 光暈（只有電腦版）
+    drop-shadow 會沿著去背 logo 的形狀發光
+-----------------------------------------------*/
+
+@media (min-width: 769px) {
+    .map-logo {
+        --logo-glow: calc(6 / 1920 * 100cqw); /* 光暈半徑 */
+        animation: map-logo-glow 2s ease-in-out infinite alternate; /* 無 ↔ 亮，來回循環 */
+    }
+}
+
+/* 疊兩層讓光更明顯；from、to 層數要一樣才能平滑過渡 */
+@keyframes map-logo-glow {
+    from {
+        filter: drop-shadow(0 0 var(--logo-glow) rgba(255, 255, 255, 0))
+            drop-shadow(0 0 var(--logo-glow) rgba(255, 255, 255, 0));
+    }
+
+    to {
+        filter: drop-shadow(0 0 var(--logo-glow) rgba(255, 255, 255, 1))
+            drop-shadow(0 0 var(--logo-glow) rgba(255, 255, 255, 1));
     }
 }
 
@@ -943,5 +1001,26 @@
 
     .hero-laurel {
         transition: none; /* 大小直接切換，不播縮放過程 */
+    }
+
+    .map-seminar::before {
+        animation: none;
+    }
+}
+
+/* 減少動態效果：區域標題不模糊 */
+@media (prefers-reduced-motion: reduce) {
+    .map-anim .map-region-head,
+    .map-anim .map-label {
+        filter: none;
+    }
+}
+
+/* 減少動態效果：logo 光暈改為靜態 */
+@media (prefers-reduced-motion: reduce) and (min-width: 769px) {
+    .map-logo {
+        animation: none;
+        filter: drop-shadow(0 0 var(--logo-glow) rgba(255, 255, 255, 1))
+            drop-shadow(0 0 var(--logo-glow) rgba(255, 255, 255, 1));
     }
 }

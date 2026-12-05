@@ -399,29 +399,8 @@
         <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/0.21.0/axios.min.js"></script>
         <script src="/action/public/js/act_grup_multi_new.js"></script>
 
-        <!-- 航線地圖（手機版）：按區域按鈕，切換下方顯示的品牌清單 -->
-        <script>
-            // 監聽整個頁面的點擊，再判斷是不是點到區域按鈕
-            //（不直接綁在按鈕上，萬一頁面被其他程式重新產生，按鈕仍然有效）
-            document.addEventListener("click", function (event) {
-                var tab = event.target.closest(".map-tab");
-                if (!tab) return;
-
-                // 先全部取消
-                document.querySelectorAll(".map-tab").forEach(function (item) {
-                    item.setAttribute("aria-pressed", "false");
-                    item.classList.remove("is-active");
-                });
-                document.querySelectorAll(".map-region").forEach(function (item) {
-                    item.classList.remove("is-active");
-                });
-
-                // 再打開被按的那一個
-                tab.setAttribute("aria-pressed", "true");
-                tab.classList.add("is-active");
-                document.getElementById(tab.getAttribute("aria-controls")).classList.add("is-active");
-            });
-        </script>
+        <!-- 航線地圖：手機版區域切換、標題模糊到清楚 -->
+        <script src="js/map.js"></script>
 
         <!-- ↓↓↓ 引用footer ↓↓↓ -->
         <footer class="footer">

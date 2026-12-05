@@ -70,10 +70,12 @@ BBC 不要露出的元素，請加上 class `.no_bbc`。
 - 背景 `section01_bg.webp` / `section01-m_bg_2x.webp`（用 `<picture>` 換圖）已含地圖、光柱、光點；CSS 只疊文字、按鈕、logo。
 - 電腦版定位：`.map-region--xxx` 的位置 = 設計稿上區域名稱框的左上角；`.map-brands--xxx` 以名稱框為基準偏移。區域代號：`med`（地中海、北歐）、`polar`（極地）、`alaska`（阿拉斯加）、`river`（萊茵河、多瑙河）、`japan`（日本）、`keelung`（基隆港）。
 - 電腦版和手機版共用同一份品牌清單 HTML，改文字只改一處。手機版地圖上的小標（`.map-label`）和區域按鈕（`.map-tab`）是另外的元素。
-- 手機版切換：6 個 `.map-region` 疊在同一位置，只顯示有 `is-active` 的那一個（預設地中海、北歐）。切換的 JS 寫在 `index.html` 底部，以按鈕的 `aria-controls` 找到對應區域，並更新 `aria-pressed`。事件綁在 `document` 上，不直接綁在按鈕上，以免頁面被 Vue（`act_grup_multi_new.js`）重新產生後失效。
+- 手機版切換：6 個 `.map-region` 疊在同一位置，只顯示有 `is-active` 的那一個（預設地中海、北歐）。切換的 JS 寫在 `js/map.js`（`index.html` 底部引用），以按鈕的 `aria-controls` 找到對應區域，並更新 `aria-pressed`。事件綁在 `document` 上，不直接綁在按鈕上，以免頁面被 Vue（`act_grup_multi_new.js`）重新產生後失效。
 - `.pc` / `.tablet` 會設定 `display`，會蓋掉（或被蓋掉）元素自己的 `display: flex / grid`。所以要用 flex、grid 的元素不直接加 `.pc` / `.tablet`，而是外面多包一層 div 來加。
-- 區域名稱框（膠囊形白框，左右留 12，寬度由文字撐開）、手機版區域按鈕、清單框都用 CSS 畫，不用 Figma 的 SVG；只有講座按鈕的不規則圓形底用 `images/btn-circle.svg`（CSS 背景，電腦／手機共用）。
+- 區域名稱框（膠囊形白框，左右留 12，寬度由文字撐開）、手機版區域按鈕、清單框都用 CSS 畫，不用 Figma 的 SVG；只有講座按鈕的不規則圓形底用 `images/btn-circle.svg`（放在 `.map-seminar::before`，10 秒等速旋轉一圈、文字不動；電腦／手機共用，減少動態效果時停止）。
 - 品牌項目：每一行是 `<a>`，logo 格固定寬、logo 置中，後面是品牌名（Noto Serif TC 粗體）＋標語（黑體）。電腦版 17px / 15px，手機版都是 16px。hover 效果（字級變 20 / 17、logo `scale(1.48)`、底線由上往下 8 淡入，皆 0.3 秒）只在 `@media (hover: hover) and (min-width: 769px)` 出現，鍵盤 focus 時（電腦版）也會套用。
+- 區域標題（電腦 `.map-region-head`、手機 `.map-label`）捲到地圖時從模糊到清楚，1 秒、只播一次、6 區同時。`js/map.js` 先在 `<html>` 加 `.map-anim`（模糊起始狀態），任一標題捲到觸發線（畫面高度的電腦 70%、手機 90%，`js/map.js` 開頭的 `TRIGGER_PC` / `TRIGGER_MOBILE`）以上再加 `.map-seen`（只看地圖上緣會太早觸發，標題還在畫面外就播完）；JS 沒執行時標題正常顯示。減少動態效果時不模糊。
+- 品牌 logo 光暈（只有電腦版，整段寫在 `@media (min-width: 769px)` 裡）：`filter: drop-shadow` 白光（半徑 4、亮度 1，疊兩層讓光比較集中明顯），從無到有再到無，一直循環（2 秒變亮、2 秒變暗，`alternate`）。光暈半徑用 `--logo-glow`。減少動態效果時只顯示靜態光暈。
 - 手機版區域按鈕：未選中是漸層 `linear-gradient(to top, #012749, #063756)`，選中（`.map-tab.is-active`，JS 同時切換按鈕和區域的 `is-active`）是 `#075e80`。漸層屬於背景圖片，選中樣式要用 `background` 而不是 `background-color` 才蓋得掉。
 - 待補：品牌項目與「報名 遊輪講座」的連結目前都是 `#`。
 
