@@ -38,7 +38,7 @@ BBC 不要露出的元素，請加上 class `.no_bbc`。
 
 載入順序很重要：`base.css` → `default.css` → `style.css`。
 
-- `css/base.css`：`:root` 上的設計變數（字級 `--fs-*` 以 `--fs-df` 為 rem 基準，並在 1600/1440/1280/768/320 斷點縮小；色階 `--black*`、`--white*`、`--dark*`、`--pale*`；字型；`--max-width`）。Google Fonts 的 `@import` 也放在這裡，未使用的已註解；自備字型的 `@font-face` 也寫在這裡，且必須放在所有 `@import` 後面（否則 `@import` 會失效）。
+- `css/base.css`：`:root` 上的設計變數（hover 的 transition 時間 `--hover-duration`，style.css 新增 hover 效果時沿用，不寫死 `0.3s`；字級 `--fs-*` 以 `--fs-df` 為 rem 基準，並在 1600/1440/1280/768/320 斷點縮小；色階 `--black*`、`--white*`、`--dark*`、`--pale*`；字型；`--max-width`）。Google Fonts 的 `@import` 也放在這裡，未使用的已註解；自備字型的 `@font-face` 也寫在這裡，且必須放在所有 `@import` 後面（否則 `@import` 會失效）。
 - `css/default.css`：共用 reset 與範本工具 class，請優先沿用而不要重寫：`.wrapper`/`#wrapper`（頁面容器，最大 1920px；螢幕 1921px 以上不限寬）、`.df-width`（置中內容區）、`.pc`/`.tablet`/`.mobile` 顯示切換（≤768px、≤480px）、`.df-box`/`.df-mask`/`.df-close`（彈窗）、`.df-video`、`.gotop`、`.btn`。另外也會隱藏 `.topbanner*` 與 `.findout`。
 - `css/style.css`：本活動頁專屬樣式，新增的樣式請寫在這裡。
 
@@ -46,8 +46,8 @@ BBC 不要露出的元素，請加上 class `.no_bbc`。
 
 - 全站字型是 Noto Serif TC（思源明體），由 `base.css` 的 `--font-family` 指定（`.wrapper`、`.df-box` 套用）。Google Fonts 載入 200～700 的粗細；用到新的粗細前先確認網址有載入，否則瀏覽器會用相近粗細或模擬。
 - `--font-family3` 是黑體，目前用在地圖品牌清單的標語。它的第一順位 Noto Sans TC 沒有 `@import`，所以實際會顯示電腦內建的黑體（Windows 是微軟正黑體、Mac 是黑體-繁或蘋方）。
-- 英文小字用 Perpetua Titling MT Light（`font/Perpetua Titling MT/PERTILI.TTF`），以 `@font-face` 寫在 `base.css`，`font-weight: 300`。網頁使用授權已確認。
-- 上線後若英文字型沒出現，檢查 IIS 是否有 `.ttf` 的 MIME 類型（`font/ttf`）。
+- 英文小字用 Perpetua Titling MT Light（`font/Perpetua Titling MT/PERTILI.woff2`（由 `PERTILI.TTF` 以 `woff2_compress` 轉出）），以 `@font-face` 寫在 `base.css`，`font-weight: 300`。網頁使用授權已確認。
+- 上線後若英文字型或圖片沒出現，檢查 IIS 是否有 `.woff2`（`font/woff2`）與 `.webp`（`image/webp`）的 MIME 類型。
 
 ## Banner（`.hero`）定位寫法
 
@@ -58,8 +58,8 @@ BBC 不要露出的元素，請加上 class `.no_bbc`。
 - 電腦 / 手機換圖用 HTML 的 `<picture>`，CSS 不寫圖片網址（桂冠背景例外）。只在單一裝置出現的元素用 `default.css` 的 `.pc`（>768 顯示）/ `.tablet`（≤768 顯示，含手機）；不要用 `.mobile`，它只在 ≤480 顯示。
 - 同一元素的電腦版與手機版樣式寫在同一區塊，斷點 768px。
 - 例外：`.hero-scroll` 是固定大小，不跟著 banner 縮放，只有 `top` 跟著比例走。
-- 命名：區塊用 `hero-xxx`，同一種東西的不同款式用 BEM 的 `--`（例如 `hero-wave--dark`、`hero-prism--center`），`is-` 只留給狀態（如 `is-active`）。主視覺叫 `.hero-kv`，對應圖檔 `kv.jpg`。
-- 稜鏡（`.hero-prism`）與電腦版陽光（`.hero-light`）用 CSS `filter` 動畫（`brightness`、`hue-rotate`）做閃爍／變色，稜鏡與陽光明暗同節奏，各稜鏡只用負的 `animation-delay` 錯開。波浪與 scroll 浮動同週期；中間的波浪跟 scroll 同步升降，越往兩側青色浪越比深藍浪慢一點。手機版太陽畫在 `kv-m.png` 裡，沒有獨立圖層。
+- 命名：區塊用 `hero-xxx`，同一種東西的不同款式用 BEM 的 `--`（例如 `hero-wave--dark`、`hero-prism--center`），`is-` 只留給狀態（如 `is-active`）。主視覺叫 `.hero-kv`，對應圖檔 `kv.webp`。
+- 稜鏡（`.hero-prism`）與電腦版陽光（`.hero-light`）用 CSS `filter` 動畫（`brightness`、`hue-rotate`）做閃爍／變色，稜鏡與陽光明暗同節奏，各稜鏡只用負的 `animation-delay` 錯開。波浪與 scroll 浮動同週期；中間的波浪跟 scroll 同步升降，越往兩側青色浪越比深藍浪慢一點。手機版太陽畫在 `kv-m.webp` 裡，沒有獨立圖層。
 - 品牌深藍色用 `base.css` 的 `--navy`；`images/wave-*.svg` 裡是直接寫色碼，改色要一起改。
 - 波浪：`images/wave-*.svg` 以設計稿輪廓為底（高低差有減少）；動畫用 SVG 內的 `<animate>`（SMIL，Safari 也支援）讓起伏由中間往左右兩邊傳；電腦版深藍浪任何時候都不可低於主視覺圖底部，否則會穿幫。SVG 上方預留起伏空間，CSS 的 `top`/`height` 因此和設計稿不同（數字見 CSS 註解）。動畫寫在 SVG 裡，`prefers-reduced-motion` 關不掉。重新產生 SVG 的腳本不在專案內。
 
@@ -67,19 +67,21 @@ BBC 不要露出的元素，請加上 class `.no_bbc`。
 
 - Figma 來源：電腦版 `section01`（node `70:603`）、手機版 `section1-m`（node `73:723`），檔案 key `8xcd3NwXKBnxjcMNGhgHZO`。
 - 寫法同 banner：`.map` 只寫一次整體比例（電腦 `1920 / 916`、手機 `450 / 748`），裡面全部 `position: absolute`，數字一律「設計稿數字 ÷ 1920（手機 ÷450）× 100cqw」。
-- 背景 `section01_bg.jpg` / `section01-m_bg_2x.jpg`（用 `<picture>` 換圖）已含地圖、光柱、光點；CSS 只疊文字、按鈕、logo。
+- 背景 `section01_bg.webp` / `section01-m_bg_2x.webp`（用 `<picture>` 換圖）已含地圖、光柱、光點；CSS 只疊文字、按鈕、logo。
 - 電腦版定位：`.map-region--xxx` 的位置 = 設計稿上區域名稱框的左上角；`.map-brands--xxx` 以名稱框為基準偏移。區域代號：`med`（地中海、北歐）、`polar`（極地）、`alaska`（阿拉斯加）、`river`（萊茵河、多瑙河）、`japan`（日本）、`keelung`（基隆港）。
 - 電腦版和手機版共用同一份品牌清單 HTML，改文字只改一處。手機版地圖上的小標（`.map-label`）和區域按鈕（`.map-tab`）是另外的元素。
 - 手機版切換：6 個 `.map-region` 疊在同一位置，只顯示有 `is-active` 的那一個（預設地中海、北歐）。切換的 JS 寫在 `index.html` 底部，以按鈕的 `aria-controls` 找到對應區域，並更新 `aria-pressed`。事件綁在 `document` 上，不直接綁在按鈕上，以免頁面被 Vue（`act_grup_multi_new.js`）重新產生後失效。
 - `.pc` / `.tablet` 會設定 `display`，會蓋掉（或被蓋掉）元素自己的 `display: flex / grid`。所以要用 flex、grid 的元素不直接加 `.pc` / `.tablet`，而是外面多包一層 div 來加。
 - 區域名稱框（膠囊形白框，左右留 12，寬度由文字撐開）、手機版區域按鈕、清單框都用 CSS 畫，不用 Figma 的 SVG；只有講座按鈕的不規則圓形底用 `images/btn-circle.svg`（CSS 背景，電腦／手機共用）。
-- 品牌項目：每一行是 `<a>`，logo 格固定寬、logo 置中，後面是品牌名（Noto Serif TC 粗體）＋標語（黑體）。電腦版 17px / 15px，手機版都是 16px。hover 底線只在 `@media (hover: hover) and (min-width: 769px)` 出現，鍵盤 focus 時也會顯示。
+- 品牌項目：每一行是 `<a>`，logo 格固定寬、logo 置中，後面是品牌名（Noto Serif TC 粗體）＋標語（黑體）。電腦版 17px / 15px，手機版都是 16px。hover 效果（字級變 20 / 17、logo `scale(1.48)`、底線由上往下 8 淡入，皆 0.3 秒）只在 `@media (hover: hover) and (min-width: 769px)` 出現，鍵盤 focus 時（電腦版）也會套用。
 - 手機版區域按鈕：未選中是漸層 `linear-gradient(to top, #012749, #063756)`，選中（`.map-tab.is-active`，JS 同時切換按鈕和區域的 `is-active`）是 `#075e80`。漸層屬於背景圖片，選中樣式要用 `background` 而不是 `background-color` 才蓋得掉。
 - 待補：品牌項目與「報名 遊輪講座」的連結目前都是 `#`。
 
 ## 圖片
 
-`images/` 的命名規則：`*_2x.png` 為高解析度（retina）版本，`-m` 結尾為手機版（例如 `kv.jpg` / `kv-m.png`、`h1.png` / `h1-m.png`、`prism-top.png` / `prism-top-m.png`）。
+`images/` 的命名規則：`*_2x` 為高解析度（retina）版本，`-m` 結尾為手機版（例如 `kv.webp` / `kv-m.webp`、`h1.webp` / `h1-m.png`、`prism-top.webp` / `prism-top-m.png`）。
+
+大圖（主視覺、陽光、地圖背景、電腦版稜鏡、標題）用 WebP，以 `cwebp`（`brew install webp`）轉出：照片 `-q 80 -m 6`；有透明的 `-q 80 -alpha_q 90`，陽光的光暈用 `-alpha_q 80 -alpha_filter best`（再低會出現一圈圈色階斷層）。小於 20KB 的圖維持 PNG。
 
 - 品牌 logo（皆為 2x 圖，CSS 設定顯示寬度）：`logo01` MSC、`logo02` RCI 皇家加勒比、`logo03` 公主（電腦版有大小兩種尺寸，共用同一張，小的加 `.map-logo--small`）、`logo04` 維京、`logo05` HX、`logo06` 意鉑 EJ。
 - Figma MCP 只能下載原尺寸（1x）的圖；需要 2x 時，請使用者從 Figma 用 Export 2x 輸出到 `images/`。

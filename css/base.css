@@ -7,7 +7,7 @@
 /*Montserrat 預設-英文字體*/
 /*font-family: "Montserrat", sans-serif;*/
 /*@import url('https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300..700;1,300..700&display=swap');*/
-@import url("https://fonts.googleapis.com/css2?family=Nuosu+SIL&display=swap");
+/*@import url("https://fonts.googleapis.com/css2?family=Nuosu+SIL&display=swap");*/ /* 沒用到，停用以減少一次字型請求 */
 /*Noto Serif Traditional Chinese 明體*/
 /*font-family: "Noto Serif TC", serif;*/
 /*@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@200..900&display=swap');*/
@@ -38,7 +38,7 @@
 /*@font-face 一定要寫在所有 @import 後面，否則 @import 會失效*/
 @font-face {
     font-family: "Perpetua Titling MT";
-    src: url("../font/Perpetua Titling MT/PERTILI.TTF") format("truetype");
+    src: url("../font/Perpetua Titling MT/PERTILI.woff2") format("woff2");
     font-weight: 300;
     font-display: swap; /* 字型下載完成前先用備用字型顯示，避免文字空白 */
 }
@@ -99,6 +99,9 @@
 
     /*英文標題大字*/
     --font-family-eng2: "Cormorant Unicase", serif;
+
+    /*hover 過渡時間：style.css 裡所有 hover 的 transition 共用，改這裡全部一起變*/
+    --hover-duration: 0.3s;
 
     /*black*/
     --black01: rgb(0, 0, 0);

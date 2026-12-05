@@ -274,7 +274,7 @@
    （只在「有滑鼠」而且是「電腦版排版（大於 768）」時） */
 @media (hover: hover) and (min-width: 769px) {
     .hero-laurel {
-        transition: transform 0.3s ease; /* 放大、縮小時平滑過渡 */
+        transition: transform var(--hover-duration) ease; /* 放大、縮小時平滑過渡 */
     }
 
     /* 當列表裡有桂冠被 hover 時（:has），其他的（:not(:hover)）縮小；
@@ -657,6 +657,11 @@
 }
 
 /* logo 圖是 2 倍大，這裡設定顯示寬度（高度依比例） */
+/* hover 時放大，transition 讓放大過程平滑（放大寫在下方 hover 區塊） */
+.map-logo {
+    transition: transform var(--hover-duration) ease;
+}
+
 .map-logo--msc {
     width: calc(49 / 1920 * 100cqw);
 }
@@ -694,34 +699,74 @@
 .map-brand-name {
     font-weight: 700;
     font-size: calc(17 / 1920 * 100cqw);
+    transition: font-size var(--hover-duration) ease; /* hover 變大時平滑過渡 */
 }
 
 .map-brand-slogan {
     font-family: var(--font-family3); /* 黑體（base.css） */
     font-size: calc(15 / 1920 * 100cqw);
+    transition: font-size var(--hover-duration) ease;
 }
 
-/* hover 底線：平常透明，滑鼠移入才出現 */
+/* hover 底線：平常透明，而且比最終位置高 8；滑鼠移入時往下移到原位並淡入 */
 .map-brand-text::after {
     content: "";
     position: absolute;
     left: 0;
     right: 0;
     top: calc(100% + 11 / 1920 * 100cqw);
-    height: calc(2 / 1920 * 100cqw);
+    height: 1px; /* 固定 1px，不跟著縮放（用比例算，小螢幕會小於 1px 而變模糊或消失） */
     background-color: rgba(255, 255, 255, 0.6);
     opacity: 0;
-    transition: opacity 0.3s ease;
+    translate: 0 calc(-8 / 1920 * 100cqw); /* 往上 8（設計稿數字） */
+    transition:
+        opacity var(--hover-duration) ease,
+        translate var(--hover-duration) ease;
 }
 
-/* 用鍵盤 Tab 選到時也顯示底線 */
-.map-brand:focus-visible .map-brand-text::after {
-    opacity: 1;
+/*-----------------------------------------------
+    品牌 hover 效果（電腦版）
+    字級變大（品牌名 17→20、標語 15→17）、logo 放大 1.48 倍、底線由上往下淡入。
+    用鍵盤 Tab 選到時（:focus-visible）效果相同。
+    字級用 font-size 而不是 scale：品牌名和標語放大倍率不同，scale 會讓兩段字的間距跑掉。
+    logo 用 scale：只是視覺放大，不會推擠旁邊的文字。
+-----------------------------------------------*/
+
+@media (min-width: 769px) {
+    .map-brand:focus-visible .map-brand-name {
+        font-size: calc(20 / 1920 * 100cqw);
+    }
+
+    .map-brand:focus-visible .map-brand-slogan {
+        font-size: calc(17 / 1920 * 100cqw);
+    }
+
+    .map-brand:focus-visible .map-logo {
+        transform: scale(1.48);
+    }
+
+    .map-brand:focus-visible .map-brand-text::after {
+        opacity: 1;
+        translate: 0 0;
+    }
 }
 
 @media (hover: hover) and (min-width: 769px) {
+    .map-brand:hover .map-brand-name {
+        font-size: calc(20 / 1920 * 100cqw);
+    }
+
+    .map-brand:hover .map-brand-slogan {
+        font-size: calc(17 / 1920 * 100cqw);
+    }
+
+    .map-brand:hover .map-logo {
+        transform: scale(1.48);
+    }
+
     .map-brand:hover .map-brand-text::after {
         opacity: 1;
+        translate: 0 0;
     }
 }
 
