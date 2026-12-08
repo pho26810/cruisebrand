@@ -59,7 +59,7 @@ BBC 不要露出的元素，請加上 class `.no_bbc`。
 - 同一元素的電腦版與手機版樣式寫在同一區塊，斷點 768px。
 - 例外：`.hero-scroll` 是固定大小，不跟著 banner 縮放，只有 `top` 跟著比例走。
 - 命名：區塊用 `hero-xxx`，同一種東西的不同款式用 BEM 的 `--`（例如 `hero-wave--dark`、`hero-prism--center`），`is-` 只留給狀態（如 `is-active`）。主視覺叫 `.hero-kv`，對應圖檔 `kv.webp`。
-- 稜鏡（`.hero-prism`）與電腦版陽光（`.hero-light`）用 CSS `filter` 動畫（`brightness`、`hue-rotate`）做閃爍／變色，稜鏡與陽光明暗同節奏，各稜鏡只用負的 `animation-delay` 錯開。波浪與 scroll 浮動同週期；中間的波浪跟 scroll 同步升降，越往兩側青色浪越比深藍浪慢一點。手機版太陽畫在 `kv-m.webp` 裡，沒有獨立圖層。
+- 稜鏡（`.hero-prism`）與陽光（`.hero-light`）用 CSS `filter` 動畫（`brightness`、`hue-rotate`）做閃爍／變色，稜鏡與陽光明暗同節奏，各稜鏡只用負的 `animation-delay` 錯開。波浪與 scroll 浮動同週期；中間的波浪跟 scroll 同步升降，越往兩側青色浪越比深藍浪慢一點。陽光電腦／手機共用同一個 `.hero-light`（`<picture>` 換 `light_2x.webp` / `light-m_2x.webp`），動畫相同，手機版只在 768 以下改 `transform-origin`（太陽中心：電腦 679, 38；手機 314, 18）。
 - 品牌深藍色用 `base.css` 的 `--navy`；`images/wave-*.svg` 裡是直接寫色碼，改色要一起改。
 - 波浪：`images/wave-*.svg` 以設計稿輪廓為底（高低差有減少）；動畫用 SVG 內的 `<animate>`（SMIL，Safari 也支援）讓起伏由中間往左右兩邊傳；電腦版深藍浪任何時候都不可低於主視覺圖底部，否則會穿幫。SVG 上方預留起伏空間，CSS 的 `top`/`height` 因此和設計稿不同（數字見 CSS 註解）。動畫寫在 SVG 裡，`prefers-reduced-motion` 關不掉。重新產生 SVG 的腳本不在專案內。
 
@@ -81,7 +81,7 @@ BBC 不要露出的元素，請加上 class `.no_bbc`。
 
 ## 圖片
 
-`images/` 的命名規則：`*_2x` 為高解析度（retina）版本，`-m` 結尾為手機版（例如 `kv.webp` / `kv-m.webp`、`h1.webp` / `h1-m.png`、`prism-top.webp` / `prism-top-m.png`）。
+`images/` 的命名規則：`*_2x` 為高解析度（retina）版本，`-m` 結尾為手機版（例如 `kv.webp` / `kv-m.webp`、`light_2x.webp` / `light-m_2x.webp`、`h1.webp` / `h1-m.png`、`prism-top.webp` / `prism-top-m.png`）。
 
 大圖（主視覺、陽光、地圖背景、電腦版稜鏡、標題）用 WebP，以 `cwebp`（`brew install webp`）轉出：照片 `-q 80 -m 6`；有透明的 `-q 80 -alpha_q 90`，陽光的光暈用 `-alpha_q 80 -alpha_filter best`（再低會出現一圈圈色階斷層）。小於 20KB 的圖維持 PNG。
 
