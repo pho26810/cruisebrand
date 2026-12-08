@@ -606,12 +606,12 @@ hr {
     公司用
 -----------------------------------------------*/
 /*隱藏標頭*/
-.topbanner,
+/*.topbanner,
 .topbanner_b2b,
 .topbanner_bbc {
     display: none;
     height: 0;
-}
+}*/
 .findout {
     /*下架商品用*/
     display: none;
