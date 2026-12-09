@@ -675,9 +675,12 @@
 }
 
 /* logo 圖是 2 倍大，這裡設定顯示寬度（高度依比例） */
-/* hover 時放大，transition 讓放大過程平滑（放大寫在下方 hover 區塊） */
+/* hover 時放大，transition 讓放大過程平滑（放大寫在下方 hover 區塊）
+   cubic-bezier(0.25, 0.8, 0.25, 1)：緩動曲線，一開始較快、最後慢慢停下，比 ease 柔和
+   will-change: transform：先告訴瀏覽器這張圖會放大，讓它預先放到獨立圖層，放大時不用每格重畫（含光暈） */
 .map-logo {
-    transition: transform var(--hover-duration) ease;
+    transition: transform var(--hover-duration) cubic-bezier(0.25, 0.8, 0.25, 1);
+    will-change: transform;
 }
 
 .map-logo--msc {
@@ -704,33 +707,48 @@
     width: calc(31 / 1920 * 100cqw);
 }
 
-/* 品牌名＋標語：position: relative 是給 hover 底線定位用 */
+/* 品牌名＋標語
+   hover 時整組放大（scale），transform-origin 設在左邊，放大時左邊不動、往右長
+   clip-path: inset(上 右 下 左)：把超出這個範圍的東西剪掉。
+   這裡是為了剪掉底線往左多出來的部分（底線寫在標語上，見下方），讓底線剛好從品牌名開頭開始。
+   上下用負值放寬範圍，才不會剪到文字和底線；左右是 0，剛好貼齊文字。 */
 .map-brand-text {
-    position: relative;
+    clip-path: inset(-50% 0 -100% 0);
     display: flex;
     align-items: baseline; /* 兩種字級的文字底部對齊 */
     column-gap: calc(10 / 1920 * 100cqw);
     line-height: 1;
     letter-spacing: 0.05em;
+    transform-origin: left center;
+    transition: scale var(--hover-duration) cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
 .map-brand-name {
     font-weight: 700;
     font-size: calc(17 / 1920 * 100cqw);
-    transition: font-size var(--hover-duration) ease; /* hover 變大時平滑過渡 */
 }
 
+/* 標語 hover 時會再縮小、左移一點（見下方 hover 區塊）
+   transform-origin 設在左下：底部接近文字基線，縮小時才不會和品牌名上下錯開
+   scale: 1 看起來沒變化，但有設 scale 的元素會成為底線（::after）的定位基準；
+   平常就設，hover 開始、結束時底線的定位基準才不會切換而跳一下 */
 .map-brand-slogan {
     font-family: var(--font-family3); /* 黑體（base.css） */
     font-size: calc(15 / 1920 * 100cqw);
-    transition: font-size var(--hover-duration) ease;
+    scale: 1;
+    transform-origin: left bottom;
+    transition:
+        scale var(--hover-duration) cubic-bezier(0.25, 0.8, 0.25, 1),
+        translate var(--hover-duration) cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
-/* hover 底線：平常透明，而且比最終位置高 8；滑鼠移入時往下移到原位並淡入 */
-.map-brand-text::after {
+/* hover 底線：平常透明，而且比最終位置高 8；滑鼠移入時往下移到原位並淡入
+   寫在標語上：right: 0 讓底線終點永遠在標語結尾（跟著標語一起縮放）；
+   left 往左拉很長，一路延伸到品牌名前面，多出來的部分由 .map-brand-text 的 clip-path 剪掉 */
+.map-brand-slogan::after {
     content: "";
     position: absolute;
-    left: 0;
+    left: calc(-500 / 1920 * 100cqw);
     right: 0;
     top: calc(100% + 11 / 1920 * 100cqw);
     height: 1px; /* 固定 1px，不跟著縮放（用比例算，小螢幕會小於 1px 而變模糊或消失） */
@@ -738,51 +756,60 @@
     opacity: 0;
     translate: 0 calc(-8 / 1920 * 100cqw); /* 往上 8（設計稿數字） */
     transition:
-        opacity var(--hover-duration) ease,
-        translate var(--hover-duration) ease;
+        opacity var(--hover-duration) cubic-bezier(0.25, 0.8, 0.25, 1),
+        translate var(--hover-duration) cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
 /*-----------------------------------------------
     品牌 hover 效果（電腦版）
     字級變大（品牌名 17→20、標語 15→17）、logo 放大 1.48 倍、底線由上往下淡入。
     用鍵盤 Tab 選到時（:focus-visible）效果相同。
-    字級用 font-size 而不是 scale：品牌名和標語放大倍率不同，scale 會讓兩段字的間距跑掉。
-    logo 用 scale：只是視覺放大，不會推擠旁邊的文字。
+
+    放大全部用 scale（不改 font-size）：font-size 每變一次就要重新排版、重畫文字，
+    動畫會一格一格抖；scale 是整塊平順放大，不影響排版。
+    1. 整組文字（.map-brand-text）放大 20/17 倍 → 品牌名 17×20/17 = 20
+    2. 標語也被放大成 15×20/17 ≈ 17.6，所以再縮小 (17/15)÷(20/17) 倍 → 剛好 17
+    3. 兩段字中間的間距 10 也被放大，多了 10×3/17；標語往左移回來。
+       translate 寫在已放大的外層裡面，移動距離也會被放大，所以要再除以 20/17：
+       10×3/17÷(20/17) = 1.5（設計稿數字）
+    底線寫在標語上，所以會跟著標語縮放，終點剛好在標語結尾。
 -----------------------------------------------*/
 
 @media (min-width: 769px) {
-    .map-brand:focus-visible .map-brand-name {
-        font-size: calc(20 / 1920 * 100cqw);
+    .map-brand:focus-visible .map-brand-text {
+        scale: calc(20 / 17);
     }
 
     .map-brand:focus-visible .map-brand-slogan {
-        font-size: calc(17 / 1920 * 100cqw);
+        scale: calc(17 / 15 / (20 / 17));
+        translate: calc(-1.5 / 1920 * 100cqw) 0;
     }
 
     .map-brand:focus-visible .map-logo {
         transform: scale(1.48);
     }
 
-    .map-brand:focus-visible .map-brand-text::after {
+    .map-brand:focus-visible .map-brand-slogan::after {
         opacity: 1;
         translate: 0 0;
     }
 }
 
 @media (hover: hover) and (min-width: 769px) {
-    .map-brand:hover .map-brand-name {
-        font-size: calc(20 / 1920 * 100cqw);
+    .map-brand:hover .map-brand-text {
+        scale: calc(20 / 17);
     }
 
     .map-brand:hover .map-brand-slogan {
-        font-size: calc(17 / 1920 * 100cqw);
+        scale: calc(17 / 15 / (20 / 17));
+        translate: calc(-1.5 / 1920 * 100cqw) 0;
     }
 
     .map-brand:hover .map-logo {
         transform: scale(1.48);
     }
 
-    .map-brand:hover .map-brand-text::after {
+    .map-brand:hover .map-brand-slogan::after {
         opacity: 1;
         translate: 0 0;
     }
