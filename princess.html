@@ -1,0 +1,95 @@
+﻿<html>
+
+<head>
+    <meta charset="utf-8">
+    <!-- ↓↓↓ 引用header(header_app為活動頁專用) ↓↓↓ -->
+    <!--#include virtual="/public/header_app.asp" -->
+    <%=strlink%>
+        <title>活動網頁範本</title>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="keywords" runat="server" content="這裡設定關鍵字1,關鍵字2,可多組" />
+        <meta name="description" content="這裡填入網頁主旨說明，會顯示在搜尋結果頁">
+        <meta property="og:url" content="https://<%=p_server_name %>/action/設定您的專頁網址" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="分享連結時的標題" />
+        <meta property="og:description" content="分享連結時的標題下方的說明" />
+        <meta property="og:image" content="https://<%=p_server_name %>/action/設定FB縮圖片網址" />
+        <!-- ↓↓↓ 其他需要引用的CSS和JS可以放這裡或是最後面，記得注意先後順序 ↓↓↓ -->
+
+        <!-- /public裡有共用CSS和JS可以使用，如果需要其他版本可以放在自己資料夾內或使用cdn -->
+        <!-- jquery的JS請勿再重複引用，引免造成版本錯誤!! -->
+
+        <!--[if lt IE 9]>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js"></script>
+    <![endif]-->
+
+</head>
+
+<body class="<%=bodyclass%>">
+    <%=strbanner %>
+
+        <!--以下開始放置網頁內容，如有BBC不要露出的項目，請於該項目添加上class值「.no_bbc」，BBC就會隱藏-->
+
+        <!--   【撈產品語法 使用須知】
+以下為範例，設定團號(基本團或個團皆可)，系統會帶出產品的資料
+可以帶出的資料有：名稱、亮點、優惠、出發日期、售價、連結，(可自由選擇組合要使用的)
+沒有限制一定要用啥tag，所以<div>、<p>、<a>、<span>....等等都可以。
+若團號失效，會在tag上加上class="findout"，再視各位要如何處理此class(例如設定display:none不顯示)
+2024/01/26 增加JSON綁定替換
+如果有任一基本團不想要使用系統抓到的資訊，可以使用JSON方式強制更新成自定義的文字
+目前可被JSON取代的欄位為
+ 行程名稱：GRUP_SNM
+ 行程亮點：GRUP_POINT
+ 優惠活動：GRUP_DISCOUNT
+ 出發日期：GRUP_DT
+
+
+
+
+
+【何謂無效的團號】
+元赫是給[正面清單]，符合以下狀況才不會被加上.findout：
+1.該團號的出發日期還沒有到
+2.該團號是正常出團
+3.該團號要有價格
+4.該團號要有上架
+5.該團號的報名截止日還沒有到
+-->
+
+        <!--基本團-->
+        <div mgrup="TWC03MZG01">
+            行程名稱：<span data-column="GRUP_SNM"></span><br />
+            出發地：<span data-column="GRUP_DEP"></span>
+            行程亮點：<span data-column="GRUP_POINT"></span><br />
+            優惠活動：<span data-column="GRUP_DISCOUNT"></span><br />
+            優惠方案之適用日期：<span data-column="GRUP_DISCOUNT_DT"></span>
+            出發日期：<span data-column="GRUP_DT"></span><br />
+            保證出發日期：<span data-column="GRUP_GTD_DT"></span>　
+            $售價：<span data-column="GRUP_PRICE"></span>起<br />
+            IMG圖片：<div data-column="GRUP_IMG"><img src=""></div> <!--會自己在裡面產生<img src="xxxxX">---><br>
+            <a href="#" data-column="GRUP_LINK">查看行程介紹</a>
+        </div>
+
+        <!--個團，所有的設定都要有基本團號，一個畫面中僅能一個基本團號  -->
+        <div grup="OSA05170124Q" mgrup="TWC03MZG01">
+            行程名稱：<span data-column="GRUP_SNM"></span><br />
+            出發地：<span data-column="GRUP_DEP"></span>
+            行程亮點：<span data-column="GRUP_POINT"></span><br />
+            優惠活動：<span data-column="GRUP_DISCOUNT"></span><br />
+            出發日期：<span data-column="GRUP_DT"></span><br />
+            $售價：<span data-column="GRUP_PRICE"></span><br />
+            IMG圖片：<div data-column="GRUP_IMG"><img src=""></div> <!--會自己在裡面產生<img src="xxxxX">---><br>
+            <a href="#" data-column="GRUP_LINK">查看行程介紹</a>
+        </div>
+
+        <!--在頁面最後</body>前 需要引用以下這隻JS就才可以生效-->
+        <script src="https://cdn.jsdelivr.net/npm/vue/dist/vue.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/0.21.0/axios.min.js"></script>
+        <script src="/action/public/js/act_grup_multi_new.js"></script>
+
+        <!-- ↓↓↓ 引用footer ↓↓↓ -->
+        <footer class="footer"><!--#include virtual="/action/public/footer.asp" --></footer>
+</body>
+
+</html>
