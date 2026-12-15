@@ -33,7 +33,7 @@
 /*font-family: "Playfair Display", serif;*/
 /*@import url('https://fonts.googleapis.com/css2?family=Cormorant+Unicase:wght@300;400;500;600;700&display=swap');*/
 
-/*Perpetua Titling MT Light 地圖區域英文小字（字型檔在 font 資料夾）*/
+/*Perpetua Titling MT 英文小字（字型檔在 font 資料夾）：Light 300 用在首頁地圖，Bold 700 用在品牌分頁*/
 /*font-family: "Perpetua Titling MT", serif;*/
 /*@font-face 一定要寫在所有 @import 後面，否則 @import 會失效*/
 @font-face {
@@ -41,6 +41,13 @@
     src: url("../font/Perpetua Titling MT/PERTILI.woff2") format("woff2");
     font-weight: 300;
     font-display: swap; /* 字型下載完成前先用備用字型顯示，避免文字空白 */
+}
+
+@font-face {
+    font-family: "Perpetua Titling MT";
+    src: url("../font/Perpetua Titling MT/PERTIBD.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
 }
 
 /* index

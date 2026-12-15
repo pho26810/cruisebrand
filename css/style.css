@@ -1093,3 +1093,35 @@
             drop-shadow(0 0 var(--logo-glow) rgba(255, 255, 255, 1));
     }
 }
+
+/*-----------------------------------------------
+    品牌分頁圖層（iframe）
+    點地圖上的品牌時，js/brand-layer.js 拿掉 hidden、載入品牌頁。
+    電腦版從網站 header 下面（52px）開始，手機版蓋滿整個畫面；
+    品牌頁自己的左側是透明的，所以看得到後面的首頁。
+-----------------------------------------------*/
+
+.brand-layer {
+    position: fixed;
+    inset: 52px 0 0; /* 上 52px：網站 header 的高度，header 露在上面 */
+    z-index: 9999; /* 蓋過首頁其他內容 */
+}
+
+@media (max-width: 768px) {
+    .brand-layer {
+        top: 0;
+    }
+}
+
+.brand-layer-frame {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: transparent;
+}
+
+/* 分頁開著時，後面的首頁不能捲動（class 加在 <html> 上） */
+.is-brand-open {
+    overflow: hidden;
+}

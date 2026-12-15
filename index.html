@@ -222,7 +222,7 @@
                             </a>
                         </li>
                         <li class="map-brand-item">
-                            <a class="map-brand" href="#">
+                            <a class="map-brand" href="princess.html" data-brand-page="princess.html">
                                 <span class="map-brand-logo"
                                     ><img class="map-logo map-logo--princess" src="images/logo03.png" alt=""
                                 /></span>
@@ -277,7 +277,7 @@
                     </div>
                     <ul class="map-brands map-brands--alaska">
                         <li class="map-brand-item">
-                            <a class="map-brand" href="#">
+                            <a class="map-brand" href="princess.html" data-brand-page="princess.html">
                                 <span class="map-brand-logo"
                                     ><img class="map-logo map-logo--princess" src="images/logo03.png" alt=""
                                 /></span>
@@ -404,6 +404,12 @@
 
         <!-- 航線地圖：手機版區域切換、標題模糊到清楚 -->
         <script src="js/map.js"></script>
+
+        <!-- 品牌分頁：點地圖上的品牌，從右側滑入（iframe 載入 princess.html 等品牌頁） -->
+        <div class="brand-layer" hidden>
+            <iframe class="brand-layer-frame" title="品牌介紹"></iframe>
+        </div>
+        <script src="js/brand-layer.js"></script>
 
         <!-- ↓↓↓ 引用footer ↓↓↓ -->
         <footer class="footer">

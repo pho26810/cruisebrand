@@ -46,7 +46,7 @@ BBC 不要露出的元素，請加上 class `.no_bbc`。
 
 - 全站字型是 Noto Serif TC（思源明體），由 `base.css` 的 `--font-family` 指定（`.wrapper`、`.df-box` 套用）。Google Fonts 載入 200～700 的粗細；用到新的粗細前先確認網址有載入，否則瀏覽器會用相近粗細或模擬。
 - `--font-family3` 是黑體，目前用在地圖品牌清單的標語。它的第一順位 Noto Sans TC 沒有 `@import`，所以實際會顯示電腦內建的黑體（Windows 是微軟正黑體、Mac 是黑體-繁或蘋方）。
-- 英文小字用 Perpetua Titling MT Light（`font/Perpetua Titling MT/PERTILI.woff2`（由 `PERTILI.TTF` 以 `woff2_compress` 轉出）），以 `@font-face` 寫在 `base.css`，`font-weight: 300`。網頁使用授權已確認。
+- 英文小字用 Perpetua Titling MT Light（`font/Perpetua Titling MT/PERTILI.woff2`（由 `PERTILI.TTF` 以 `woff2_compress` 轉出）），以 `@font-face` 寫在 `base.css`，`font-weight: 300`。品牌分頁的英文小字用 Bold（`PERTIBD.woff2`，由 `PERTIBD.TTF` 以 npm 套件 `ttf2woff2` 轉出），`font-weight: 700`。兩種粗細的網頁使用授權都已確認。
 - 上線後若英文字型或圖片沒出現，檢查 IIS 是否有 `.woff2`（`font/woff2`）與 `.webp`（`image/webp`）的 MIME 類型。
 
 ## Banner（`.hero`）定位寫法
@@ -87,3 +87,13 @@ BBC 不要露出的元素，請加上 class `.no_bbc`。
 
 - 品牌 logo（皆為 2x 圖，CSS 設定顯示寬度）：`logo01` MSC、`logo02` RCI 皇家加勒比、`logo03` 公主（電腦版有大小兩種尺寸，共用同一張，小的加 `.map-logo--small`）、`logo04` 維京、`logo05` HX、`logo06` 意鉑 EJ。
 - Figma MCP 只能下載原尺寸（1x）的圖；需要 2x 時，請使用者從 Figma 用 Export 2x 輸出到 `images/`。
+
+## 品牌分頁（`princess.html` 等）
+
+- Figma：檔案 key `oWrTYFPOLNrDD6s00PBYMz`，電腦版 node `2:1826`、手機版 node `4:1317`。
+- 開啟方式：首頁地圖上有 `data-brand-page="xxx.html"` 的品牌連結，由 `js/brand-layer.js` 用全螢幕 iframe（`.brand-layer`）打開；品牌頁按關閉後 `postMessage({ type: "brand-close" })` 通知首頁收起。品牌頁是純 HTML，不放 ASP header/footer、團號程式。
+- 共用：`css/brand.css`、`js/brand.js`、`images/brand/`（查看行程、報名講座的不規則圓形底圖）；各品牌圖片放 `images/<品牌>/`。
+- 版面：電腦版 iframe 從網站 header 下方 `top: 52px` 開始（header 高度假設固定 52px，寫在 `style.css` 的 `.brand-layer`），手機版蓋滿畫面。電腦版左邊 570（÷1920）透明露出首頁、右邊 1350 是面板；尺寸一樣用「設計稿數字 ÷ 1920（手機 ÷450）× 100cqw」，x 座標 = 設計稿 x − 570。固定位置的章節側欄放在 `.brand` 外面、用 `vw`（`container-type` 會讓 `position: fixed` 失效）。
+- `default.css` 的 `ol li` 有 `margin: 0.5em 0`，品牌頁的清單項目要自己設 `margin: 0`。
+- 手寫英文標題（Brittany Signature 字型）用 Figma 匯出外框後的 SVG；其他外框文字都改回真文字。
+- 手機版輪播：可滑動＋左右箭頭，頁碼用微軟正黑體，第一張隱藏左箭頭、最後一張隱藏右箭頭，不循環。
