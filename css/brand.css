@@ -22,7 +22,10 @@
     margin: 0;
 }
 
-/* 電腦版背景透明，iframe 後面的首頁才看得到 */
+/* 電腦版背景透明，iframe 後面的首頁才看得到。
+   <html> 和 <body> 都要透明：<%=strlink%> 帶進來的網站共用 CSS 可能替它們設了白底，
+   只要其中一層有底色，整個 iframe 就會蓋住首頁 */
+.brand-html,
 .brand-body {
     background: transparent;
 }
@@ -38,7 +41,11 @@
     margin-left: calc(570 / 1920 * 100cqw);
     min-height: 100vh;
     background: #f7f7f7;
-    overflow: hidden; /* 裁掉超出面板的圖 */
+    /* 裁掉超出面板的圖。用 clip 不用 hidden：hidden 會讓手機版頁首的 position: sticky 失效 */
+    overflow: clip;
+    /* hidden 會讓面板自成一個區塊，裡面的 margin 不會穿出去；clip 不會，所以補上 flow-root，
+       頁首的 margin-top: -53px 才會跟以前一樣只移動頁首，不會把整個面板一起往上拉 */
+    display: flow-root;
 }
 
 /* 左側透明區：點了關閉（js/brand.js） */
@@ -49,6 +56,7 @@
 }
 
 @media (max-width: 768px) {
+    .brand-html,
     .brand-body {
         background: #fff;
     }
@@ -152,7 +160,7 @@
     left: calc(-4 / 1920 * 100cqw);
     right: calc(-4 / 1920 * 100cqw);
     border-radius: 999px;
-    background: #0e4468;
+    background: linear-gradient(to bottom, #133861 0%, #02627c 100%);
 }
 
 /* 目前品牌下方的「產品推薦⚓」 */
@@ -196,7 +204,7 @@
     justify-content: center;
     width: calc(127 / 1920 * 100cqw);
     aspect-ratio: 127 / 124;
-    background: url("../images/brand/btn-seminar.png") center / 100% 100% no-repeat;
+    z-index: 0; /* 讓底圖（::before 的 z-index: -1）留在文字後面、面板背景前面 */
     font-size: calc(19 / 1920 * 100cqw);
     font-weight: 700;
     line-height: 1.4;
@@ -204,6 +212,29 @@
     text-align: center;
     color: #fff;
     text-decoration: none;
+}
+
+/* 不規則的圓形底：放在 ::before，只轉底圖、文字不動（和首頁 .map-seminar 一樣） */
+.brand-seminar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url("../images/brand/btn-seminar.png") center / 100% 100% no-repeat;
+    animation: brand-spin 10s linear infinite; /* 10 秒轉一圈，等速 */
+}
+
+@keyframes brand-spin { /* 轉一圈：報名講座、查看行程共用 */
+    to {
+        rotate: 360deg;
+    }
+}
+
+/* 減少動態效果時不轉（要寫在上面那條規則之後才蓋得掉） */
+@media (prefers-reduced-motion: reduce) {
+    .brand-seminar::before {
+        animation: none;
+    }
 }
 
 /* 關閉：兩條斜線畫成 × */
@@ -235,22 +266,64 @@
 @media (hover: hover) {
     .brand-tab,
     .brand-subnav,
-    .brand-seminar,
     .brand-close {
         transition: opacity var(--hover-duration);
     }
 
     .brand-tab:not(.is-active):hover,
     .brand-subnav:hover,
-    .brand-seminar:hover,
     .brand-close:hover {
         opacity: 0.7;
     }
 }
 
 @media (max-width: 768px) {
+    /* 手機版頁首有三種狀態（js/brand.js 依捲動方向切換 class）：
+       - 在最頂端：沒有 class，頁籤列＋×，背景不透明（就是面板的白底）
+       - 往上滑：.is-scrolled，頁籤列＋×，白色漸層背景（設計稿「次頁面_m 3」）
+       - 往下滑：.is-scrolled.is-down，×＋產品推薦、報名遊輪講座（設計稿「次頁面_m 2」）
+       sticky：平常跟著版面走，捲到 top 指定的位置就停住，所以不會讓下面的內容跳動。
+       top 設 -53px，停住時的位置剛好和 margin-top 上移後一樣，畫面不會跳一下。
+       設計稿的 y 是從畫面頂端算，換到頁首裡面要再加 53px。 */
     .brand-head {
+        position: sticky;
+        top: -53px;
+        z-index: 20; /* 疊在內容和章節側欄（z-index: 10）上面 */
         height: calc(167 / 450 * 100cqw);
+        margin-top: -53px; /* 整個頁首往上移 53px（下面的內容一起上移）；固定 px，不跟著畫面寬度縮放 */
+    }
+
+    /* 停住時頁首下半部是透明的：頁首本身不接收點擊，只有裡面的按鈕可以點，底下的內容才點得到 */
+    .brand-head.is-scrolled {
+        pointer-events: none;
+    }
+
+    .brand-head.is-scrolled .brand-tabs,
+    .brand-head.is-scrolled .brand-close,
+    .brand-head.is-scrolled .brand-mbtns {
+        pointer-events: auto;
+    }
+
+    /* 白色漸層背景：高 134，上半部 80% 白，從 y≈74 往下淡到透明 */
+    .brand-head::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 53px;
+        height: calc(134 / 450 * 100cqw);
+        background: linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.8) 0%,
+            rgba(255, 255, 255, 0.8) 55%,
+            rgba(255, 255, 255, 0) 100%
+        );
+        opacity: 0;
+        transition: opacity 0.3s;
+    }
+
+    .brand-head.is-scrolled::before {
+        opacity: 1;
     }
 
     /* 手機版頁籤：一排外框膠囊，可左右滑；目前品牌由 JS 捲到中間 */
@@ -283,7 +356,7 @@
 
     .brand-tab.is-active {
         border-color: #0b4b6d;
-        background: #0b4b6d;
+        background: linear-gradient(to bottom, #133861 0%, #02627c 100%);
     }
 
     .brand-tab.is-active::before {
@@ -298,6 +371,92 @@
         left: calc(410 / 450 * 100cqw);
         top: calc(70 / 450 * 100cqw);
         width: calc(19 / 450 * 100cqw);
+    }
+
+    /* 停住時的位置照設計稿：頁籤 y = 54、× 在 411, 21（再加上移的 53px） */
+    .brand-tabs,
+    .brand-close {
+        transition:
+            top 0.3s,
+            opacity 0.3s,
+            visibility 0.3s;
+    }
+
+    .brand-head.is-scrolled .brand-tabs {
+        top: calc(54 / 450 * 100cqw + 53px);
+    }
+
+    .brand-head.is-scrolled .brand-close {
+        left: calc(411 / 450 * 100cqw);
+        top: calc(21 / 450 * 100cqw + 53px);
+    }
+
+    /* 往下滑：頁籤列淡出 */
+    .brand-head.is-down .brand-tabs {
+        visibility: hidden;
+        opacity: 0;
+    }
+
+    /* 產品推薦、報名遊輪講座：只在往下滑時出現 */
+    .brand-mbtns {
+        position: absolute;
+        left: calc(21 / 450 * 100cqw);
+        right: calc(20 / 450 * 100cqw);
+        top: calc(55 / 450 * 100cqw + 53px);
+        display: flex;
+        gap: calc(11 / 450 * 100cqw);
+        visibility: hidden;
+        opacity: 0;
+        transition:
+            opacity 0.3s,
+            visibility 0.3s;
+    }
+
+    .brand-head.is-down .brand-mbtns {
+        visibility: visible;
+        opacity: 1;
+    }
+
+    .brand-mbtn {
+        flex: 1; /* 兩顆平分寬度（設計稿各 200） */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: calc(9 / 450 * 100cqw);
+        height: calc(54 / 450 * 100cqw);
+        border: 1px solid #11365e;
+        border-radius: calc(10 / 450 * 100cqw);
+        font-size: calc(20 / 450 * 100cqw);
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    /* 產品推薦：白底深藍框 */
+    .brand-mbtn--line {
+        background: #fff;
+        color: #02627c;
+    }
+
+    /* 報名遊輪講座：深藍底白字 */
+    .brand-mbtn--fill {
+        border-color: #133861;
+        background: #133861;
+        color: #fff;
+    }
+
+    .brand-mbtn-icon {
+        width: calc(19.5 / 450 * 100cqw);
+        height: calc(23 / 450 * 100cqw);
+    }
+}
+
+/* 減少動態效果時，頁首直接切換，不淡入淡出、不移動 */
+@media (prefers-reduced-motion: reduce) and (max-width: 768px) {
+    .brand-head::before,
+    .brand-tabs,
+    .brand-close,
+    .brand-mbtns {
+        transition: none;
     }
 }
 
@@ -359,7 +518,8 @@
     letter-spacing: 0.1em;
     white-space: nowrap;
     color: #fff;
-    text-shadow: 0 0 calc(8 / 1920 * 100cqw) rgba(0, 0, 0, 0.5);
+    /* 白色外光暈（設計稿：不偏移、模糊 10、白色 90%） */
+    text-shadow: 0 0 calc(10 / 1920 * 100cqw) rgba(255, 255, 255, 0.9);
 }
 
 /* 手寫 Princess Cruises（SVG，上方和左邊有留白，所以位置比設計稿的字略偏左上） */
@@ -402,6 +562,7 @@
         top: calc(202 / 450 * 100cqw);
         font-size: calc(17 / 450 * 100cqw);
         letter-spacing: 0.12em;
+        text-shadow: 0 0 calc(10 / 450 * 100cqw) rgba(255, 255, 255, 0.9);
     }
 
     .brand-kv-title {
@@ -416,6 +577,13 @@
 /* 點側欄跳到區塊時，上方留一點空間 */
 .brand-section {
     scroll-margin-top: calc(40 / 1920 * 100cqw);
+}
+
+/* 手機版：點錨點跳到區塊時，區塊頂端留出頁首的高度（134），標題才不會被蓋住 */
+@media (max-width: 768px) {
+    .brand-section {
+        scroll-margin-top: calc(134 / 450 * 100cqw);
+    }
 }
 
 .brand-heading {
@@ -489,13 +657,14 @@
     color: #000;
 }
 
-/* 查看行程：不規則圓形底圖（3 種形狀） */
+/* 查看行程：不規則圓形底圖（每列共用同一張 btn-trip.png，底圖會旋轉） */
 .product-btn {
+    position: relative; /* 給 ::before 當定位基準 */
+    z-index: 0; /* 讓底圖（::before 的 z-index: -1）留在文字後面、列的背景前面 */
     display: flex;
     align-items: center;
     justify-content: center;
     aspect-ratio: 71 / 70;
-    background: center / 100% 100% no-repeat;
     font-size: calc(13 / 1920 * 100cqw);
     font-weight: 700;
     white-space: nowrap;
@@ -503,16 +672,21 @@
     text-decoration: none;
 }
 
-.product-btn--1 {
-    background-image: url("../images/brand/btn-trip01.png");
+/* 底圖放在 ::before，只轉底圖、文字不動（和報名講座按鈕一樣，10 秒轉一圈） */
+.product-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url("../images/brand/btn-trip.png") center / 100% 100% no-repeat;
+    animation: brand-spin 10s linear infinite; /* 10 秒轉一圈，等速 */
 }
 
-.product-btn--2 {
-    background-image: url("../images/brand/btn-trip02.png");
-}
-
-.product-btn--3 {
-    background-image: url("../images/brand/btn-trip03.png");
+/* 減少動態效果時不轉 */
+@media (prefers-reduced-motion: reduce) {
+    .product-btn::before {
+        animation: none;
+    }
 }
 
 /* 滑鼠移到列上：左深右淺的灰色漸層（設計稿第 2 列的樣子） */
@@ -717,18 +891,20 @@
         0 0 calc(20 / 1920 * 100cqw) rgba(255, 255, 255, 0.5);
 }
 
+/* 英文和中文都置中 */
 .feature-caption {
     margin-top: calc(10 / 1920 * 100cqw);
     line-height: 1.1;
+    text-align: center;
 }
 
-/* 英文靠左對齊中文那一行的開頭 */
 .feature-en {
     display: block;
     font-family: "Perpetua Titling MT", serif;
     font-size: calc(12 / 1920 * 100cqw);
     font-weight: 700;
     text-transform: uppercase;
+    letter-spacing: 5px;
 }
 
 .feature-zh {
@@ -821,6 +997,694 @@
     }
 }
 
+/* ---------- 02 小檔案：遊輪氛圍、適合旅客 ----------
+   電腦版是拼貼版面：.profile 只寫整體比例（三大特色底 2656 → 冰河照片底 4566），
+   裡面全部 position: absolute，top = 設計稿 y − 2656。
+   手機版改回由上往下排（position: static），照片一排左右滑。 */
+
+.profile {
+    position: relative;
+    aspect-ratio: 1350 / 1910;
+}
+
+.profile-tag,
+.profile-lead,
+.profile-photos,
+.profile-en,
+.profile-glacier {
+    position: absolute;
+}
+
+/* 外框膠囊：文字靠左，右邊留比較多空白 */
+.profile-tag {
+    display: flex;
+    align-items: center;
+    height: calc(56 / 1920 * 100cqw);
+    padding: 0 calc(66 / 1920 * 100cqw) 0 calc(21 / 1920 * 100cqw);
+    border: 1px solid #222;
+    border-radius: 999px;
+    font-size: calc(22 / 1920 * 100cqw);
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+    color: #222;
+}
+
+.profile-tag--mood {
+    left: calc(137.5 / 1920 * 100cqw); /* 707.5 */
+    top: calc(116 / 1920 * 100cqw); /* 2772 */
+}
+
+.profile-tag--guest {
+    left: calc(137.5 / 1920 * 100cqw);
+    top: calc(958 / 1920 * 100cqw); /* 3614 */
+}
+
+.profile-lead {
+    left: calc(155 / 1920 * 100cqw); /* 725 */
+    font-size: calc(28 / 1920 * 100cqw);
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    white-space: nowrap;
+    color: #222;
+}
+
+.profile-lead--mood {
+    top: calc(191 / 1920 * 100cqw); /* 字頂 2857.6 */
+    line-height: 1.68; /* 行距 47 */
+}
+
+.profile-lead--guest {
+    top: calc(1028 / 1920 * 100cqw); /* 字頂 3697 */
+    line-height: 1.93; /* 行距 54 */
+}
+
+/* 兩張直式照片：左邊那張 x = 975、右邊那張 x = 1415.5 且往下 150 */
+.profile-photos {
+    left: calc(405 / 1920 * 100cqw);
+    top: calc(325 / 1920 * 100cqw); /* 2981 */
+    display: flex;
+    align-items: flex-start;
+    gap: calc(31.5 / 1920 * 100cqw);
+}
+
+.profile-photo {
+    display: block;
+    width: calc(409 / 1920 * 100cqw);
+    aspect-ratio: 409 / 513;
+    object-fit: cover;
+}
+
+.profile-photo--2 {
+    margin-top: calc(150 / 1920 * 100cqw);
+}
+
+/* 英文小字（Perpetua Titling 本身就是全大寫字型） */
+.profile-en {
+    font-family: "Perpetua Titling MT", serif;
+    font-size: calc(10.9 / 1920 * 100cqw);
+    font-weight: 700;
+    line-height: 1.93; /* 行距 21 */
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #b1b1ad;
+}
+
+.profile-en--mood {
+    left: calc(845.5 / 1920 * 100cqw); /* 1415.5，對齊右邊照片 */
+    top: calc(409 / 1920 * 100cqw);
+}
+
+.profile-en--guest {
+    left: calc(1010.5 / 1920 * 100cqw); /* 1580.5 */
+    top: calc(1152 / 1920 * 100cqw);
+}
+
+/* <picture> 預設是行內元素，手機版要用 margin 推開，所以設成 block */
+.profile-glacier {
+    display: block;
+    left: calc(105.5 / 1920 * 100cqw); /* 675.5 */
+    top: calc(1221 / 1920 * 100cqw); /* 3877 */
+    width: calc(1149 / 1920 * 100cqw);
+}
+
+.profile-glacier-img {
+    display: block;
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    .profile {
+        aspect-ratio: auto;
+        padding-top: calc(92 / 450 * 100cqw);
+    }
+
+    .profile-tag,
+    .profile-lead,
+    .profile-photos,
+    .profile-en,
+    .profile-glacier {
+        position: static;
+    }
+
+    /* 膠囊內容寬度不一，用 width: fit-content 讓 flex 的框不要撐滿整行 */
+    .profile-tag {
+        width: fit-content;
+        height: calc(47 / 450 * 100cqw);
+        padding: 0 calc(58 / 450 * 100cqw) 0 calc(18 / 450 * 100cqw);
+        font-size: calc(18 / 450 * 100cqw);
+    }
+
+    .profile-tag--mood {
+        margin-left: calc(59 / 450 * 100cqw);
+    }
+
+    .profile-tag--guest {
+        margin: calc(83 / 450 * 100cqw) 0 0 calc(49 / 450 * 100cqw);
+    }
+
+    .profile-lead {
+        font-size: calc(22 / 450 * 100cqw);
+    }
+
+    .profile-lead--mood {
+        margin: calc(17 / 450 * 100cqw) 0 0 calc(70 / 450 * 100cqw);
+        line-height: 1.64; /* 行距 36 */
+    }
+
+    .profile-lead--guest {
+        margin: calc(12 / 450 * 100cqw) 0 0 calc(60 / 450 * 100cqw);
+        line-height: 1.77; /* 行距 39 */
+    }
+
+    /* 手機：照片一排左右滑 */
+    .profile-photos {
+        gap: calc(22 / 450 * 100cqw);
+        margin-top: calc(27 / 450 * 100cqw);
+        padding: 0 calc(66 / 450 * 100cqw);
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding: 0 calc(66 / 450 * 100cqw);
+        scrollbar-width: none;
+    }
+
+    .profile-photos::-webkit-scrollbar {
+        display: none;
+    }
+
+    .profile-photo {
+        flex: 0 0 calc(282.5 / 450 * 100cqw);
+        scroll-snap-align: start;
+    }
+
+    .profile-photo--2 {
+        margin-top: 0;
+    }
+
+    .profile-en {
+        font-size: calc(10.9 / 450 * 100cqw);
+    }
+
+    .profile-en--mood {
+        margin: calc(11 / 450 * 100cqw) 0 0 calc(66 / 450 * 100cqw);
+        line-height: 1.56; /* 行距 17 */
+    }
+
+    .profile-en--guest {
+        margin: calc(10 / 450 * 100cqw) 0 0 calc(51 / 450 * 100cqw);
+        line-height: 1.3; /* 行距 14 */
+    }
+
+    .profile-glacier {
+        width: auto;
+        margin-top: calc(31 / 450 * 100cqw);
+    }
+}
+
+/* ---------- 區塊標題置中 ----------
+   電腦版設計稿的標題中心在 x = 1224（面板內 654），比面板中心偏左一點，
+   所以右邊多留 42 */
+.brand-heading--center {
+    padding-right: calc(42 / 1920 * 100cqw);
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .brand-heading--center {
+        padding-right: 0;
+    }
+}
+
+/* ---------- 03 明星設施 ----------
+   電腦版：上排 2 張（x = 770.5、1285.5）、下排 3 張（x = 617.5、1040.5、1463.5，深藍底白字）。
+   5 張放在同一個清單裡，手機版才能排成一排左右滑。 */
+
+.facilities {
+    position: relative;
+    z-index: 0; /* 讓深藍底（z-index: -1）留在區塊裡，不會跑到面板底色後面 */
+    padding: calc(176 / 1920 * 100cqw) 0 calc(40 / 1920 * 100cqw); /* 冰河底 4566 → 標題 4744；下方 40 + 英文多留的一行 20 = 深藍底到 6466 */
+}
+
+/* 深藍底：從 y = 5170 開始（壓在上排照片後面），左上角是半徑 400 的大圓角 */
+.facilities::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 0;
+    right: 0;
+    top: calc(604 / 1920 * 100cqw);
+    bottom: 0;
+    border-top-left-radius: calc(400 / 1920 * 100cqw);
+    background: #0c3286;
+}
+
+.facility-list {
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: calc(61 / 1920 * 100cqw);
+    margin-top: calc(73 / 1920 * 100cqw);
+    padding-left: calc(47.5 / 1920 * 100cqw); /* 617.5 */
+    list-style: none;
+}
+
+/* 每張卡片：標題列 → 說明 → 照片 → 英文；照片用 margin-top: auto 推到底，同一排照片才會對齊 */
+.facility-item {
+    display: flex;
+    flex-direction: column;
+    width: calc(409 / 1920 * 100cqw);
+}
+
+/* 上排兩張的位置；第三張放不下就自動換到下一排 */
+.facility-item:nth-child(1) {
+    margin-left: calc(153 / 1920 * 100cqw); /* 770.5 */
+}
+
+.facility-item:nth-child(2) {
+    margin-left: calc(106 / 1920 * 100cqw); /* 1285.5 */
+}
+
+.facility-item:nth-child(4),
+.facility-item:nth-child(5) {
+    margin-left: calc(14 / 1920 * 100cqw);
+}
+
+/* 下排在深藍底上，文字白色 */
+.facility-item:nth-child(n + 3) {
+    color: #fff;
+}
+
+/* 標題列：標籤的膠囊底邊對齊標題文字底邊，所以用負的 margin-bottom 讓尾巴往下凸 */
+.facility-head {
+    display: flex;
+    align-items: flex-end;
+    gap: calc(16 / 1920 * 100cqw);
+}
+
+.facility-name {
+    font-size: calc(22 / 1920 * 100cqw);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+}
+
+/* 免費：紅色膠囊＋尾巴（images/brand/badge-free.svg），上面一行英文 FREE */
+.facility-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    width: calc(91 / 1920 * 100cqw);
+    aspect-ratio: 91 / 65;
+    margin-bottom: calc(-10 / 1920 * 100cqw);
+    padding: calc(4 / 1920 * 100cqw) calc(3 / 1920 * 100cqw) 0 0;
+    background: url("../images/brand/badge-free.svg") center / 100% 100% no-repeat;
+    font-size: calc(21 / 1920 * 100cqw);
+    font-weight: 700;
+    line-height: 1;
+    color: #fff;
+}
+
+.facility-badge-en {
+    margin-bottom: calc(5 / 1920 * 100cqw);
+    font-family: "Perpetua Titling MT", serif;
+    font-size: calc(11 / 1920 * 100cqw);
+    text-transform: uppercase;
+}
+
+/* 自費：外框膠囊，框線跟著文字顏色 */
+.facility-badge--paid {
+    justify-content: center;
+    width: calc(85 / 1920 * 100cqw);
+    aspect-ratio: 85 / 56;
+    margin-bottom: calc(-6 / 1920 * 100cqw);
+    padding: 0;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    background: none;
+    font-size: calc(20 / 1920 * 100cqw);
+}
+
+.facility-text {
+    margin-top: calc(22 / 1920 * 100cqw);
+    padding-bottom: calc(34 / 1920 * 100cqw);
+}
+
+/* 說明文字太小會看不清楚：max() 取兩者較大的，螢幕再窄也至少 13px */
+.facility-desc {
+    max-width: calc(385 / 1920 * 100cqw);
+    font-family: var(--font-family3);
+    font-size: max(13px, calc(16 / 1920 * 100cqw));
+    line-height: 1.75; /* 行距 28 */
+}
+
+.facility-note {
+    margin-top: calc(7 / 1920 * 100cqw);
+    font-family: var(--font-family3);
+    font-size: max(11px, calc(12 / 1920 * 100cqw));
+    line-height: 1.33;
+}
+
+.facility-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 409 / 513;
+    margin-top: auto;
+    object-fit: cover;
+}
+
+/* 照片的圓角位置每張不同（設計稿的遮罩形狀） */
+.facility-item:nth-child(1) .facility-photo,
+.facility-item:nth-child(3) .facility-photo {
+    border-top-left-radius: calc(50 / 1920 * 100cqw);
+}
+
+.facility-item:nth-child(2) .facility-photo {
+    border-top-right-radius: calc(50 / 1920 * 100cqw);
+}
+
+.facility-item:nth-child(5) .facility-photo {
+    border-bottom-right-radius: calc(50 / 1920 * 100cqw);
+}
+
+/* 照片下方的英文名稱，靠右對齊照片。
+   一律保留兩行高度：同一排卡片的英文有一行也有兩行，高度不同的話照片會對不齊 */
+.facility-en {
+    min-height: calc(40 / 1920 * 100cqw);
+    margin-top: calc(14 / 1920 * 100cqw);
+    font-family: "Perpetua Titling MT", serif;
+    font-size: calc(10.9 / 1920 * 100cqw);
+    font-weight: 700;
+    line-height: 1.84; /* 行距 20 */
+    text-align: right;
+    text-transform: uppercase;
+    color: #b1b1ad;
+}
+
+@media (max-width: 768px) {
+    /* 手機：整區深藍底 */
+    .facilities {
+        margin-top: calc(89 / 450 * 100cqw);
+        padding: calc(70 / 450 * 100cqw) 0 calc(55 / 450 * 100cqw);
+        background: #0c3286;
+    }
+
+    .facilities::before {
+        display: none;
+    }
+
+    .facilities .brand-heading {
+        color: #fff;
+    }
+
+    /* 一排左右滑，每張卡 285.6 寬、間距 38 */
+    .facility-list {
+        flex-wrap: nowrap;
+        gap: calc(38 / 450 * 100cqw);
+        margin-top: calc(45 / 450 * 100cqw);
+        padding: 0 calc(29 / 450 * 100cqw);
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding: 0 calc(29 / 450 * 100cqw);
+        scrollbar-width: none;
+    }
+
+    .facility-list::-webkit-scrollbar {
+        display: none;
+    }
+
+    .facility-item {
+        flex: 0 0 calc(285.6 / 450 * 100cqw);
+        color: #fff;
+        scroll-snap-align: start;
+    }
+
+    .facility-item:nth-child(n) {
+        margin-left: 0;
+    }
+
+    /* 文字比照片往內縮 19 */
+    .facility-head,
+    .facility-text {
+        padding-left: calc(19 / 450 * 100cqw);
+        padding-right: calc(19 / 450 * 100cqw);
+    }
+
+    .facility-head {
+        gap: calc(14 / 450 * 100cqw);
+    }
+
+    .facility-name {
+        font-size: calc(22 / 450 * 100cqw);
+    }
+
+    .facility-badge {
+        width: calc(91 / 450 * 100cqw);
+        margin-bottom: calc(-10 / 450 * 100cqw);
+        padding: calc(4 / 450 * 100cqw) calc(3 / 450 * 100cqw) 0 0;
+        font-size: calc(21 / 450 * 100cqw);
+    }
+
+    .facility-badge-en {
+        margin-bottom: calc(5 / 450 * 100cqw);
+        font-size: calc(11 / 450 * 100cqw);
+    }
+
+    .facility-badge--paid {
+        width: calc(85 / 450 * 100cqw);
+        margin-bottom: calc(-6 / 450 * 100cqw);
+        padding: 0;
+        font-size: calc(20 / 450 * 100cqw);
+    }
+
+    .facility-text {
+        margin-top: calc(23 / 450 * 100cqw);
+        padding-bottom: calc(30 / 450 * 100cqw);
+    }
+
+    .facility-desc {
+        max-width: calc(224 / 450 * 100cqw);
+        font-size: calc(16 / 450 * 100cqw);
+    }
+
+    .facility-note {
+        margin-top: calc(7 / 450 * 100cqw);
+        font-size: calc(12 / 450 * 100cqw);
+    }
+
+    .facility-item:nth-child(1) .facility-photo,
+    .facility-item:nth-child(3) .facility-photo {
+        border-top-left-radius: calc(35 / 450 * 100cqw);
+    }
+
+    .facility-item:nth-child(2) .facility-photo {
+        border-top-right-radius: calc(35 / 450 * 100cqw);
+    }
+
+    .facility-item:nth-child(5) .facility-photo {
+        border-bottom-right-radius: calc(35 / 450 * 100cqw);
+    }
+
+    .facility-en {
+        min-height: calc(34 / 450 * 100cqw);
+        margin-top: calc(10 / 450 * 100cqw);
+        font-size: calc(10.9 / 450 * 100cqw);
+        line-height: 1.56; /* 行距 17 */
+    }
+}
+
+/* ---------- 04 餐廳介紹 ----------
+   電腦版：3 欄（x = 660.5、1055.3、1451），每欄 379.5 寬。
+   手機版：一次一張的輪播，可滑動＋左右箭頭，右上角是頁碼（js/brand.js）。 */
+
+.dining {
+    /* 下方留白暫定：後面的「設施和商店」做好後再對齊設計稿 */
+    padding: calc(184 / 1920 * 100cqw) 0 calc(120 / 1920 * 100cqw); /* 深藍底 6466 → 標題 6652 */
+}
+
+.carousel {
+    position: relative;
+}
+
+.dining-list {
+    display: grid;
+    grid-template-columns: repeat(3, calc(379.5 / 1920 * 100cqw));
+    column-gap: calc(15.3 / 1920 * 100cqw);
+    row-gap: calc(72 / 1920 * 100cqw);
+    margin-top: calc(63 / 1920 * 100cqw);
+    padding-left: calc(90.5 / 1920 * 100cqw); /* 660.5 */
+    list-style: none;
+}
+
+/* 價格用 margin-top: auto 推到底，同一排的「免費／自費」才會對齊 */
+.dining-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.dining-en {
+    font-family: "Perpetua Titling MT", serif;
+    font-size: calc(10.9 / 1920 * 100cqw);
+    font-weight: 700;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #b1b1ad;
+}
+
+.dining-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 379.5 / 296;
+    margin-top: calc(15 / 1920 * 100cqw);
+    object-fit: cover;
+}
+
+.dining-name {
+    margin-top: calc(38 / 1920 * 100cqw);
+    font-size: calc(22 / 1920 * 100cqw);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.03em;
+    color: #222;
+}
+
+.dining-desc {
+    max-width: calc(305 / 1920 * 100cqw);
+    margin-top: calc(22 / 1920 * 100cqw);
+    font-family: var(--font-family3);
+    font-size: max(13px, calc(16 / 1920 * 100cqw));
+    line-height: 1.75; /* 行距 28 */
+    color: #000;
+}
+
+.dining-note {
+    margin-top: calc(7 / 1920 * 100cqw);
+    font-family: var(--font-family3);
+    font-size: max(11px, calc(12 / 1920 * 100cqw));
+    line-height: 1.33;
+    color: #000;
+}
+
+/* 免費（橘紅）／自費（深藍），下面一條跟文字一樣寬的底線 */
+.dining-price {
+    align-self: flex-start;
+    margin-top: auto;
+    padding-top: calc(12 / 1920 * 100cqw);
+    padding-bottom: calc(10 / 1920 * 100cqw);
+    border-bottom: 1px solid currentColor;
+    font-size: calc(21 / 1920 * 100cqw);
+    font-weight: 700;
+    line-height: 1.3;
+    color: #ef4118;
+}
+
+.dining-price--paid {
+    color: var(--navy);
+}
+
+@media (max-width: 768px) {
+    .dining {
+        padding: calc(92 / 450 * 100cqw) 0 calc(80 / 450 * 100cqw);
+    }
+
+    /* 頁碼：目前張數大、總張數小一點並往右下錯開 */
+    .carousel-count {
+        display: flex;
+        justify-content: flex-end;
+        gap: calc(3 / 450 * 100cqw);
+        margin-top: calc(11 / 450 * 100cqw);
+        padding-right: calc(64 / 450 * 100cqw);
+        font-family: var(--font-family3);
+        line-height: 1.3;
+        color: #000;
+    }
+
+    .carousel-current {
+        font-size: calc(19 / 450 * 100cqw);
+        font-weight: 700;
+    }
+
+    .carousel-total {
+        margin-top: calc(20 / 450 * 100cqw);
+        font-size: calc(14 / 450 * 100cqw);
+    }
+
+    /* 一次一張：卡片 341.6 寬置中，左右各留 54，滑動時停在中間 */
+    .dining-list {
+        display: flex;
+        gap: calc(64.8 / 450 * 100cqw);
+        margin-top: calc(8 / 450 * 100cqw);
+        padding: 0 calc(54.2 / 450 * 100cqw);
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+    }
+
+    .dining-list::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* min-width: 0：不然很長的英文名稱會把卡片撐寬 */
+    .dining-item {
+        flex: 0 0 calc(341.6 / 450 * 100cqw);
+        min-width: 0;
+        scroll-snap-align: center;
+    }
+
+    .dining-en {
+        font-size: calc(10.9 / 450 * 100cqw);
+    }
+
+    .dining-photo {
+        margin-top: calc(3 / 450 * 100cqw);
+    }
+
+    .dining-name {
+        margin-top: calc(14 / 450 * 100cqw);
+        font-size: calc(22 / 450 * 100cqw);
+    }
+
+    .dining-desc {
+        max-width: calc(305 / 450 * 100cqw);
+        margin-top: calc(10 / 450 * 100cqw);
+        font-size: calc(16 / 450 * 100cqw);
+    }
+
+    .dining-note {
+        margin-top: calc(7 / 450 * 100cqw);
+        font-size: calc(12 / 450 * 100cqw);
+    }
+
+    .dining-price {
+        padding-top: calc(8 / 450 * 100cqw);
+        padding-bottom: calc(10 / 450 * 100cqw);
+        font-size: calc(21 / 450 * 100cqw);
+    }
+
+    /* 左右箭頭：中心對齊照片中間，按鈕比箭頭大方便點 */
+    .carousel-btn {
+        position: absolute;
+        top: calc(206 / 450 * 100cqw);
+        width: calc(44 / 450 * 100cqw);
+        aspect-ratio: 1;
+        padding: 0;
+        border: 0;
+        background: url("../images/brand/arrow.svg") center / calc(26.3 / 450 * 100cqw) auto no-repeat;
+        transform: translate(-50%, -50%);
+        cursor: pointer;
+    }
+
+    .carousel-btn--prev {
+        left: calc(28 / 450 * 100cqw);
+    }
+
+    /* 右箭頭：同一張圖左右翻轉 */
+    .carousel-btn--next {
+        left: calc(419 / 450 * 100cqw);
+        transform: translate(-50%, -50%) scaleX(-1);
+    }
+}
+
 /* ---------- 章節側欄 ----------
    固定在畫面垂直中間，捲過主視覺後才出現（JS 加 .is-shown）。
    電腦版：編號對齊 x = 587，目前章節是白色膠囊，名稱在編號左邊、錨點在右邊。
@@ -853,6 +1717,7 @@
     z-index: 0;
     display: flex;
     align-items: center;
+    justify-content: flex-start; /* default.css 的 a 有 justify-content: center，會讓編號跑到中間，這裡改回靠左 */
     gap: calc(8 / 1920 * 100vw);
     height: calc(33 / 1920 * 100vw);
     font-family: var(--font-family3);

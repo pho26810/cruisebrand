@@ -1,18 +1,33 @@
 ﻿<!doctype html>
-<html lang="zh-Hant">
+<!-- brand-html：讓整頁背景透明，看得到 iframe 後面的首頁（css/brand.css） -->
+<html class="brand-html" lang="zh-Hant">
     <head>
         <meta charset="utf-8" />
-        <!-- 品牌分頁：由首頁用 iframe 從右側滑入（js/brand-layer.js），所以這頁不放 header / footer / 團號程式 -->
+        <!-- 品牌分頁：由首頁用 iframe 從右側滑入（js/brand-layer.js），不放 footer / 團號程式 -->
+        <!-- ↓↓↓ 引用header(header_app為活動頁專用) ↓↓↓ -->
+        <!--#include virtual="/public/header_app.asp" -->
+        <%=strlink%>
         <title>公主遊輪｜全球遊輪品牌專頁｜百威旅遊</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="keywords" runat="server" content="這裡設定關鍵字1,關鍵字2,可多組" />
+        <meta name="description" content="這裡填入網頁主旨說明，會顯示在搜尋結果頁">
+        <meta property="og:url" content="https://<%=p_server_name %>/action/設定您的專頁網址" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="分享連結時的標題" />
+        <meta property="og:description" content="分享連結時的標題下方的說明" />
+        <meta property="og:image" content="https://<%=p_server_name %>/action/設定FB縮圖片網址" />
         <meta name="robots" content="noindex" />
         <link rel="stylesheet" href="css/base.css" type="text/css" />
         <link rel="stylesheet" href="css/default.css" type="text/css" />
         <link rel="stylesheet" href="css/brand.css" type="text/css" />
+        <!-- 公主頁專屬樣式：規則都以 .brand--princess 開頭 -->
+        <link rel="stylesheet" href="css/brand-princess.css" type="text/css" />
     </head>
 
-    <body class="brand-body">
+    <!-- brand--princess：公主頁專屬樣式的開頭（css/brand-princess.css），其他品牌頁改成 brand--msc 等 -->
+    <body class="<%=bodyclass%> brand-body brand--princess">
+        <%=strbanner %>
         <!-- 電腦版左側透明區（看得到後面的首頁），點了關閉分頁 -->
         <div class="brand-backdrop js-brand-close"></div>
 
@@ -127,8 +142,7 @@
                                 <a class="brand-subnav" href="#sec01"
                                     >產品推薦<svg class="brand-subnav-icon icon-anchor" viewBox="0 0 16 18" aria-hidden="true">
                                         <circle cx="8" cy="3" r="2" />
-                                        <path d="M8 5v12M4.5 8h7M1.5 11.5c0 3 3 5.5 6.5 5.5s6.5-2.5 6.5-5.5" /></svg
-                                ></a>
+                                        <path d="M8 5v12M4.5 8h7M1.5 11.5c0 3 3 5.5 6.5 5.5s6.5-2.5 6.5-5.5" /></svg></a>
                             </li>
                             <li class="brand-tab-item"><a class="brand-tab" href="#">維京河輪</a></li>
                             <li class="brand-tab-item"><a class="brand-tab" href="#">維京遊輪</a></li>
@@ -140,6 +154,20 @@
                     <!-- 報名講座只有電腦版；.pc 包在外層，避免蓋掉按鈕自己的 display -->
                     <div class="pc">
                         <a class="brand-seminar" href="#">報名<br />遊輪講座</a>
+                    </div>
+
+                    <!-- 手機版往下滑時才出現（js/brand.js 在頁首加 .is-down）；.tablet 包在外層，避免蓋掉 flex -->
+                    <div class="tablet">
+                        <div class="brand-mbtns">
+                            <a class="brand-mbtn brand-mbtn--line" href="#sec01">
+                                產品推薦
+                                <svg class="brand-mbtn-icon icon-anchor" viewBox="0 0 16 18" aria-hidden="true">
+                                    <circle cx="8" cy="3" r="2" />
+                                    <path d="M8 5v12M4.5 8h7M1.5 11.5c0 3 3 5.5 6.5 5.5s6.5-2.5 6.5-5.5" />
+                                </svg>
+                            </a>
+                            <a class="brand-mbtn brand-mbtn--fill" href="#">報名遊輪講座</a>
+                        </div>
                     </div>
 
                     <button class="brand-close js-brand-close" type="button" aria-label="關閉品牌介紹"></button>
@@ -171,7 +199,7 @@
                                 <span class="product-en">Alaska</span>
                             </div>
                             <p class="product-desc">聽見．冰河崩落的天籟</p>
-                            <a class="product-btn product-btn--1" href="#">查看行程</a>
+                            <a class="product-btn" href="#">查看行程</a>
                         </li>
                         <li class="product-item">
                             <span class="product-num">02</span>
@@ -180,7 +208,7 @@
                                 <span class="product-en">Japan</span>
                             </div>
                             <p class="product-desc">大城與離島秘境．一次揭曉</p>
-                            <a class="product-btn product-btn--2" href="#">查看行程</a>
+                            <a class="product-btn" href="#">查看行程</a>
                         </li>
                         <li class="product-item">
                             <span class="product-num">03</span>
@@ -189,7 +217,7 @@
                                 <span class="product-en">Mediterranean</span>
                             </div>
                             <p class="product-desc">串聯星光熠熠的地中海明星大城</p>
-                            <a class="product-btn product-btn--3" href="#">查看行程</a>
+                            <a class="product-btn" href="#">查看行程</a>
                         </li>
                         <li class="product-item">
                             <span class="product-num">04</span>
@@ -198,7 +226,7 @@
                                 <span class="product-en">Northern Europe</span>
                             </div>
                             <p class="product-desc">冰與火．地質奇觀日不落夢幻風情</p>
-                            <a class="product-btn product-btn--3" href="#">查看行程</a>
+                            <a class="product-btn" href="#">查看行程</a>
                         </li>
                         <li class="product-item">
                             <span class="product-num">05</span>
@@ -207,7 +235,7 @@
                                 <span class="product-en">New Zealand and Australia</span>
                             </div>
                             <p class="product-desc">紐西蘭．澳洲．大洋洲</p>
-                            <a class="product-btn product-btn--3" href="#">查看行程</a>
+                            <a class="product-btn" href="#">查看行程</a>
                         </li>
                     </ol>
                 </section>
@@ -258,11 +286,174 @@
                             </ol>
                         </div>
                     </section>
+
+                    <!-- 遊輪氛圍、適合旅客 -->
+                    <div class="profile">
+                        <h3 class="profile-tag profile-tag--mood">遊輪氛圍</h3>
+                        <p class="profile-lead profile-lead--mood">介於奢華靜謐的高級遊輪與<br />熱鬧喧嘩的大型派對郵輪之間。</p>
+                        <!-- 手機版是左右滑動的一排 -->
+                        <div class="profile-photos">
+                            <img class="profile-photo" src="images/princess/profile01.webp" alt="" />
+                            <img class="profile-photo profile-photo--2" src="images/princess/profile02.webp" alt="" />
+                        </div>
+                        <p class="profile-en profile-en--mood">A Luxurious and Serene High-End Cruise Ship.<br />Large Party Cruise Ship.</p>
+
+                        <h3 class="profile-tag profile-tag--guest">適合旅客</h3>
+                        <p class="profile-lead profile-lead--guest">重視優雅。<br />旅遊舒適度。<br />行程規劃完整性。</p>
+                        <picture class="profile-glacier">
+                            <source media="(max-width: 768px)" srcset="images/princess/glacier-m.webp" />
+                            <img class="profile-glacier-img" src="images/princess/glacier.webp" alt="" />
+                        </picture>
+                        <p class="profile-en profile-en--guest">Elegant Travel Comfort.<br />Completeness of Itinerary Planning.</p>
+                    </div>
                 </div>
+
+                <!-- ===== 03 明星設施 ===== -->
+                <section class="brand-section facilities" id="sec03">
+                    <h2 class="brand-heading brand-heading--center">明星設施</h2>
+                    <!-- 電腦版：上排 2 張、下排 3 張（深藍底）；手機版：一排左右滑 -->
+                    <ul class="facility-list">
+                        <li class="facility-item">
+                            <div class="facility-head">
+                                <h3 class="facility-name">星空露天電影院</h3>
+                                <span class="facility-badge"><span class="facility-badge-en">Free</span>免費</span>
+                            </div>
+                            <div class="facility-text">
+                                <p class="facility-desc">公主經典設施，在星空下的巨型螢幕觀賞電影，配備頂級環繞音響與舒適躺椅。提供新鮮爆米花與保暖毛毯，盡情體驗海上極致觀影。</p>
+                            </div>
+                            <img class="facility-photo" src="images/princess/facility01.webp" alt="" />
+                            <p class="facility-en">Movies Under the Stars</p>
+                        </li>
+                        <li class="facility-item">
+                            <div class="facility-head">
+                                <h3 class="facility-name">公主劇院</h3>
+                                <span class="facility-badge"><span class="facility-badge-en">Free</span>免費</span>
+                            </div>
+                            <div class="facility-text">
+                                <p class="facility-desc">欣賞國際級精彩歌舞與舞台演出；環球級 Princess Arena 採可變換的舞台配置，呈現多元觀演體驗。</p>
+                                <p class="facility-note">(環球等級與皇家等級設計各有差異)</p>
+                            </div>
+                            <img class="facility-photo" src="images/princess/facility02.webp" alt="" />
+                            <p class="facility-en">Princess Theater<br />Princess Arena（依船型）</p>
+                        </li>
+                        <li class="facility-item">
+                            <div class="facility-head">
+                                <h3 class="facility-name">中庭廣場</h3>
+                                <span class="facility-badge"><span class="facility-badge-en">Free</span>免費</span>
+                            </div>
+                            <div class="facility-text">
+                                <p class="facility-desc">船上的社交與娛樂核心，安排現場音樂及多元活動；環球級另以挑高玻璃球體設計，帶來開闊海景。</p>
+                                <p class="facility-note">(環球等級與皇家等級設計各有差異)</p>
+                            </div>
+                            <img class="facility-photo" src="images/princess/facility03.webp" alt="" />
+                            <p class="facility-en">The Piazza</p>
+                        </li>
+                        <li class="facility-item">
+                            <div class="facility-head">
+                                <h3 class="facility-name">玻璃穹頂</h3>
+                                <span class="facility-badge"><span class="facility-badge-en">Free</span>免費</span>
+                            </div>
+                            <div class="facility-text">
+                                <p class="facility-desc">首創全玻璃多層室內甲板。白天能在室內／外泳池享獨特水景；夜晚化為如邁阿密海灘絢爛氛圍的迷人舞台。</p>
+                            </div>
+                            <img class="facility-photo" src="images/princess/facility04.webp" alt="" />
+                            <p class="facility-en">The Dome（環球等級專屬）</p>
+                        </li>
+                        <li class="facility-item">
+                            <div class="facility-head">
+                                <h3 class="facility-name">蓮花水療</h3>
+                                <span class="facility-badge facility-badge--paid">自費</span>
+                            </div>
+                            <div class="facility-text">
+                                <p class="facility-desc">提供按摩、臉部及身體護理等付費療程；部分船隻另設 The Enclave 熱療休憩空間，設施依船隻配置。</p>
+                                <p class="facility-note">(環球等級與皇家等級設計各有差異)</p>
+                            </div>
+                            <img class="facility-photo" src="images/princess/facility05.webp" alt="" />
+                            <p class="facility-en">Lotus Spa</p>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- ===== 04 餐廳介紹 ===== -->
+                <section class="brand-section dining" id="sec04">
+                    <h2 class="brand-heading brand-heading--center">餐廳介紹</h2>
+                    <!-- 電腦版：3 欄；手機版：一次一張的輪播（js/brand.js） -->
+                    <div class="carousel js-carousel">
+                        <div class="tablet">
+                            <p class="carousel-count">
+                                <span class="carousel-current js-carousel-current">1</span>
+                                <span class="carousel-total js-carousel-total"></span>
+                            </p>
+                        </div>
+                        <ul class="dining-list js-carousel-track">
+                            <li class="dining-item">
+                                <p class="dining-en">Main Dining Rooms</p>
+                                <img class="dining-photo" src="images/princess/dining01.webp" alt="" />
+                                <h3 class="dining-name">主餐廳</h3>
+                                <p class="dining-desc">挑高壯闊海景餐廳，採點餐式服務，品嘗由行政主廚設計的多樣化料理。</p>
+                                <p class="dining-price">免費</p>
+                            </li>
+                            <li class="dining-item">
+                                <p class="dining-en">The Eatery／World Fresh Marketplace／Horizon Court</p>
+                                <img class="dining-photo" src="images/princess/dining02.webp" alt="" />
+                                <h3 class="dining-name">自助餐廳</h3>
+                                <p class="dining-desc">開闊的自助餐空間，提供多樣化國際料理，依船上公告時段供應早、午、晚餐及點心。</p>
+                                <p class="dining-note">(名稱依船隻配置而不同)</p>
+                                <p class="dining-price">免費</p>
+                            </li>
+                            <li class="dining-item">
+                                <p class="dining-en">International Café</p>
+                                <img class="dining-photo" src="images/princess/dining03.webp" alt="" />
+                                <h3 class="dining-name">國際點心吧</h3>
+                                <p class="dining-desc">位於中庭廣場旁，24 小時營業，是享受早點或午夜點心的首選。</p>
+                                <p class="dining-note">(部分飲品另計)</p>
+                                <p class="dining-price">免費</p>
+                            </li>
+                            <li class="dining-item">
+                                <p class="dining-en">Crown Grill</p>
+                                <img class="dining-photo" src="images/princess/dining04.webp" alt="" />
+                                <h3 class="dining-name">皇冠海鮮牛排餐廳</h3>
+                                <p class="dining-desc">公主遊輪最經典的招牌餐廳。提供頂級熟成牛肉與龍蝦，擁有開放式劇場風格廚房。</p>
+                                <p class="dining-price dining-price--paid">自費</p>
+                            </li>
+                            <li class="dining-item">
+                                <p class="dining-en">Sabatini's Italian Trattoria</p>
+                                <img class="dining-photo" src="images/princess/dining05.webp" alt="" />
+                                <h3 class="dining-name">莎芭堤妮義麵餐廳</h3>
+                                <p class="dining-desc">強調每日現做的手工義大利麵、傳統醬汁與傳承百年的家族食譜，以及各式義大利酒。</p>
+                                <p class="dining-price dining-price--paid">自費</p>
+                            </li>
+                            <li class="dining-item">
+                                <p class="dining-en">Alfredo's / Gigi’s Pizzeria</p>
+                                <img class="dining-photo" src="images/princess/dining06.webp" alt="" />
+                                <h3 class="dining-name">阿非列德披薩餐廳</h3>
+                                <p class="dining-desc">提供全手工現做的窯烤披薩，曾被評為海上最棒的披薩。</p>
+                                <p class="dining-price dining-price--paid">自費</p>
+                            </li>
+                            <li class="dining-item">
+                                <p class="dining-en">The Catch by Rudi</p>
+                                <img class="dining-photo" src="images/princess/dining07.webp" alt="" />
+                                <h3 class="dining-name">魯迪的漁獲</h3>
+                                <p class="dining-desc">由名廚 Rudi Sodamin 合作的海鮮主題餐廳。主打當地採購的新鮮漁獲、龍蝦與生蠔吧。</p>
+                                <p class="dining-price dining-price--paid">自費</p>
+                            </li>
+                        </ul>
+                        <!-- 左右箭頭只有手機版；.tablet 包在外層，第一張隱藏左箭頭、最後一張隱藏右箭頭 -->
+                        <div class="tablet">
+                            <button class="carousel-btn carousel-btn--prev js-carousel-prev" type="button" aria-label="上一個"></button>
+                            <button class="carousel-btn carousel-btn--next js-carousel-next" type="button" aria-label="下一個"></button>
+                        </div>
+                    </div>
+                </section>
             </div>
             <!-- /brand-panel -->
         </div>
         <!-- /brand -->
+
+        <!--在頁面最後</body>前 需要引用以下這隻JS就才可以生效-->
+        <script src="https://cdn.jsdelivr.net/npm/vue/dist/vue.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/0.21.0/axios.min.js"></script>
+        <script src="/action/public/js/act_grup_multi_new.js"></script>
 
         <script src="js/brand.js"></script>
     </body>

@@ -80,12 +80,138 @@
     window.addEventListener("resize", updateSidebar);
     updateSidebar();
 
-    /* ---------- 手機版頁籤：目前品牌捲到中間 ---------- */
+    /* ---------- 手機版頁籤：目前品牌捲到中間 ----------
+       找 .brand-tab.is-active（各品牌頁在自己的頁籤加 is-active），
+       讓它的中心對齊頁籤列的中心。7 個品牌頁共用這段，不用另外設定。
+       排在最前面（MSC）或最後面（EJ）的頁籤，前後沒有足夠的空間可以捲，會盡量靠近中間。
+       字型晚載入、轉向或改變視窗寬度時，頁籤寬度會變，所以這些時候都重算一次。 */
     var tabs = document.querySelector(".brand-tabs");
-    var activeItem = document.querySelector(".brand-tab.is-active");
-    activeItem = activeItem && activeItem.closest(".brand-tab-item");
+    var activeTab = document.querySelector(".brand-tab.is-active");
 
-    if (tabs && activeItem && tabs.scrollWidth > tabs.clientWidth) {
-        tabs.scrollLeft = activeItem.offsetLeft + activeItem.offsetWidth / 2 - tabs.clientWidth / 2;
+    function centerActiveTab() {
+        if (!tabs || !activeTab || tabs.scrollWidth <= tabs.clientWidth) return;
+        var box = tabs.getBoundingClientRect();
+        var r = activeTab.getBoundingClientRect();
+        tabs.scrollLeft += r.left + r.width / 2 - (box.left + box.width / 2);
     }
+
+    centerActiveTab();
+
+    // 手機捲動時網址列伸縮也會觸發 resize，只有寬度真的變了才重算，免得把使用者滑過的頁籤拉回來
+    var lastWidth = window.innerWidth;
+    window.addEventListener("resize", function () {
+        if (window.innerWidth === lastWidth) return;
+        lastWidth = window.innerWidth;
+        centerActiveTab();
+    });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(centerActiveTab);
+
+    /* ---------- 手機版頁首：依捲動方向切換樣式 ----------
+       在最頂端：不加 class（頁籤列，背景不透明）
+       往上滑：.is-scrolled（頁籤列，白色漸層背景）
+       往下滑：.is-scrolled + .is-down（產品推薦、報名遊輪講座）
+       電腦版的 CSS 沒有用到這兩個 class，所以電腦版不受影響。 */
+    var head = document.querySelector(".brand-head");
+    var lastY = window.scrollY;
+    var MIN_MOVE = 5; // 移動小於 5px 不切換，免得手指輕微晃動時一直閃
+
+    function updateHead() {
+        if (!head) return;
+        var y = window.scrollY;
+
+        // 到頂了（iOS 往下拉過頭時 scrollY 會是負的）：恢復原本的樣子
+        if (y <= 0) {
+            head.classList.remove("is-scrolled", "is-down");
+            lastY = y;
+            return;
+        }
+
+        head.classList.add("is-scrolled");
+        if (Math.abs(y - lastY) < MIN_MOVE) return;
+        head.classList.toggle("is-down", y > lastY);
+        lastY = y;
+    }
+
+    window.addEventListener("scroll", updateHead, { passive: true });
+    updateHead();
+
+    /* ---------- 手機版輪播（.js-carousel） ----------
+       HTML：.js-carousel 裡放 .js-carousel-track（可左右滑的清單）、
+       .js-carousel-prev / .js-carousel-next（箭頭）、.js-carousel-current / .js-carousel-total（頁碼）。
+       滑動停在哪一張由 CSS 的 scroll-snap 決定；JS 只負責箭頭、頁碼，
+       第一張隱藏左箭頭、最後一張隱藏右箭頭，不循環。 */
+
+    // 目前是第幾張（從 0 算）：中心離清單中心最近的那一張
+    function currentIndex(track) {
+        var box = track.getBoundingClientRect();
+        var center = box.left + box.width / 2;
+        var best = 0;
+        var bestDist = Infinity;
+        for (var i = 0; i < track.children.length; i++) {
+            var r = track.children[i].getBoundingClientRect();
+            var dist = Math.abs(r.left + r.width / 2 - center);
+            if (dist < bestDist) {
+                bestDist = dist;
+                best = i;
+            }
+        }
+        return best;
+    }
+
+    function updateCarousel(carousel) {
+        var track = carousel.querySelector(".js-carousel-track");
+        if (!track) return;
+        var index = currentIndex(track);
+        var last = track.children.length - 1;
+        var current = carousel.querySelector(".js-carousel-current");
+        var total = carousel.querySelector(".js-carousel-total");
+        var prev = carousel.querySelector(".js-carousel-prev");
+        var next = carousel.querySelector(".js-carousel-next");
+
+        if (current) current.textContent = index + 1;
+        if (total) total.textContent = last + 1;
+        if (prev) prev.hidden = index === 0;
+        if (next) next.hidden = index === last;
+    }
+
+    // 捲到第 index 張，讓它停在清單中間
+    function goTo(track, index) {
+        var slide = track.children[index];
+        if (!slide) return;
+        var box = track.getBoundingClientRect();
+        var r = slide.getBoundingClientRect();
+        track.scrollBy({
+            left: r.left + r.width / 2 - (box.left + box.width / 2),
+            behavior: reduceMotion ? "auto" : "smooth",
+        });
+    }
+
+    document.addEventListener("click", function (e) {
+        var btn = e.target.closest(".js-carousel-prev, .js-carousel-next");
+        if (!btn) return;
+        var carousel = btn.closest(".js-carousel");
+        var track = carousel && carousel.querySelector(".js-carousel-track");
+        if (!track) return;
+        var step = btn.classList.contains("js-carousel-next") ? 1 : -1;
+        goTo(track, currentIndex(track) + step);
+    });
+
+    // scroll 事件不會往上傳，用 capture（第三個參數 true）才能在 document 上收到清單的捲動
+    document.addEventListener(
+        "scroll",
+        function (e) {
+            var el = e.target;
+            if (el.classList && el.classList.contains("js-carousel-track")) {
+                updateCarousel(el.closest(".js-carousel"));
+            }
+        },
+        true
+    );
+
+    function updateAllCarousels() {
+        document.querySelectorAll(".js-carousel").forEach(updateCarousel);
+    }
+
+    window.addEventListener("resize", updateAllCarousels);
+    updateAllCarousels();
 })();

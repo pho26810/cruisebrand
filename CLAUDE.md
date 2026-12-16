@@ -90,10 +90,15 @@ BBC 不要露出的元素，請加上 class `.no_bbc`。
 
 ## 品牌分頁（`princess.html` 等）
 
-- Figma：檔案 key `oWrTYFPOLNrDD6s00PBYMz`，電腦版 node `2:1826`、手機版 node `4:1317`。
-- 開啟方式：首頁地圖上有 `data-brand-page="xxx.html"` 的品牌連結，由 `js/brand-layer.js` 用全螢幕 iframe（`.brand-layer`）打開；品牌頁按關閉後 `postMessage({ type: "brand-close" })` 通知首頁收起。品牌頁是純 HTML，不放 ASP header/footer、團號程式。
+- Figma：舊檔 key `oWrTYFPOLNrDD6s00PBYMz`（電腦 `2:1826`、手機 `4:1317`）；小檔案後半起改用新檔 key `hg1dlYwiCjRkBfKTZ9Dq10`，電腦版 node `1:2`、手機版 node `1:1491`。新檔的照片是「大圖＋遮罩」，要依遮罩位置裁切後轉 WebP；部分照片放在畫布外（例如 `princess_pc05 1` 是小檔案灰色佔位的照片）。
+- 區塊：02 小檔案（`.profile` 電腦版是拼貼，只寫整體比例、裡面 absolute）、03 明星設施（`.facility-*`，5 張在同一個清單，電腦版上 2 下 3，深藍底用 `.facilities::before`）、04 餐廳介紹（`.dining-*`）。
+- 手機版輪播寫在 `js/brand.js`：`.js-carousel` 裡放 `.js-carousel-track`、`.js-carousel-prev/next`、`.js-carousel-current/total`，停點交給 CSS `scroll-snap`。只要左右滑、沒有箭頭的（小檔案照片、明星設施）直接用 `overflow-x: auto` + `scroll-snap`。
+- 開啟方式：首頁地圖上有 `data-brand-page="xxx.html"` 的品牌連結，由 `js/brand-layer.js` 用全螢幕 iframe（`.brand-layer`）打開；品牌頁按關閉後 `postMessage({ type: "brand-close" })` 通知首頁收起。品牌頁保留範本的 ASP（`header_app.asp` include、`<%=strlink%>`、og 的 `<%=p_server_name%>`、`<body class="<%=bodyclass%> brand-body brand--<品牌>">`、`<%=strbanner %>`），但不放 footer 和團號程式；`<%=strlink%>` 帶進的網站 CSS 可能有白底，所以 `<html>`（`.brand-html`）和 `<body>`（`.brand-body`）都要設透明。
 - 共用：`css/brand.css`、`js/brand.js`、`images/brand/`（查看行程、報名講座的不規則圓形底圖）；各品牌圖片放 `images/<品牌>/`。
-- 版面：電腦版 iframe 從網站 header 下方 `top: 52px` 開始（header 高度假設固定 52px，寫在 `style.css` 的 `.brand-layer`），手機版蓋滿畫面。電腦版左邊 570（÷1920）透明露出首頁、右邊 1350 是面板；尺寸一樣用「設計稿數字 ÷ 1920（手機 ÷450）× 100cqw」，x 座標 = 設計稿 x − 570。固定位置的章節側欄放在 `.brand` 外面、用 `vw`（`container-type` 會讓 `position: fixed` 失效）。
+- 品牌專屬樣式：每頁 `<body>` 加品牌 class（`brand-body brand--princess`），並在 `brand.css` 之後載入自己的 `css/brand-<品牌>.css`，裡面每條規則都以 `.brand--<品牌>` 開頭。品牌代號：`princess`、`msc`、`rci`、`viking-river`、`viking-ocean`、`hx`、`ej`。目前的版面都還在 `brand.css` 共用；做其他品牌時發現版面不同，再把不同的部分移到各品牌的檔案。
+- 版面：iframe（`style.css` 的 `.brand-layer`）電腦版、手機版都蓋滿整個畫面，包含網站 header。電腦版左邊 570（÷1920）透明露出首頁、右邊 1350 是面板；尺寸一樣用「設計稿數字 ÷ 1920（手機 ÷450）× 100cqw」，x 座標 = 設計稿 x − 570。固定位置的章節側欄放在 `.brand` 外面、用 `vw`（`container-type` 會讓 `position: fixed` 失效）。
 - `default.css` 的 `ol li` 有 `margin: 0.5em 0`，品牌頁的清單項目要自己設 `margin: 0`。
 - 手寫英文標題（Brittany Signature 字型）用 Figma 匯出外框後的 SVG；其他外框文字都改回真文字。
+- 手機版品牌頁籤：各品牌頁在自己的頁籤加 `is-active` 和 `aria-current="page"`，`js/brand.js` 會把它捲到頁籤列中間（載入、字型載入完、畫面寬度改變時都會重算），不用另外設定；最前面（MSC）和最後面（EJ）捲不到正中間，會盡量靠近。
+- 手機版頁首（Figma 新檔 `次頁面_m 2` 往下滑、`次頁面_m 3` 往上滑）：`.brand-head` 是 `position: sticky; top: -53px`（和 `margin-top: -53px` 對應），`js/brand.js` 依捲動方向加 class：在最頂端沒有 class（頁籤列、不透明）；往上滑 `.is-scrolled`（頁籤列＋白色漸層）；往下滑 `.is-scrolled.is-down`（`.brand-mbtns` 的產品推薦、報名遊輪講座）。設計稿 y 換到頁首裡要加 53px。sticky 需要 `.brand-panel` 用 `overflow: clip`（`hidden` 會讓 sticky 失效）＋`display: flow-root`（讓頁首的負 margin 不穿出面板）。
 - 手機版輪播：可滑動＋左右箭頭，頁碼用微軟正黑體，第一張隱藏左箭頭、最後一張隱藏右箭頭，不循環。
