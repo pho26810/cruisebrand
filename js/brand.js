@@ -71,6 +71,10 @@
             var section = document.getElementById(link.getAttribute("href").slice(1));
             if (section && section.getBoundingClientRect().top <= line) current = link;
         });
+        // 最後一區（其他消費）很短，捲到底時頂端還過不了中線，所以捲到底就直接選最後一個
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+            current = links[links.length - 1];
+        }
         links.forEach(function (link) {
             link.classList.toggle("is-active", link === current);
         });

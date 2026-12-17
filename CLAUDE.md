@@ -90,8 +90,10 @@ BBC 不要露出的元素，請加上 class `.no_bbc`。
 
 ## 品牌分頁（`princess.html` 等）
 
-- Figma：舊檔 key `oWrTYFPOLNrDD6s00PBYMz`（電腦 `2:1826`、手機 `4:1317`）；小檔案後半起改用新檔 key `hg1dlYwiCjRkBfKTZ9Dq10`，電腦版 node `1:2`、手機版 node `1:1491`。新檔的照片是「大圖＋遮罩」，要依遮罩位置裁切後轉 WebP；部分照片放在畫布外（例如 `princess_pc05 1` 是小檔案灰色佔位的照片）。
-- 區塊：02 小檔案（`.profile` 電腦版是拼貼，只寫整體比例、裡面 absolute）、03 明星設施（`.facility-*`，5 張在同一個清單，電腦版上 2 下 3，深藍底用 `.facilities::before`）、04 餐廳介紹（`.dining-*`）。
+- Figma：舊檔 key `oWrTYFPOLNrDD6s00PBYMz`（電腦 `2:1826`、手機 `4:1317`）；小檔案後半起改用新檔 key `hg1dlYwiCjRkBfKTZ9Dq10`，電腦版 node `1:2`、手機版 node `1:1491`。05 起改用修改檔 key `ZbwJqkydUXAKI2AqO9tTRI`：電腦版 `1:2`（修改01）、艙房亮點下半部 `1:1527`（修改02，前兩張照片放在畫框外的 `princess_pc28`、`29`，`princess_pc27` 是優質海景艙）、手機版 `3:2578`（修改03）。新檔的照片是「大圖＋遮罩」，要依遮罩位置裁切後轉 WebP（用 Figma MCP 的 `download_assets` 匯出 Clip path group，2 倍；遮罩有圓角時圓角處會變成深灰 #1E1E1E，而手機版是直角，所以改匯出裡面的照片 Group，再用 `cwebp -crop` 依遮罩位置裁切）；部分照片放在畫布外（例如 `princess_pc05 1` 是小檔案灰色佔位的照片）。
+- 區塊：02 小檔案（`.profile` 電腦版是拼貼，只寫整體比例、裡面 absolute）、03 明星設施（`.facility-*`，5 張在同一個清單，電腦版上 2 下 3，深藍底用 `.facilities::before`）、04 餐廳介紹（`.dining-*`）、05 設施和商店（`.shop-*`，手機版左右滑）、06 艙房和亮點（`.cabin-*`，13 張在同一個清單：電腦版 3 欄同餐廳，手機版是輪播；前 4 張照片上壓手寫英文 SVG `.cabin-script--xxx`，其餘右下角黑色英文標籤 `.cabin-label`；條列的紅點 `.cabin-point--key` 是艙房特色、灰點是基本配備）、07 兒童專屬（`.kids-*`，電腦版幼兒、兒童並排，青少年 `.kids-item--teen` 用負的 margin-top 往上拉到左下空白處；手機版三個一排左右滑，青少年的 3 張照片 `.teen-photo` 也設停點才滑得到底）、08 成人專屬（`.adults-*`，電腦版第 1 張滿版、後 3 張高低錯開；手機版 4 張左右滑，第 1 張用 `object-position: left` 裁成 370×310）、09 其他消費（`.others-*`）。07、08 共用手寫大標 `.club-script--xxx` 和俱樂部文字 `.club-name`、`.club-size`、`.club-desc`、`.club-note`、`.club-en`。
+- 側欄目前章節：區塊頂端過畫面中線就算進入；最後一區很短，所以 `js/brand.js` 在捲到底時直接選最後一個。
+- `default.css` 的 `ul` 有 `height: 100%`：清單放在卡片裡（例如 `.cabin-points`）要設 `height: auto`，不然會撐成整張卡的高度。
 - 手機版輪播寫在 `js/brand.js`：`.js-carousel` 裡放 `.js-carousel-track`、`.js-carousel-prev/next`、`.js-carousel-current/total`，停點交給 CSS `scroll-snap`。只要左右滑、沒有箭頭的（小檔案照片、明星設施）直接用 `overflow-x: auto` + `scroll-snap`。
 - 開啟方式：首頁地圖上有 `data-brand-page="xxx.html"` 的品牌連結，由 `js/brand-layer.js` 用全螢幕 iframe（`.brand-layer`）打開；品牌頁按關閉後 `postMessage({ type: "brand-close" })` 通知首頁收起。品牌頁保留範本的 ASP（`header_app.asp` include、`<%=strlink%>`、og 的 `<%=p_server_name%>`、`<body class="<%=bodyclass%> brand-body brand--<品牌>">`、`<%=strbanner %>`），但不放 footer 和團號程式；`<%=strlink%>` 帶進的網站 CSS 可能有白底，所以 `<html>`（`.brand-html`）和 `<body>`（`.brand-body`）都要設透明。
 - 共用：`css/brand.css`、`js/brand.js`、`images/brand/`（查看行程、報名講座的不規則圓形底圖）；各品牌圖片放 `images/<品牌>/`。
