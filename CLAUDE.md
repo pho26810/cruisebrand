@@ -103,4 +103,5 @@ BBC 不要露出的元素，請加上 class `.no_bbc`。
 - 手寫英文標題（Brittany Signature 字型）用 Figma 匯出外框後的 SVG；其他外框文字都改回真文字。
 - 手機版品牌頁籤：各品牌頁在自己的頁籤加 `is-active` 和 `aria-current="page"`，`js/brand.js` 會把它捲到頁籤列中間（載入、字型載入完、畫面寬度改變時都會重算），不用另外設定；最前面（MSC）和最後面（EJ）捲不到正中間，會盡量靠近。
 - 手機版頁首（Figma 新檔 `次頁面_m 2` 往下滑、`次頁面_m 3` 往上滑）：`.brand-head` 是 `position: sticky; top: -53px`（和 `margin-top: -53px` 對應），`js/brand.js` 依捲動方向加 class：在最頂端沒有 class（頁籤列、不透明）；往上滑 `.is-scrolled`（頁籤列＋白色漸層）；往下滑 `.is-scrolled.is-down`（`.brand-mbtns` 的產品推薦、報名遊輪講座）。設計稿 y 換到頁首裡要加 53px。sticky 需要 `.brand-panel` 用 `overflow: clip`（`hidden` 會讓 sticky 失效）＋`display: flow-root`（讓頁首的負 margin 不穿出面板）。
+- MSC 頁（`msc.html`、`css/brand-msc.css`、`images/msc/`）：Figma 檔 key `LDRT0PSiDBrVES4bhrLA0P`，電腦版 node `1:3`（只有電腦版，寬 1350 = 面板，x 不用再減 570；艙房後半在 `2:36`；畫框外的 `次頁面_msc_pc01`～`04` 依序是遊輪氛圍第 2 張、全能運動館、La Brasserie 自助餐、兒童專屬右下）。沒有手機版設計稿，手機版照公主頁排法。MSC 深藍是 `#011e41`。主視覺標題 MSC Cruises（Bodoni MT）與三大特色的手寫英文（Kunstler Script）都轉成 SVG。義式美學區塊設計稿只有 1 倍點陣圖，目前暫放 `images/msc/italy.png`。
 - 手機版輪播：可滑動＋左右箭頭，頁碼用微軟正黑體，第一張隱藏左箭頭、最後一張隱藏右箭頭，不循環。
