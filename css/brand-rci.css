@@ -253,6 +253,12 @@
 }
 
 @media (max-width: 768px) {
+    /* 寬度和左邊距改回 brand.css 的手機版（滿版），不然滑動區只有電腦版那麼窄，右邊在滑動前會被切掉 */
+    .brand--rci .features-inner {
+        width: auto;
+        margin-left: 0;
+    }
+
     .brand--rci .features {
         margin-top: calc(41 / 450 * 100cqw);
         padding: calc(69 / 450 * 100cqw) 0 calc(61 / 450 * 100cqw);
@@ -305,7 +311,7 @@
     }
 
     .brand--rci .feature-script {
-        margin-top: calc(5 / 450 * 100cqw);
+        margin-top: calc(9 / 450 * 100cqw);
     }
 
     .brand--rci .feature-item--1 .feature-script {
