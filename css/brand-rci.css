@@ -1,0 +1,686 @@
+@charset "UTF-8";
+
+/* =================================================
+   RCI 皇家加勒比品牌頁專屬樣式（rci.html）
+   載入順序：base.css → default.css → brand.css → brand-rci.css
+
+   - 7 個品牌頁共用的樣式寫在 brand.css；只有 RCI 頁才需要的寫在這裡。
+   - 每條規則都以 .brand--rci 開頭（rci.html 的 <body> 上的 class），
+     這樣就算不小心被別的頁面載入，也不會影響其他品牌。
+   - 設計稿只有電腦版（Figma 檔 nLdK2OKHTqrYJp6gibOHvy，node 1:2，寬 1350 = 面板），
+     所以設計稿的 x 就是面板內的 x，不用再減 570。
+     手機版沒有設計稿，照公主頁的手機版排法。
+   - RCI 的主題色是紫 → 粉紅漸層（紫 #5b33b9、粉紅 #e636ae），
+     漸層的位置和顏色照 Figma 的設定；明星設施的底色照使用者給的參考圖（index0-3.jpg）。
+================================================= */
+
+/* ---------- 主視覺 ---------- */
+
+/* 紫底：右上角是粉紅的放射狀漸層
+   radial-gradient(circle 半徑 at 圓心 x y, 顏色 位置, ...)：從圓心往外，依序換成後面的顏色 */
+.brand--rci .brand-kv::before {
+    background: radial-gradient(
+        circle calc(741 / 1920 * 100cqw) at calc(1236 / 1920 * 100cqw) calc(16 / 1920 * 100cqw),
+        #e636ae 0%,
+        #b635b1 36%,
+        #ae35b2 42%,
+        #5b33b9 100%
+    );
+}
+
+/* 照片貼齊面板右邊（公主頁右邊留 22） */
+.brand--rci .brand-kv-photo {
+    right: 0;
+}
+
+/* logo（皇冠＋皇家加勒比遊輪）中心在 x = 671 */
+.brand--rci .brand-kv-logo {
+    left: calc(671 / 1920 * 100cqw);
+    top: calc(58 / 1920 * 100cqw); /* 283 */
+    width: calc(203 / 1920 * 100cqw);
+}
+
+/* 標語中心在 x = 675，比 brand.css 的字距大一點（設計稿 19 個字寬 440） */
+.brand--rci .brand-kv-lead {
+    left: calc(675 / 1920 * 100cqw);
+    top: calc(197 / 1920 * 100cqw); /* 字頂 423 */
+    letter-spacing: 0.16em;
+}
+
+/* ROYAL CARIBBEAN / INTERNATIONAL：兩行各一張 SVG（SVG 的範圍就是字的外框）
+   第一行寬 626，第二行寬 544、往右 2、往下 24 */
+.brand--rci .brand-kv-title {
+    left: calc(86 / 1920 * 100cqw);
+    top: calc(323 / 1920 * 100cqw); /* 548 */
+    width: calc(626 / 1920 * 100cqw);
+}
+
+/* 寬度用百分比（= 第一行的 544 / 626），手機版跟著 h1 一起縮放 */
+.brand--rci .rci-title-line2 {
+    width: 86.9%;
+    margin: 3.83% 0 0 0.3%; /* 往下 24、往右 2（百分比是以 h1 寬度 626 計算） */
+}
+
+@media (max-width: 768px) {
+    /* 手機版沒有設計稿：照片上半部比較亮，標語看不清楚，疊一層由上往下變淡的紫色 */
+    .brand--rci .brand-kv-photo::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to bottom, rgba(91, 51, 185, 0.6), rgba(91, 51, 185, 0) 60%);
+    }
+
+    .brand--rci .brand-kv-logo {
+        left: 50%;
+        top: calc(51 / 450 * 100cqw);
+        width: calc(170 / 450 * 100cqw);
+    }
+
+    .brand--rci .brand-kv-lead {
+        left: 50%;
+        top: calc(160 / 450 * 100cqw);
+        font-size: calc(17 / 450 * 100cqw);
+        letter-spacing: 0.1em;
+    }
+
+    .brand--rci .brand-kv-title {
+        left: calc(25 / 450 * 100cqw);
+        top: calc(380 / 450 * 100cqw);
+        width: calc(400 / 450 * 100cqw);
+    }
+}
+
+/* ---------- 02 小檔案：海上娛樂 ----------
+   （取代公主頁的「海上假期」）四行字做成一張圖 title.webp（2 倍圖 916×402，顯示寬 458），
+   以面板中心 x = 675 置中；圖的上方有 12 的透明邊 */
+
+.brand--rci .rci-fun {
+    padding-top: calc(178.5 / 1920 * 100cqw); /* 圖頂 1468.5 → 第一行字頂 1481（列表比設計稿高 11） */
+}
+
+.brand--rci .rci-fun-img {
+    display: block;
+    width: calc(458 / 1920 * 100cqw);
+    margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+    .brand--rci .rci-fun {
+        padding-top: calc(110 / 450 * 100cqw);
+    }
+
+    .brand--rci .rci-fun-img {
+        width: calc(386 / 450 * 100cqw);
+    }
+}
+
+/* ---------- 02 小檔案：三大特色 ----------
+   每欄由上往下：數字 → 上方的字（各欄排法不同）→ 英文（SVG）→ 大字 → 說明 → 照片。
+   用 grid 把每欄分成固定的 6 列（grid-row 指定放第幾列），
+   第 2 欄的大字在上方、英文下面沒有大字，說明和照片還是會跟其他欄對齊。 */
+
+/* 紫底：右上角是粉紅的放射狀漸層（ellipse 寬半徑 高半徑 at 圓心），右下角圓角同 brand.css */
+.brand--rci .features {
+    margin-top: calc(63.5 / 1920 * 100cqw); /* 標題圖底 1669.5 → 紫底頂 1733 */
+    padding: calc(64 / 1920 * 100cqw) 0 calc(99 / 1920 * 100cqw); /* 紫底高 744（1733 → 2477） */
+    background: radial-gradient(
+        ellipse calc(967 / 1920 * 100cqw) calc(1025 / 1920 * 100cqw) at calc(1276 / 1920 * 100cqw) calc(-35 / 1920 * 100cqw),
+        #e636ae 0%,
+        #b634b1 37%,
+        #5b33b9 100%
+    );
+}
+
+/* 三欄各 277 寬，中心在 x = 385.5、662.5、939.5 */
+.brand--rci .features-inner {
+    width: calc(831 / 1920 * 100cqw);
+    margin-left: calc(247 / 1920 * 100cqw);
+}
+
+.brand--rci .feature-item {
+    display: grid;
+    /* 6 列的高度：數字 | 上方的字 118 | 英文 49 | 大字 57 | 說明 | 照片 */
+    grid-template-rows:
+        auto
+        calc(118 / 1920 * 100cqw)
+        calc(49 / 1920 * 100cqw)
+        calc(57 / 1920 * 100cqw)
+        auto
+        auto;
+    justify-items: center;
+    align-items: start;
+}
+
+/* 數字：白色 50%（設計稿 53，數字頂 1878） */
+.brand--rci .feature-num {
+    grid-row: 1;
+    margin: calc(19 / 1920 * 100cqw) 0 calc(21 / 1920 * 100cqw);
+    font-size: calc(53 / 1920 * 100cqw);
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.brand--rci .feature-num::before {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+/* 上方的直排字（第 1、3 欄）：一行一個字寬，字距讓每個字間隔 30 */
+.brand--rci .feature-pre {
+    grid-row: 2;
+    margin-top: 0;
+    font-size: calc(26 / 1920 * 100cqw);
+    line-height: 1.21; /* 直排時是兩行之間的距離：31.5 */
+    letter-spacing: 0.15em;
+    font-weight: 500;
+    white-space: nowrap; /* 只在 <br> 換行；不然列高 118 放不下 4 個字，會自己折到下一行 */
+}
+
+/* 小字：模擬器、與 */
+.brand--rci .feature-pre-small {
+    font-size: calc(15 / 1920 * 100cqw);
+}
+
+/* 第 1 欄兩行的中心比欄中心偏左 4 */
+.brand--rci .feature-item--1 .feature-pre {
+    position: relative;
+    left: calc(-4 / 1920 * 100cqw);
+}
+
+/* 第 3 欄：親子在欄中心左邊 9，「與多代」往右 18；
+   「與」的 margin-top 是負的（直排時 top 是字的前方），讓「多」只比「子」多空出 5 */
+.brand--rci .feature-item--3 .feature-pre {
+    position: relative;
+    left: calc(-9 / 1920 * 100cqw);
+}
+
+.brand--rci .feature-pre-shift {
+    position: relative;
+    left: calc(18 / 1920 * 100cqw);
+}
+
+.brand--rci .feature-item--3 .feature-pre-small {
+    margin-top: calc(-12 / 1920 * 100cqw);
+}
+
+/* 英文（Tw Cen MT Condensed 轉成的 SVG）：寬度 = SVG 原始寬度，字頂 2063 */
+.brand--rci .feature-script {
+    grid-row: 3;
+    display: block;
+    margin-top: calc(10 / 1920 * 100cqw); /* 比設計稿下移（使用者調整） */
+}
+
+.brand--rci .feature-item--1 .feature-script {
+    width: calc(114 / 1920 * 100cqw);
+}
+
+.brand--rci .feature-item--2 .feature-script {
+    width: calc(120 / 1920 * 100cqw);
+}
+
+.brand--rci .feature-item--3 .feature-script {
+    width: calc(88 / 1920 * 100cqw);
+}
+
+/* 大字：不要白色光暈（寫在 media query 外，手機版也一樣；
+   這條的優先順序比 brand.css 手機版的 .feature-key 高） */
+.brand--rci .feature-key {
+    grid-row: 4;
+    margin-top: 0;
+    text-shadow: none;
+}
+
+/* 第 2 欄的大字在上方，橫排兩行，行距 60 */
+.brand--rci .feature-key--top {
+    grid-row: 2;
+    line-height: 1.25;
+    text-align: center;
+    margin-top: calc(-6 / 1920 * 100cqw); /* 字頂對齊其他欄的直排字 1945 */
+}
+
+.brand--rci .feature-caption {
+    grid-row: 5;
+    margin-top: 0;
+}
+
+.brand--rci .feature-zh {
+    font-size: calc(18 / 1920 * 100cqw);
+}
+
+/* 照片是膠囊形（設計稿的遮罩，寬 214、高 167） */
+.brand--rci .feature-img {
+    grid-row: 6;
+    margin-top: calc(22 / 1920 * 100cqw);
+    border-radius: 999px;
+}
+
+@media (max-width: 768px) {
+    .brand--rci .features {
+        margin-top: calc(41 / 450 * 100cqw);
+        padding: calc(69 / 450 * 100cqw) 0 calc(61 / 450 * 100cqw);
+        background: radial-gradient(
+            ellipse calc(420 / 450 * 100cqw) calc(500 / 450 * 100cqw) at 100% 0%,
+            #e636ae 0%,
+            #b634b1 37%,
+            #5b33b9 100%
+        );
+    }
+
+    /* 手機的字是電腦版的 0.875 倍（同公主頁） */
+    .brand--rci .feature-item {
+        grid-template-rows:
+            auto
+            calc(103 / 450 * 100cqw)
+            calc(43 / 450 * 100cqw)
+            calc(50 / 450 * 100cqw)
+            auto
+            auto;
+    }
+
+    .brand--rci .feature-num {
+        margin: 0 0 calc(12 / 450 * 100cqw);
+        font-size: calc(46 / 450 * 100cqw);
+    }
+
+    .brand--rci .feature-pre {
+        font-size: calc(23 / 450 * 100cqw);
+    }
+
+    .brand--rci .feature-pre-small {
+        font-size: calc(13 / 450 * 100cqw);
+    }
+
+    .brand--rci .feature-item--1 .feature-pre {
+        left: calc(-3.5 / 450 * 100cqw);
+    }
+
+    .brand--rci .feature-item--3 .feature-pre {
+        left: calc(-8 / 450 * 100cqw);
+    }
+
+    .brand--rci .feature-pre-shift {
+        left: calc(16 / 450 * 100cqw);
+    }
+
+    .brand--rci .feature-item--3 .feature-pre-small {
+        margin-top: calc(-10.5 / 450 * 100cqw);
+    }
+
+    .brand--rci .feature-script {
+        margin-top: calc(5 / 450 * 100cqw);
+    }
+
+    .brand--rci .feature-item--1 .feature-script {
+        width: calc(100 / 450 * 100cqw);
+    }
+
+    .brand--rci .feature-item--2 .feature-script {
+        width: calc(105 / 450 * 100cqw);
+    }
+
+    .brand--rci .feature-item--3 .feature-script {
+        width: calc(77 / 450 * 100cqw);
+    }
+
+    .brand--rci .feature-key--top {
+        margin-top: calc(-5 / 450 * 100cqw);
+    }
+
+    .brand--rci .feature-zh {
+        font-size: calc(16 / 450 * 100cqw);
+    }
+
+    .brand--rci .feature-img {
+        margin-top: calc(19 / 450 * 100cqw);
+    }
+}
+
+/* ---------- 02 小檔案：遊輪氛圍、適合旅客 ----------
+   版面同公主頁（.profile 裡面全部 position: absolute，top = 設計稿 y − 2477），
+   RCI 的三大特色底在 y = 2477，大船照片底 4418 */
+
+.brand--rci .profile {
+    aspect-ratio: 1350 / 1941;
+}
+
+/* 膠囊是紫粉漸層、白字、沒有外框（漸層由右往左：粉紅 → 紫） */
+.brand--rci .profile-tag {
+    border: 0;
+    background: linear-gradient(
+        to left,
+        #e636ae 11%,
+        #c235b0 24%,
+        #9634b4 43%,
+        #7533b6 59%,
+        #6233b8 73%,
+        #5b33b9 83%
+    );
+    color: #fff;
+}
+
+.brand--rci .profile-tag--mood {
+    top: calc(147 / 1920 * 100cqw); /* 2624 */
+}
+
+.brand--rci .profile-tag--guest {
+    top: calc(989 / 1920 * 100cqw); /* 3466 */
+}
+
+/* 字距比公主頁小（設計稿「適合親子家庭、青少年、多代同行。」寬 459） */
+.brand--rci .profile-lead {
+    letter-spacing: 0.03em;
+}
+
+.brand--rci .profile-lead--mood {
+    top: calc(222 / 1920 * 100cqw); /* 字頂 2709.6 */
+}
+
+.brand--rci .profile-lead--guest {
+    top: calc(1059 / 1920 * 100cqw); /* 字頂 3549.4 */
+}
+
+.brand--rci .profile-photos {
+    top: calc(356 / 1920 * 100cqw); /* 2833 */
+}
+
+.brand--rci .profile-en--mood {
+    top: calc(441 / 1920 * 100cqw); /* 字頂 2922 */
+}
+
+/* 英文在大船照片右上方，左邊 x = 977 */
+.brand--rci .profile-en--guest {
+    left: calc(977 / 1920 * 100cqw);
+    top: calc(1184 / 1920 * 100cqw); /* 字頂 3665 */
+}
+
+/* 大船照片：x = 105.5、寬 1149，同公主頁的冰河照片 */
+.brand--rci .profile-glacier {
+    top: calc(1252 / 1920 * 100cqw); /* 3729 */
+}
+
+@media (max-width: 768px) {
+    .brand--rci .profile {
+        aspect-ratio: auto;
+    }
+}
+
+/* ---------- 03 明星設施 ----------
+   排法同 MSC 頁：上排 2 張（x = 200.5、715.5），下面每排 3 張（x = 47.5、470.5、893.5），共 11 張 */
+
+/* 大船照片底 4418 → 標題 4600 */
+.brand--rci .facilities {
+    padding: calc(181 / 1920 * 100cqw) 0 calc(86 / 1920 * 100cqw); /* 底色到 y = 7922 */
+}
+
+/* 底色從 y = 4986 開始（標題下方 386）。
+   照參考圖：上半部右上角粉紅、往下變紫；下半部左下角粉紅。
+   兩層放射狀漸層疊在紫色上（transparent = 透明，露出下面的紫色） */
+.brand--rci .facilities::before {
+    top: calc(569 / 1920 * 100cqw);
+    background:
+        radial-gradient(
+            ellipse calc(1100 / 1920 * 100cqw) calc(1000 / 1920 * 100cqw) at 100% 0%,
+            #e636ae 10%,
+            #c235b0 30%,
+            rgba(150, 52, 180, 0.6) 60%,
+            rgba(91, 51, 185, 0) 100%
+        ),
+        radial-gradient(
+            ellipse calc(1150 / 1920 * 100cqw) calc(950 / 1920 * 100cqw) at 0% 100%,
+            #e636ae 5%,
+            #c235b0 30%,
+            rgba(150, 52, 180, 0.6) 60%,
+            rgba(91, 51, 185, 0) 100%
+        ),
+        #5b33b9;
+}
+
+/* 每排第 2、3 張往右推 14（第 4、5 張 brand.css 已設定） */
+.brand--rci .facility-item:nth-child(n + 6):not(:nth-child(3n)) {
+    margin-left: calc(14 / 1920 * 100cqw);
+}
+
+/* 圓角比照 MSC：每排第 1 張左上圓角、最後一張右下圓角，其他直角
+   （第 1 排：第 1 張左上、第 2 張右上；第 1、2、3、5 張 brand.css 已設定）。
+   這裡補第 6 張以後：第 6、9 張左上，第 8、11 張右下 */
+.brand--rci .facility-item:nth-child(3n):nth-child(n + 6) .facility-photo {
+    border-top-left-radius: calc(50 / 1920 * 100cqw);
+}
+
+.brand--rci .facility-item:nth-child(3n + 2):nth-child(n + 8) .facility-photo {
+    border-bottom-right-radius: calc(50 / 1920 * 100cqw);
+}
+
+/* 說明和照片的距離：上排 25，下面幾排 30（設計稿 29～33） */
+.brand--rci .facility-text {
+    padding-bottom: calc(30 / 1920 * 100cqw);
+}
+
+.brand--rci .facility-item:nth-child(-n + 2) .facility-text {
+    padding-bottom: calc(22 / 1920 * 100cqw);
+}
+
+/* 最後一排（自費，第 9～11 張）說明和照片的距離比較近：設計稿 23 */
+.brand--rci .facility-item:nth-child(n + 9) .facility-text {
+    padding-bottom: calc(23 / 1920 * 100cqw);
+}
+
+/* 每排之間的距離（英文底 → 下一排標籤頂），設計稿 81～84 */
+.brand--rci .facility-list {
+    row-gap: calc(80 / 1920 * 100cqw);
+}
+
+/* 自費標籤比免費矮，設計稿最後一排離上一排比較近（英文底 → 自費標籤頂 70） */
+.brand--rci .facility-item:nth-child(n + 9) {
+    margin-top: calc(-10 / 1920 * 100cqw);
+}
+
+/* 說明比公主頁窄一點（設計稿 368） */
+.brand--rci .facility-desc {
+    max-width: calc(376 / 1920 * 100cqw);
+}
+
+/* 英文都只有一行，不用保留兩行高度 */
+.brand--rci .facility-en {
+    min-height: 0;
+}
+
+@media (max-width: 768px) {
+    /* 上下距離改回 brand.css 的手機版（上面電腦版的數字手機版不用）；手機整區是紫粉漸層 */
+    .brand--rci .facilities {
+        padding: calc(70 / 450 * 100cqw) 0 calc(55 / 450 * 100cqw);
+        background:
+            radial-gradient(
+                ellipse calc(450 / 450 * 100cqw) calc(400 / 450 * 100cqw) at 100% 0%,
+                #e636ae 5%,
+                rgba(150, 52, 180, 0.6) 55%,
+                rgba(91, 51, 185, 0) 100%
+            ),
+            radial-gradient(
+                ellipse calc(450 / 450 * 100cqw) calc(400 / 450 * 100cqw) at 0% 100%,
+                #e636ae 5%,
+                rgba(150, 52, 180, 0.6) 55%,
+                rgba(91, 51, 185, 0) 100%
+            ),
+            #5b33b9;
+    }
+
+    .brand--rci .facility-item:nth-child(n + 6):not(:nth-child(3n)) {
+        margin-left: 0;
+    }
+
+    /* 說明的寬度和距離改回 brand.css 的手機版 */
+    .brand--rci .facility-text,
+    .brand--rci .facility-item:nth-child(-n + 2) .facility-text,
+    .brand--rci .facility-item:nth-child(n + 9) .facility-text {
+        padding-bottom: calc(30 / 450 * 100cqw);
+    }
+
+    .brand--rci .facility-item:nth-child(n + 9) {
+        margin-top: 0;
+    }
+
+    .brand--rci .facility-desc {
+        max-width: calc(224 / 450 * 100cqw);
+    }
+
+    /* 手機版英文有的會折成兩行，改回 brand.css 的手機版：保留兩行高度，照片才會對齊 */
+    .brand--rci .facility-en {
+        min-height: calc(34 / 450 * 100cqw);
+    }
+
+    /* 手機版只有第一張和最後一張（第 11 張）有圓角（brand.css 已設定），同 MSC。
+       上面電腦版第 6 張以後的圓角規則優先順序比較高，手機版要在這裡處理：
+       先讓第 11 張的右下圓角改成手機版大小，再把第 6 張以後、最後一張以外的都改直角 */
+    .brand--rci .facility-item:nth-child(3n + 2):nth-child(n + 8) .facility-photo {
+        border-bottom-right-radius: calc(35 / 450 * 100cqw);
+    }
+
+    .brand--rci .facility-item:nth-child(n + 6):not(:last-child) .facility-photo {
+        border-radius: 0;
+    }
+}
+
+/* ---------- 04 餐廳介紹 ----------
+   版面同公主頁（3 欄，x = 90.5、485.3、881），共 8 間（3 + 3 + 2） */
+
+/* 明星設施紫底底部 7922 → 標題 8123.9，比公主頁多 16 */
+.brand--rci .dining {
+    padding-top: calc(200 / 1920 * 100cqw);
+}
+
+/* 每排之間的距離（底線 → 下一排英文）用 brand.css 的 72（設計稿兩處是 72、79） */
+
+/* 說明 → 免費／自費的距離比公主頁少 3 */
+.brand--rci .dining-price {
+    padding-top: calc(9 / 1920 * 100cqw);
+}
+
+/* ---------- 05 設施和商店 ----------
+   版面同公主頁（2 張並排，每張各有文字），第 2 張 x = 733（公主頁 738.5） */
+
+/* 最後一間餐廳的底線 10074.5 → 標題 10264.9（設計稿 190）。
+   但網頁的餐廳區比設計稿高約 10（設計稿各排高度不一，第 3 排說明有 6 行），
+   這裡少 12，讓下面的標題回到設計稿的位置 */
+.brand--rci .shops {
+    padding-top: calc(178 / 1920 * 100cqw);
+}
+
+/* 標題 → 文字少 3，2 張照片的間距 100.5（第 2 張 x = 733） */
+.brand--rci .shop-list {
+    gap: calc(100.5 / 1920 * 100cqw);
+    margin-top: calc(70 / 1920 * 100cqw);
+}
+
+@media (max-width: 768px) {
+    /* 上方距離和間距改回 brand.css 的手機版（上面電腦版的數字手機版不用） */
+    .brand--rci .dining {
+        padding-top: calc(92 / 450 * 100cqw);
+    }
+
+    .brand--rci .shops {
+        padding-top: calc(98 / 450 * 100cqw);
+    }
+
+    .brand--rci .dining-price {
+        padding-top: calc(8 / 450 * 100cqw);
+    }
+
+    .brand--rci .shop-list {
+        gap: calc(47 / 450 * 100cqw);
+        margin-top: calc(46.5 / 450 * 100cqw);
+    }
+}
+
+/* ---------- 06 艙房亮點 ----------
+   版面同公主頁（3 欄，x = 90.5、485.3、881），共 5 張（3 + 2），都是特色：
+   照片上壓手寫英文 SVG、一段說明。照片圓角同 brand.css（第 1、4 張左上，第 3 張右下），第 5 張另外加右下 */
+
+/* 設施和商店的英文 → 標題 11259.7（比公主頁多 6，瀏覽器實測調整） */
+.brand--rci .cabins {
+    padding-top: calc(220 / 1920 * 100cqw);
+}
+
+/* 每排之間的距離（說明底 → 下一排照片），設計稿 50 */
+.brand--rci .cabin-list {
+    row-gap: calc(46.5 / 1920 * 100cqw);
+}
+
+/* 第 5 張（插座與科技配置）也是右下圓角，同第 3 張（頂級家庭套房）。
+   設計稿這張沒照片，是使用者要求的 */
+.brand--rci .cabin-item:nth-child(5) .cabin-photo {
+    border-bottom-right-radius: calc(50 / 1920 * 100cqw);
+}
+
+/* 手寫英文：位置是設計稿上相對照片左上角的距離，寬度 = SVG 原始寬度 */
+.brand--rci .cabin-script--ocean {
+    left: calc(93 / 1920 * 100cqw);
+    top: calc(231 / 1920 * 100cqw);
+    width: calc(276 / 1920 * 100cqw);
+}
+
+.brand--rci .cabin-script--perch {
+    left: calc(138.6 / 1920 * 100cqw);
+    top: calc(231 / 1920 * 100cqw);
+    width: calc(228 / 1920 * 100cqw);
+}
+
+.brand--rci .cabin-script--play {
+    left: calc(85 / 1920 * 100cqw);
+    top: calc(232 / 1920 * 100cqw);
+    width: calc(279 / 1920 * 100cqw);
+}
+
+.brand--rci .cabin-script--luxury {
+    left: calc(39.6 / 1920 * 100cqw);
+    top: calc(224 / 1920 * 100cqw);
+    width: calc(351 / 1920 * 100cqw);
+}
+
+.brand--rci .cabin-script--tap {
+    left: calc(103 / 1920 * 100cqw);
+    top: calc(224 / 1920 * 100cqw);
+    width: calc(262 / 1920 * 100cqw);
+}
+
+@media (max-width: 768px) {
+    /* 上方距離改回 brand.css 的手機版 */
+    .brand--rci .cabins {
+        padding-top: calc(151 / 450 * 100cqw);
+    }
+
+    /* 手機版照片都沒有圓角：上面第 5 張的規則優先順序比 brand.css 手機版高，這裡改回直角 */
+    .brand--rci .cabin-item:nth-child(5) .cabin-photo {
+        border-radius: 0;
+    }
+
+    /* 手機版沒有設計稿：大小和電腦版相同，位置照公主頁手機版的比例
+       （比電腦版左移約 33、照片變矮所以往上約 42） */
+    .brand--rci .cabin-script--ocean {
+        left: calc(60 / 450 * 100cqw);
+        top: calc(189.3 / 450 * 100cqw);
+        width: calc(276 / 450 * 100cqw);
+    }
+
+    .brand--rci .cabin-script--perch {
+        left: calc(105.6 / 450 * 100cqw);
+        top: calc(189.3 / 450 * 100cqw);
+        width: calc(228 / 450 * 100cqw);
+    }
+
+    .brand--rci .cabin-script--play {
+        left: calc(52 / 450 * 100cqw);
+        top: calc(190.3 / 450 * 100cqw);
+        width: calc(279 / 450 * 100cqw);
+    }
+
+    .brand--rci .cabin-script--luxury {
+        left: calc(6.6 / 450 * 100cqw);
+        top: calc(182.3 / 450 * 100cqw);
+        width: calc(351 / 450 * 100cqw);
+    }
+
+    .brand--rci .cabin-script--tap {
+        left: calc(70 / 450 * 100cqw);
+        top: calc(182.3 / 450 * 100cqw);
+        width: calc(262 / 450 * 100cqw);
+    }
+}
