@@ -684,3 +684,90 @@
         width: calc(262 / 450 * 100cqw);
     }
 }
+
+/* ---------- 07 兒童專屬 ----------
+   版面同公主頁（第 1 張 x = 403.5、第 2 張 x = 844.5，下一列 3 張正方形 x = 104.5），
+   但只有一個俱樂部：文字在第 1 張照片上方，第 2 張和下一列只有照片。沒有公主頁那行說明。 */
+
+/* 艙房最後說明底 12669.5 → 標題「兒童專屬」12919.9（設計稿），比公主頁少 90 */
+.brand--rci .kids {
+    padding-top: calc(131.3 / 1920 * 100cqw);
+}
+
+/* 沒有公主頁的說明，清單往上：標題 → 俱樂部名稱同設計稿 */
+.brand--rci .kids-list {
+    margin-top: calc(49.8 / 1920 * 100cqw);
+}
+
+/* 說明 → 第 1 張照片（設計稿 13097） */
+.brand--rci .kids-item--kids .kids-photo {
+    margin-top: calc(20.5 / 1920 * 100cqw);
+}
+
+/* 第 2 張只有照片：從俱樂部名稱頂端往下 226.8（設計稿 13224.5，比第 1 張低 127.5） */
+.brand--rci .kids-item--tweens {
+    margin-top: calc(226.8 / 1920 * 100cqw);
+}
+
+.brand--rci .kids-item--tweens .kids-photo {
+    margin-top: 0;
+}
+
+/* 下一列 3 張正方形：第 2 張照片底 13737.5 → 13815.5（公主頁是往上拉的負數） */
+.brand--rci .kids-item--teen {
+    margin-top: calc(48.3 / 1920 * 100cqw);
+}
+
+/* ---------- 08 成人專屬 ----------
+   版面同公主頁（第 1 張滿版，後 3 張高低錯開）。這是 RCI 最後一區，下方要留白。 */
+
+/* 上：Adventure Ocean 底 14225.8 → 標題「成人專屬」14513.6，比公主頁少 23.6；
+   下：右下小照片底 → 頁面底（設計稿 71.7） */
+.brand--rci .adults {
+    padding-top: calc(173.1 / 1920 * 100cqw);
+    padding-bottom: calc(71.7 / 1920 * 100cqw);
+}
+
+/* 右下小照片：設計稿的照片比遮罩短（267.3 × 305.6，底下留空），
+   使用者提供的圖也是這個比例（adults04.webp 536 × 612），照圖片比例顯示、不裁切 */
+.brand--rci .adults-item--small .adults-photo {
+    aspect-ratio: 536 / 612;
+}
+
+/* 說明 → 滿版照片比公主頁近（設計稿 14608.3） */
+.brand--rci .adults-photos {
+    margin-top: calc(17.8 / 1920 * 100cqw);
+}
+
+@media (max-width: 768px) {
+    /* 上方距離、清單位置改回 brand.css 的手機版；下方留白同公主頁最後一區（同 MSC） */
+    .brand--rci .kids {
+        padding-top: calc(147.8 / 450 * 100cqw);
+    }
+
+    .brand--rci .kids-list {
+        margin-top: calc(67.3 / 450 * 100cqw);
+    }
+
+    .brand--rci .kids-item--kids .kids-photo {
+        margin-top: calc(32.2 / 450 * 100cqw);
+    }
+
+    /* 手機版一排左右滑：第 2 張往下推到和第 1 張照片同高 */
+    .brand--rci .kids-item--tweens {
+        margin-top: calc(137 / 450 * 100cqw);
+    }
+
+    .brand--rci .kids-item--teen {
+        margin-top: 0;
+    }
+
+    .brand--rci .adults {
+        padding-top: calc(165.5 / 450 * 100cqw);
+        padding-bottom: calc(126.9 / 450 * 100cqw);
+    }
+
+    .brand--rci .adults-photos {
+        margin-top: calc(24.1 / 450 * 100cqw);
+    }
+}
