@@ -439,3 +439,77 @@
         padding-right: calc(66.5 / 450 * 100cqw);
     }
 }
+
+/* ---------- 06 艙房和亮點 ----------
+   版面同公主頁（3 欄，x = 90.5、485.3、881），共 12 張：
+   第 1 張是特色（船中船，手寫字沿用公主的 Sea Breeze），後 11 張是艙房型錄 */
+
+/* 健身中心英文 12553.8 → 標題 12777.7，比公主頁少 8 */
+.brand--msc .cabins {
+    padding-top: calc(206 / 1920 * 100cqw);
+}
+
+/* 每排之間的距離（註記底 → 下一排照片）比公主頁近：設計稿 51～52 */
+.brand--msc .cabin-list {
+    row-gap: calc(52 / 1920 * 100cqw);
+}
+
+@media (max-width: 768px) {
+    /* 上方距離改回 brand.css 的手機版（上面電腦版的數字手機版不用） */
+    .brand--msc .cabins {
+        padding-top: calc(151 / 450 * 100cqw);
+    }
+}
+
+/* ---------- 07 兒童專屬 ----------
+   排法同公主頁的幼兒、兒童俱樂部（x = 403.5、845，右欄往下錯開 77），
+   MSC 沒有青少年那一列。這是 MSC 最後一區，下方要留白。 */
+
+/* 上：艙房最後一排 → 手寫大標，比公主頁少 31.5；下：英文小標 → 頁面底（設計稿 80） */
+.brand--msc .kids {
+    padding-top: calc(190 / 1920 * 100cqw);
+    padding-bottom: calc(80 / 1920 * 100cqw);
+}
+
+/* MSC 標題下沒有公主那行說明，清單往上：標題 → 俱樂部名稱同設計稿 */
+.brand--msc .kids-list {
+    margin-top: calc(50 / 1920 * 100cqw);
+}
+
+/* 年齡清單：一行一個，不要項目符號。
+   default.css 的 ul 有 height: 100%，改回 auto */
+.brand--msc .kids-ages {
+    height: auto;
+    list-style: none;
+}
+
+.brand--msc .kids-age {
+    margin: 0;
+}
+
+/* 文字到照片的距離比公主頁近（說明底 → 照片 20） */
+.brand--msc .kids-photo,
+.brand--msc .kids-item--kids .kids-photo {
+    margin-top: calc(20 / 1920 * 100cqw);
+}
+
+@media (max-width: 768px) {
+    /* 上方距離改回 brand.css 的手機版；下方留白同公主頁最後一區（09 其他消費） */
+    .brand--msc .kids {
+        padding-top: calc(147.8 / 450 * 100cqw);
+        padding-bottom: calc(126.9 / 450 * 100cqw);
+    }
+
+    .brand--msc .kids-list {
+        margin-top: calc(67.3 / 450 * 100cqw);
+    }
+
+    /* 文字到照片的距離改回 brand.css 的手機版 */
+    .brand--msc .kids-photo {
+        margin-top: calc(20.3 / 450 * 100cqw);
+    }
+
+    .brand--msc .kids-item--kids .kids-photo {
+        margin-top: calc(32.2 / 450 * 100cqw);
+    }
+}
