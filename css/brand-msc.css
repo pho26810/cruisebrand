@@ -339,7 +339,9 @@
 }
 
 @media (max-width: 768px) {
+    /* 上下距離改回 brand.css 的手機版（上面電腦版的數字手機版不用） */
     .brand--msc .facilities {
+        padding: calc(70 / 450 * 100cqw) 0 calc(55 / 450 * 100cqw);
         background: #011e41;
     }
 
@@ -357,11 +359,83 @@
         max-width: calc(224 / 450 * 100cqw);
     }
 
-    .brand--msc .facility-item:nth-child(3n):nth-child(n + 6) .facility-photo {
-        border-top-left-radius: calc(35 / 450 * 100cqw);
+    /* 手機版英文有兩張會折成兩行（第 3、11 張），改回 brand.css 的手機版：
+       保留兩行高度，照片才會對齊 */
+    .brand--msc .facility-en {
+        min-height: calc(34 / 450 * 100cqw);
     }
 
+    /* 手機版只有第一張和最後一張（第 14 張）有圓角（brand.css 已設定）。
+       上面電腦版第 6 張以後的圓角規則優先順序比較高，手機版要在這裡處理：
+       先讓第 14 張的右下圓角改成手機版大小，再把第 6 張以後、最後一張以外的都改直角 */
     .brand--msc .facility-item:nth-child(3n + 2):nth-child(n + 8) .facility-photo {
         border-bottom-right-radius: calc(35 / 450 * 100cqw);
+    }
+
+    .brand--msc .facility-item:nth-child(n + 6):not(:last-child) .facility-photo {
+        border-radius: 0;
+    }
+}
+
+/* ---------- 04 餐廳介紹 ----------
+   版面同公主頁（3 欄，x = 90.5、485.3、881），共 10 間 */
+
+/* 深藍底底部 8876 → 標題 9069.9，比公主頁多 8 */
+.brand--msc .dining {
+    padding-top: calc(192 / 1920 * 100cqw);
+}
+
+/* 每排之間的距離（底線 → 下一排英文）。
+   設計稿各排越往下越近（73、64、57），取 60，各排誤差在 9 以內 */
+.brand--msc .dining-list {
+    row-gap: calc(60 / 1920 * 100cqw);
+}
+
+/* ---------- 05 設施和商店 ----------
+   MSC 只有健身中心一項：文字在上（x = 223.5）、2 張照片並排（x = 223.5、738.5），
+   英文在第 2 張照片右下。公主頁是每張照片各有文字，所以這裡把文字、英文移到清單外面。 */
+
+/* 最後一間餐廳的底線 11606 → 標題 11768.9，比公主頁少 4.5 */
+.brand--msc .shops {
+    padding-top: calc(160.5 / 1920 * 100cqw);
+}
+
+/* 文字原本在清單裡，清單的 margin-top、padding-left 改給文字 */
+/* 文字和照片的距離比公主頁少一點（說明底 12000 → 照片 12028） */
+.brand--msc .shop-text {
+    margin-top: calc(73 / 1920 * 100cqw);
+    padding-left: calc(223.5 / 1920 * 100cqw);
+    padding-bottom: calc(23 / 1920 * 100cqw);
+}
+
+.brand--msc .shop-list {
+    margin-top: 0;
+}
+
+/* 英文的右邊對齊第 2 張照片右邊（738.5 + 409 = 1147.5） */
+.brand--msc .shop-en {
+    width: calc(1147.5 / 1920 * 100cqw);
+}
+
+@media (max-width: 768px) {
+    /* 上方距離改回 brand.css 的手機版（上面電腦版的數字手機版不用） */
+    .brand--msc .dining {
+        padding-top: calc(92 / 450 * 100cqw);
+    }
+
+    .brand--msc .shops {
+        padding-top: calc(98 / 450 * 100cqw);
+    }
+
+    /* 文字左右和照片一樣留 66.5 */
+    .brand--msc .shop-text {
+        margin-top: calc(46.5 / 450 * 100cqw);
+        padding: 0 calc(66.5 / 450 * 100cqw) calc(13 / 450 * 100cqw);
+    }
+
+    /* 英文靠右，右邊留 66.5（第 2 張照片滑到最右時的右邊） */
+    .brand--msc .shop-en {
+        width: auto;
+        padding-right: calc(66.5 / 450 * 100cqw);
     }
 }

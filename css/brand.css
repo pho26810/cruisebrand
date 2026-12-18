@@ -1471,16 +1471,19 @@
         font-size: calc(12 / 450 * 100cqw);
     }
 
-    .facility-item:nth-child(1) .facility-photo,
-    .facility-item:nth-child(3) .facility-photo {
+    /* 手機版只有第一張（左上）和最後一張（右下）有圓角，其餘直角。
+       先把電腦版第 2、3、5 張的圓角取消，再設定第一張和最後一張 */
+    .facility-item:nth-child(2) .facility-photo,
+    .facility-item:nth-child(3) .facility-photo,
+    .facility-item:nth-child(5) .facility-photo {
+        border-radius: 0;
+    }
+
+    .facility-item:nth-child(1) .facility-photo {
         border-top-left-radius: calc(35 / 450 * 100cqw);
     }
 
-    .facility-item:nth-child(2) .facility-photo {
-        border-top-right-radius: calc(35 / 450 * 100cqw);
-    }
-
-    .facility-item:nth-child(5) .facility-photo {
+    .facility-item:last-child .facility-photo {
         border-bottom-right-radius: calc(35 / 450 * 100cqw);
     }
 
