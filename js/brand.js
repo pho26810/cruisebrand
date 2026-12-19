@@ -304,4 +304,31 @@
 
     window.addEventListener("resize", updateAllCarousels);
     updateAllCarousels();
+
+    /* ---------- 左右滑動的清單：快進入畫面時，先載入整組圖片 ----------
+       圖片有 loading="lazy"，瀏覽器不會先載右邊還沒滑到的圖，滑過去會先看到空白。
+       清單離畫面剩一個螢幕高時，把裡面的圖改成立即載入。
+       電腦版清單不能左右滑動（全部攤開），照原本的 lazy 就好 */
+    var SLIDE_LISTS =
+        ".feature-list, .profile-photos, .facility-list, .dining-list, .shop-list, .cabin-list, .kids-list, .adults-photos";
+
+    if ("IntersectionObserver" in window) {
+        var slideObserver = new IntersectionObserver(
+            function (entries) {
+                entries.forEach(function (entry) {
+                    var list = entry.target;
+                    if (!entry.isIntersecting || list.scrollWidth <= list.clientWidth) return;
+                    list.querySelectorAll('img[loading="lazy"]').forEach(function (img) {
+                        img.loading = "eager";
+                    });
+                    slideObserver.unobserve(list);
+                });
+            },
+            // root 要指定 document：品牌頁在 iframe 裡，不指定的話 rootMargin 不會生效
+            { root: document, rootMargin: "100% 0px" }
+        );
+        document.querySelectorAll(SLIDE_LISTS).forEach(function (list) {
+            slideObserver.observe(list);
+        });
+    }
 })();
