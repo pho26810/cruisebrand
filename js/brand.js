@@ -1,6 +1,7 @@
 /* =================================================
    品牌分頁共用 JS（princess.html 等品牌頁底部引用）
    - 開啟：面板從右側滑入
+   - 切換品牌（頁籤）：在首頁 iframe 裡不換頁，請首頁在底下載入新頁、準備好再換掉（js/brand-layer.js），才不會閃
    - 關閉：× / 左側透明區 / Esc → 面板滑出，再通知首頁收起 iframe（js/brand-layer.js）
    - 章節側欄：捲過主視覺後出現，標出目前章節
    - 手機版頁籤：把目前品牌捲到中間
@@ -14,13 +15,79 @@
     /* ---------- 開啟動畫 ---------- */
     // 先加 .brand-anim（面板在右邊外面），等瀏覽器畫完一格再加 .is-open 滑進來
     // .brand-anim 其實已經由品牌頁 <head> 的 inline script 加過（避免本檔載太慢、面板先畫在原位），這裡重複加不影響
+    // 從品牌頁籤切換過來時，<head> 已經連 .is-open 一起加好，這裡再加也不會有動畫
+    var switched = root.classList.contains("is-open");
     root.classList.add("brand-anim");
-    requestAnimationFrame(function () {
-        requestAnimationFrame(function () {
-            root.classList.add("is-open");
-            // 通知首頁：面板開始滑入，背景模糊同時出現（js/brand-layer.js）
+
+    if (switched) {
+        // 切換過來的新頁：這時還疊在舊頁底下（js/brand-layer.js）。
+        // 等主視覺圖片載好、畫上畫面，才通知首頁拿掉舊頁，換過去時不會看到圖片晚一步出現
+        whenKvReady(function () {
             if (inFrame) window.parent.postMessage({ type: "brand-opening" }, "*");
         });
+    } else {
+        requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+                root.classList.add("is-open");
+                // 通知首頁：面板開始滑入，背景模糊同時出現（js/brand-layer.js）
+                if (inFrame) window.parent.postMessage({ type: "brand-opening" }, "*");
+            });
+        });
+    }
+
+    // 主視覺圖片載好並解碼後執行 callback；最多等 1.5 秒，圖片太慢或載入失敗也照樣繼續
+    function whenKvReady(callback) {
+        var done = false;
+        function go() {
+            if (done) return;
+            done = true;
+            // 再等兩格，確定圖片已經畫上畫面
+            requestAnimationFrame(function () {
+                requestAnimationFrame(callback);
+            });
+        }
+
+        setTimeout(go, 1500);
+        var img = document.querySelector(".brand-kv-photo-img");
+        if (!img) return go();
+        // decode() 會等圖片下載完再解碼，完成後 resolve；失敗也照樣繼續
+        if (img.decode) {
+            img.decode().then(go, go);
+        } else if (img.complete) {
+            go();
+        } else {
+            img.addEventListener("load", go);
+            img.addEventListener("error", go);
+        }
+    }
+
+    /* ---------- 切換品牌：不播滑入、不閃 ---------- */
+    document.addEventListener("click", function (e) {
+        var tab = e.target.closest(".brand-tab");
+        if (!tab) return;
+        var href = tab.getAttribute("href");
+        // 還沒做的品牌（#）、目前這一頁、或按著 Ctrl / ⌘ / Shift 開新分頁時，照連結原本的行為
+        if (!href || href.charAt(0) === "#" || tab.classList.contains("is-active")) return;
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+
+        // 記下時間，新頁 <head> 的 inline script 看到就直接顯示面板、不滑入
+        try {
+            sessionStorage.setItem("brand-switch", String(Date.now()));
+        } catch (err) {} // 寫不進去就照常滑入
+
+        // 直接開這一頁時（不在 iframe 裡）照常換頁：整頁換頁時瀏覽器會留著舊畫面到新頁畫好，不會閃
+        if (!inFrame) return;
+
+        // 在 iframe 裡換頁，舊頁清掉到新頁畫好之間會透出首頁（閃一下）。
+        // 改成請首頁在底下另開一個 iframe 載入新頁，準備好再換掉這一頁
+        e.preventDefault();
+        var current = document.querySelector(".brand-tab.is-active");
+        if (current) {
+            current.classList.remove("is-active");
+            current.removeAttribute("aria-current");
+        }
+        tab.classList.add("is-active"); // 先換選取樣式，讓人知道點到了
+        window.parent.postMessage({ type: "brand-switch", page: tab.href }, "*");
     });
 
     /* ---------- 關閉 ---------- */

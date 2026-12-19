@@ -1136,7 +1136,11 @@
     }
 }
 
+/* 切換品牌時會暫時有兩個 iframe（js/brand-layer.js）：新頁載在舊頁底下，準備好才拿掉舊頁。
+   兩個都用 absolute 疊在同一個位置；HTML 裡排在後面的疊在上面 */
 .brand-layer-frame {
+    position: absolute;
+    inset: 0;
     display: block;
     width: 100%;
     height: 100%;
