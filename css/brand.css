@@ -38,6 +38,9 @@
 }
 
 .brand-panel {
+    /* 一定要有定位：.brand-backdrop 是 position: fixed，沒定位的內容會被它蓋住，
+       滑鼠變手指、點了還會關閉分頁。面板在 HTML 裡排在 backdrop 後面，有定位後就疊在它上面 */
+    position: relative;
     margin-left: calc(570 / 1920 * 100cqw);
     min-height: 100vh;
     background: #f7f7f7;
