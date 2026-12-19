@@ -18,6 +18,8 @@
     requestAnimationFrame(function () {
         requestAnimationFrame(function () {
             root.classList.add("is-open");
+            // 通知首頁：面板開始滑入，背景模糊同時出現（js/brand-layer.js）
+            if (inFrame) window.parent.postMessage({ type: "brand-opening" }, "*");
         });
     });
 
@@ -28,6 +30,9 @@
         if (closing) return;
         closing = true;
         root.classList.remove("is-open");
+
+        // 通知首頁：面板開始滑出，背景模糊跟著淡掉（js/brand-layer.js）
+        if (inFrame) window.parent.postMessage({ type: "brand-closing" }, "*");
 
         setTimeout(
             function () {

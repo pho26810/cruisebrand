@@ -51,11 +51,11 @@
     display: flow-root;
 }
 
-/* 左側透明區：點了關閉（js/brand.js） */
+/* 左側透明區：點了關閉（js/brand.js）
+   不用手指游標：它不是按鈕，主要的關閉方式是 × 和 Esc；首頁的模糊（css/style.css）已表示後面不能操作 */
 .brand-backdrop {
     position: fixed;
     inset: 0;
-    cursor: pointer;
 }
 
 @media (max-width: 768px) {

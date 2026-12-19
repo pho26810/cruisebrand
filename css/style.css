@@ -1113,6 +1113,29 @@
     }
 }
 
+/* 電腦版：分頁開著時，後面的首頁模糊（手機版面板是全寬、看不到首頁，不加，省 GPU）
+   backdrop-filter 要加在首頁這層：寫在品牌頁裡只模糊得到 iframe 自己的內容，看不到後面的首頁。
+   js/brand-layer.js 在品牌頁開始滑入時加 .is-blur、開始滑出時拿掉，transition 讓模糊和暗色跟著面板一起出現／消失 */
+@media (min-width: 769px) {
+    .brand-layer {
+        -webkit-backdrop-filter: blur(0); /* Safari 18 以前要加前綴 */
+        backdrop-filter: blur(0);
+        transition: backdrop-filter 0.6s, -webkit-backdrop-filter 0.6s, background-color 0.6s; /* 0.6s 同 brand.css 的面板滑動時間 */
+    }
+
+    .brand-layer.is-blur {
+        -webkit-backdrop-filter: blur(3px);
+        backdrop-filter: blur(3px);
+        background-color: rgba(0, 0, 0, 0.2); /* 淡淡的暗色，讓首頁退到後面 */
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .brand-layer {
+        transition: none;
+    }
+}
+
 .brand-layer-frame {
     display: block;
     width: 100%;
