@@ -137,8 +137,8 @@
         if (!sidebar || !firstSection) return;
         var line = window.innerHeight / 2; // 區塊頂端捲過畫面中線，就算進入該區塊
 
-        sidebar.classList.toggle("is-shown", firstSection.getBoundingClientRect().top <= line);
-
+        // 先把位置全部讀完，最後才改 class：改完 class 又讀位置，瀏覽器得當場重算版面
+        var shown = firstSection.getBoundingClientRect().top <= line;
         var current = links[0];
         links.forEach(function (link) {
             var section = document.getElementById(link.getAttribute("href").slice(1));
@@ -148,13 +148,26 @@
         if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
             current = links[links.length - 1];
         }
+
+        sidebar.classList.toggle("is-shown", shown);
         links.forEach(function (link) {
             link.classList.toggle("is-active", link === current);
         });
     }
 
-    window.addEventListener("scroll", updateSidebar, { passive: true });
-    window.addEventListener("resize", updateSidebar);
+    // 捲動事件可能一格觸發好幾次，合併成每個畫格最多算一次
+    var sidebarQueued = false;
+    function queueSidebar() {
+        if (sidebarQueued) return;
+        sidebarQueued = true;
+        requestAnimationFrame(function () {
+            sidebarQueued = false;
+            updateSidebar();
+        });
+    }
+
+    window.addEventListener("scroll", queueSidebar, { passive: true });
+    window.addEventListener("resize", queueSidebar);
     updateSidebar();
 
     /* ---------- 手機版頁籤：目前品牌捲到中間 ----------
