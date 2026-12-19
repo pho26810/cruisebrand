@@ -13,6 +13,7 @@
 
     /* ---------- 開啟動畫 ---------- */
     // 先加 .brand-anim（面板在右邊外面），等瀏覽器畫完一格再加 .is-open 滑進來
+    // .brand-anim 其實已經由品牌頁 <head> 的 inline script 加過（避免本檔載太慢、面板先畫在原位），這裡重複加不影響
     root.classList.add("brand-anim");
     requestAnimationFrame(function () {
         requestAnimationFrame(function () {
