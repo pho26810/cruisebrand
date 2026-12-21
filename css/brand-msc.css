@@ -274,6 +274,11 @@
         margin-top: 0;
     }
 
+    /* 第二行有 16 個字，共用的字距 0.16em 會超出畫面，縮小到整行放得下 */
+    .brand--msc .profile-lead--mood {
+        letter-spacing: 0.03em;
+    }
+
     .brand--msc .profile-glacier {
         width: auto;
     }
