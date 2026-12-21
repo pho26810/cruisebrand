@@ -1,5 +1,5 @@
 /* =================================================
-   品牌分頁共用 JS（princess.asp 等品牌頁底部引用）
+   品牌分頁共用 JS（princess.html 等品牌頁底部引用）
    - 開啟：面板從右側滑入
    - 切換品牌（頁籤）：在首頁 iframe 裡不換頁，請首頁在底下載入新頁、準備好再換掉（js/brand-layer.js），才不會閃
    - 關閉：× / 左側透明區 / Esc → 面板滑出，再通知首頁收起 iframe（js/brand-layer.js）
@@ -109,7 +109,7 @@
                     closing = false;
                 } else {
                     // 直接開這一頁時：回首頁
-                    location.href = "index.asp";
+                    location.href = "index.html";
                 }
             },
             reduceMotion ? 0 : SLIDE_TIME

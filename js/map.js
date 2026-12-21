@@ -1,4 +1,4 @@
-/* 航線地圖用的 JS（由 index.asp 底部引用，放在 act_grup_multi_new.js 之後） */
+/* 航線地圖用的 JS（由 index.html 底部引用，放在 act_grup_multi_new.js 之後） */
 
 /* ===== 手機版：按區域按鈕，切換下方顯示的品牌清單 ===== */
 // 監聽整個頁面的點擊，再判斷是不是點到區域按鈕

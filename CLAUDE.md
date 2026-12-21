@@ -13,11 +13,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 專案說明
 
-這是一個單一的靜態活動頁面（`index.asp`），由公司的「活動網頁範本」建立。沒有建置流程、套件管理、linter 或測試，直接編輯 HTML/CSS 即可。頁面需在公司的 classic ASP 伺服器上運行，無法單獨使用。
+**開發期間四個頁面（`index`、`msc`、`princess`、`rci`）用 `.html`，專案完成、或要上傳測試機時，再把檔名和頁面之間的連結（含 `data-brand-page`、`js/brand.js` 關閉時回到的首頁）改成 `.asp`**，因為 `.html` 不會執行 ASP（沒有標頭、側邊欄、footer）。測試機目前是 `.asp`，所以開發期間不要單獨上傳 `js/brand.js`。`cruiseslecture/index.asp` 是公司的另一個頁面，不要改。
+
+這是一個單一的靜態活動頁面（`index.html`），由公司的「活動網頁範本」建立。沒有建置流程、套件管理、linter 或測試，直接編輯 HTML/CSS 即可。頁面需在公司的 classic ASP 伺服器上運行，無法單獨使用。
 
 ## 伺服器端相依（不在此資料夾內）
 
-`index.asp` 依賴只存在於正式伺服器上的資源，因此在本機開啟時不會顯示 header/footer 與產品資料：
+`index.html` 依賴只存在於正式伺服器上的資源，因此在本機開啟時不會顯示 header/footer 與產品資料：
 
 - ASP SSI include：首頁和品牌頁都用 `/action/public/header_sidebar.asp`（含網站右側側邊欄），首頁另外引用 `/action/public/footer.asp`。不可再和 `/public/header_app.asp` 同時引用（首頁改成 `.asp` 上測試機時，兩個一起引用曾出現 500 錯誤）。
 - ASP 變數：`<%=strlink%>`、`<%=strbanner%>`、`<%=bodyclass%>`、`<%=p_server_name%>`（用於 `og:url` / `og:image`）。
@@ -78,7 +80,7 @@ BBC 不要露出的元素，請加上 class `.no_bbc`。
 - 背景 `section01_bg.webp` / `section01-m_bg_2x.webp`（用 `<picture>` 換圖）已含地圖、光柱、光點；CSS 只疊文字、按鈕、logo。
 - 電腦版定位：`.map-region--xxx` 的位置 = 設計稿上區域名稱框的左上角；`.map-brands--xxx` 以名稱框為基準偏移。區域代號：`med`（地中海、北歐）、`polar`（極地）、`alaska`（阿拉斯加）、`river`（萊茵河、多瑙河）、`japan`（日本）、`keelung`（基隆港）。
 - 電腦版和手機版共用同一份品牌清單 HTML，改文字只改一處。手機版地圖上的小標（`.map-label`）和區域按鈕（`.map-tab`）是另外的元素。
-- 手機版切換：6 個 `.map-region` 疊在同一位置，只顯示有 `is-active` 的那一個（預設地中海、北歐）。切換的 JS 寫在 `js/map.js`（`index.asp` 底部引用），以按鈕的 `aria-controls` 找到對應區域，並更新 `aria-pressed`。事件綁在 `document` 上，不直接綁在按鈕上，以免頁面被 Vue（`act_grup_multi_new.js`）重新產生後失效。
+- 手機版切換：6 個 `.map-region` 疊在同一位置，只顯示有 `is-active` 的那一個（預設地中海、北歐）。切換的 JS 寫在 `js/map.js`（`index.html` 底部引用），以按鈕的 `aria-controls` 找到對應區域，並更新 `aria-pressed`。事件綁在 `document` 上，不直接綁在按鈕上，以免頁面被 Vue（`act_grup_multi_new.js`）重新產生後失效。
 - `.pc` / `.tablet` 會設定 `display`，會蓋掉（或被蓋掉）元素自己的 `display: flex / grid`。所以要用 flex、grid 的元素不直接加 `.pc` / `.tablet`，而是外面多包一層 div 來加。
 - 區域名稱框（膠囊形白框，左右留 12，寬度由文字撐開）、手機版區域按鈕、清單框都用 CSS 畫，不用 Figma 的 SVG；只有講座按鈕的不規則圓形底用 `images/btn-circle.svg`（放在 `.map-seminar::before`，10 秒等速旋轉一圈、文字不動；電腦／手機共用，減少動態效果時停止）。
 - 品牌項目：每一行是 `<a>`，logo 格固定寬、logo 置中，後面是品牌名（Noto Serif TC 粗體）＋標語（黑體）。電腦版 17px / 15px，手機版都是 16px。hover 效果（字級變 20 / 17、logo `scale(1.48)`、底線由上往下 8 淡入，皆 0.3 秒、緩動 `cubic-bezier(0.25, 0.8, 0.25, 1)`）只在 `@media (hover: hover) and (min-width: 769px)` 出現，鍵盤 focus 時（電腦版）也會套用。字級變大不用 `font-size` 動畫（會抖），而是 `.map-brand-text` 整組 `scale: 20/17`，標語再縮回 `(17/15)/(20/17)` 並左移 1.5 抵銷被放大的間距。底線寫在 `.map-brand-slogan::after`（`right: 0` 跟著標語縮放，`left` 往左拉長），多出來的左端由 `.map-brand-text` 的 `clip-path` 剪掉，所以長度剛好從品牌名開頭到標語結尾；標語平常就設 `scale: 1`，讓底線的定位基準固定在標語上。
@@ -97,14 +99,14 @@ BBC 不要露出的元素，請加上 class `.no_bbc`。
 - 品牌 logo（皆為 2x 圖，CSS 設定顯示寬度）：`logo01` MSC、`logo02` RCI 皇家加勒比、`logo03` 公主（電腦版有大小兩種尺寸，共用同一張，小的加 `.map-logo--small`）、`logo04` 維京、`logo05` HX、`logo06` 意鉑 EJ。
 - Figma MCP 只能下載原尺寸（1x）的圖；需要 2x 時，請使用者從 Figma 用 Export 2x 輸出到 `images/`。
 
-## 品牌分頁（`princess.asp` 等）
+## 品牌分頁（`princess.html` 等）
 
 - Figma：舊檔 key `oWrTYFPOLNrDD6s00PBYMz`（電腦 `2:1826`、手機 `4:1317`）；小檔案後半起改用新檔 key `hg1dlYwiCjRkBfKTZ9Dq10`，電腦版 node `1:2`、手機版 node `1:1491`。05 起改用修改檔 key `ZbwJqkydUXAKI2AqO9tTRI`：電腦版 `1:2`（修改01）、艙房亮點下半部 `1:1527`（修改02，前兩張照片放在畫框外的 `princess_pc28`、`29`，`princess_pc27` 是優質海景艙）、手機版 `3:2578`（修改03）。新檔的照片是「大圖＋遮罩」，要依遮罩位置裁切後轉 WebP（用 Figma MCP 的 `download_assets` 匯出 Clip path group，2 倍；遮罩有圓角時圓角處會變成深灰 #1E1E1E，而手機版是直角，所以改匯出裡面的照片 Group，再用 `cwebp -crop` 依遮罩位置裁切）；部分照片放在畫布外（例如 `princess_pc05 1` 是小檔案灰色佔位的照片）。
 - 區塊：02 小檔案（`.profile` 電腦版是拼貼，只寫整體比例、裡面 absolute）、03 明星設施（`.facility-*`，5 張在同一個清單，電腦版上 2 下 3，深藍底用 `.facilities::before`）、04 餐廳介紹（`.dining-*`）、05 設施和商店（`.shop-*`，手機版左右滑）、06 艙房和亮點（`.cabin-*`，13 張在同一個清單：電腦版 3 欄同餐廳，手機版是輪播；前 4 張照片上壓手寫英文 SVG `.cabin-script--xxx`，其餘右下角黑色英文標籤 `.cabin-label`；條列的紅點 `.cabin-point--key` 是艙房特色、灰點是基本配備）、07 兒童專屬（`.kids-*`，電腦版幼兒、兒童並排，青少年 `.kids-item--teen` 用負的 margin-top 往上拉到左下空白處；手機版三個一排左右滑，青少年的 3 張照片 `.teen-photo` 也設停點才滑得到底）、08 成人專屬（`.adults-*`，電腦版第 1 張滿版、後 3 張高低錯開；手機版 4 張左右滑，第 1 張用 `object-position: left` 裁成 370×310）、09 其他消費（`.others-*`）。07、08 共用手寫大標 `.club-script--xxx` 和俱樂部文字 `.club-name`、`.club-size`、`.club-desc`、`.club-note`、`.club-en`。
 - 側欄目前章節：區塊頂端過畫面中線就算進入；最後一區很短，所以 `js/brand.js` 在捲到底時直接選最後一個。
 - `default.css` 的 `ul` 有 `height: 100%`：清單放在卡片裡（例如 `.cabin-points`）要設 `height: auto`，不然會撐成整張卡的高度。
 - 手機版輪播寫在 `js/brand.js`：`.js-carousel` 裡放 `.js-carousel-track`、`.js-carousel-prev/next`、`.js-carousel-current/total`，停點交給 CSS `scroll-snap`。只要左右滑、沒有箭頭的（小檔案照片、明星設施）直接用 `overflow-x: auto` + `scroll-snap`。
-- 開啟方式：首頁地圖上有 `data-brand-page="xxx.asp"` 的品牌連結，由 `js/brand-layer.js` 用全螢幕 iframe（`.brand-layer`）打開；品牌頁按關閉後 `postMessage({ type: "brand-close" })` 通知首頁收起。品牌頁保留範本的 ASP（`header_sidebar.asp` include、`<%=strlink%>`、og 的 `<%=p_server_name%>`、`<body class="<%=bodyclass%> brand-body brand--<品牌>">`、`<%=strbanner %>`），但不放 footer 和團號程式；`<%=strlink%>` 帶進的網站 CSS 可能有白底，所以 `<html>`（`.brand-html`）和 `<body>`（`.brand-body`）都要設透明。
+- 開啟方式：首頁地圖上有 `data-brand-page="xxx.html"` 的品牌連結，由 `js/brand-layer.js` 用全螢幕 iframe（`.brand-layer`）打開；品牌頁按關閉後 `postMessage({ type: "brand-close" })` 通知首頁收起。品牌頁保留範本的 ASP（`header_sidebar.asp` include、`<%=strlink%>`、og 的 `<%=p_server_name%>`、`<body class="<%=bodyclass%> brand-body brand--<品牌>">`、`<%=strbanner %>`），但不放 footer 和團號程式；`<%=strlink%>` 帶進的網站 CSS 可能有白底，所以 `<html>`（`.brand-html`）和 `<body>`（`.brand-body`）都要設透明。
 - 共用：`css/brand.css`、`js/brand.js`、`images/brand/`（查看行程、報名講座的不規則圓形底圖）；各品牌圖片放 `images/<品牌>/`。
 - 品牌專屬樣式：每頁 `<body>` 加品牌 class（`brand-body brand--princess`），並在 `brand.css` 之後載入自己的 `css/brand-<品牌>.css`，裡面每條規則都以 `.brand--<品牌>` 開頭。品牌代號：`princess`、`msc`、`rci`、`viking-river`、`viking-ocean`、`hx`、`ej`。目前的版面都還在 `brand.css` 共用；做其他品牌時發現版面不同，再把不同的部分移到各品牌的檔案。
 - 版面：iframe（`style.css` 的 `.brand-layer`）電腦版、手機版都蓋滿整個畫面，包含網站 header。電腦版左邊 570（÷1920）透明露出首頁、右邊 1350 是面板；尺寸一樣用「設計稿數字 ÷ 1920（手機 ÷450）× 100cqw」，x 座標 = 設計稿 x − 570。固定位置的章節側欄放在 `.brand` 外面、用 `vw`（`container-type` 會讓 `position: fixed` 失效）。
@@ -113,6 +115,6 @@ BBC 不要露出的元素，請加上 class `.no_bbc`。
 - 手機版品牌頁籤：各品牌頁在自己的頁籤加 `is-active` 和 `aria-current="page"`，`js/brand.js` 會把它捲到頁籤列中間（載入、字型載入完、畫面寬度改變時都會重算），不用另外設定；最前面（MSC）和最後面（EJ）捲不到正中間，會盡量靠近。
 - 電腦版頁首：`.brand-head` 是 `position: sticky; top: 53px`（停在固定的網站標頭 `.topbanner` 53px 下面），有底色 `#f7f7f7`；`.brand-section` 的 `scroll-margin-top` 要留「頁首 173 ＋ 53px」。
 - 手機版頁首（Figma 新檔 `次頁面_m 2` 往下滑、`次頁面_m 3` 往上滑）：`.brand-head` 是 `position: sticky; top: -53px`（和 `margin-top: -53px` 對應），`js/brand.js` 依捲動方向加 class：在最頂端沒有 class（頁籤列、不透明）；往上滑 `.is-scrolled`（頁籤列＋白色漸層）；往下滑 `.is-scrolled.is-down`（`.brand-mbtns` 的產品推薦、報名遊輪講座）。設計稿 y 換到頁首裡要加 53px。sticky 需要 `.brand-panel` 用 `overflow: clip`（`hidden` 會讓 sticky 失效）＋`display: flow-root`（讓頁首的負 margin 不穿出面板）。
-- MSC 頁（`msc.asp`、`css/brand-msc.css`、`images/msc/`）：Figma 檔 key `LDRT0PSiDBrVES4bhrLA0P`，電腦版 node `1:3`（只有電腦版，寬 1350 = 面板，x 不用再減 570；艙房後半在 `2:36`；畫框外的 `次頁面_msc_pc01`～`04` 依序是遊輪氛圍第 2 張、全能運動館、La Brasserie 自助餐、兒童專屬右下）。沒有手機版設計稿，手機版照公主頁排法。MSC 深藍是 `#011e41`。主視覺標題 MSC Cruises（Bodoni MT）與三大特色的手寫英文（Kunstler Script）都轉成 SVG。義式美學區塊是整張圖 `images/msc/italy.webp`（使用者提供的 2 倍 PNG 以 `cwebp -lossless -z 9` 轉出，文字圖用無損比有損小）。
+- MSC 頁（`msc.html`、`css/brand-msc.css`、`images/msc/`）：Figma 檔 key `LDRT0PSiDBrVES4bhrLA0P`，電腦版 node `1:3`（只有電腦版，寬 1350 = 面板，x 不用再減 570；艙房後半在 `2:36`；畫框外的 `次頁面_msc_pc01`～`04` 依序是遊輪氛圍第 2 張、全能運動館、La Brasserie 自助餐、兒童專屬右下）。沒有手機版設計稿，手機版照公主頁排法。MSC 深藍是 `#011e41`。主視覺標題 MSC Cruises（Bodoni MT）與三大特色的手寫英文（Kunstler Script）都轉成 SVG。義式美學區塊是整張圖 `images/msc/italy.webp`（使用者提供的 2 倍 PNG 以 `cwebp -lossless -z 9` 轉出，文字圖用無損比有損小）。
 - 手機版輪播：可滑動＋左右箭頭，頁碼用微軟正黑體，第一張隱藏左箭頭、最後一張隱藏右箭頭，不循環。
-- RCI 頁（`rci.asp`、`css/brand-rci.css`、`images/rci/`）：Figma 檔 key `nLdK2OKHTqrYJp6gibOHvy`，電腦版 node `1:2`（只有電腦版，寬 1350 = 面板；畫框外的 `次頁面_rci_pc01 2` 是三大特色第 3 張、`pc01 3` 是百老匯級劇院、`pc02 1` 是艙房第 1 張，艙房第 5 張沒照片先用同一張）。手機版照公主頁排法。共 01～08 區。主題色是紫 `#5b33b9` → 粉紅 `#e636ae` 的漸層（主視覺、三大特色照 Figma 的放射狀漸層；明星設施底色照使用者給的參考圖 `https://www.bwt.com.tw/action/TEST/index0-3.jpg`：右上、左下粉紅）。主視覺標題、UNIQUE / DIVERSE / MULTI（Tw Cen MT Condensed）轉成 SVG；小檔案開頭的「將創新娛樂設施 帶到海上／ENTERTAINMENT AT SEA／海上娛樂／旗艦首選」是使用者提供的整張圖 `title.webp`（2 倍圖 916×402，顯示寬 458）；logo 用 SVG（Figma 匯出的 PNG 有深灰底）。三大特色每欄用 grid 分 6 列（第 2 欄沒有大字也能對齊）。設計稿錯字不修正。明星設施照片 `facility01`～`11` 是匯出遮罩裡的照片 Group（2 倍）再依遮罩位置裁切（不帶深灰圓角）；第 1 張照片比遮罩短 6，裁 808×1014 再放大成 818×1026；圓角位置比照 MSC（每排第 1 張左上、最後一張右下，第 1 排第 2 張右上）。04 餐廳 8 間、05 設施 2 項，版面同公主頁；照片遮罩是直角，直接匯出 Clip path group（2 倍）；網頁的餐廳區比設計稿高約 10，由 `.shops` 的 padding-top 補回。06 艙房亮點 5 張都是特色（`.cabin-script--ocean`、`--perch`、`--play`、`--luxury`、`--tap`，SVG 由 Brittany Signature 文字匯出），第 1 張照片是畫框外的 `pc02 1`，第 5 張 `cabin05.webp` 是使用者另外提供的照片；Figma 沒給 SVG 的位置，是把 SVG 疊在設計稿截圖上比對出來的；手機版手寫字位置照公主頁手機版的比例推算。07、08 版面同公主頁（手寫大標沿用公主頁 SVG）：07 只有一個俱樂部「青少年與兒童俱樂部」，第 2 張和下一列 3 張正方形（Adventure Ocean）只有照片；08 避世池（The Hideaway），右下小照片在設計稿比遮罩短 30，改用使用者提供的 `adults04.webp`（536×612），CSS 照圖片比例顯示、底下留空同設計稿。08 是最後一區，下方留白 71.7（手機版同 MSC 126.9）。
+- RCI 頁（`rci.html`、`css/brand-rci.css`、`images/rci/`）：Figma 檔 key `nLdK2OKHTqrYJp6gibOHvy`，電腦版 node `1:2`（只有電腦版，寬 1350 = 面板；畫框外的 `次頁面_rci_pc01 2` 是三大特色第 3 張、`pc01 3` 是百老匯級劇院、`pc02 1` 是艙房第 1 張，艙房第 5 張沒照片先用同一張）。手機版照公主頁排法。共 01～08 區。主題色是紫 `#5b33b9` → 粉紅 `#e636ae` 的漸層（主視覺、三大特色照 Figma 的放射狀漸層；明星設施底色照使用者給的參考圖 `https://www.bwt.com.tw/action/TEST/index0-3.jpg`：右上、左下粉紅）。主視覺標題、UNIQUE / DIVERSE / MULTI（Tw Cen MT Condensed）轉成 SVG；小檔案開頭的「將創新娛樂設施 帶到海上／ENTERTAINMENT AT SEA／海上娛樂／旗艦首選」是使用者提供的整張圖 `title.webp`（2 倍圖 916×402，顯示寬 458）；logo 用 SVG（Figma 匯出的 PNG 有深灰底）。三大特色每欄用 grid 分 6 列（第 2 欄沒有大字也能對齊）。設計稿錯字不修正。明星設施照片 `facility01`～`11` 是匯出遮罩裡的照片 Group（2 倍）再依遮罩位置裁切（不帶深灰圓角）；第 1 張照片比遮罩短 6，裁 808×1014 再放大成 818×1026；圓角位置比照 MSC（每排第 1 張左上、最後一張右下，第 1 排第 2 張右上）。04 餐廳 8 間、05 設施 2 項，版面同公主頁；照片遮罩是直角，直接匯出 Clip path group（2 倍）；網頁的餐廳區比設計稿高約 10，由 `.shops` 的 padding-top 補回。06 艙房亮點 5 張都是特色（`.cabin-script--ocean`、`--perch`、`--play`、`--luxury`、`--tap`，SVG 由 Brittany Signature 文字匯出），第 1 張照片是畫框外的 `pc02 1`，第 5 張 `cabin05.webp` 是使用者另外提供的照片；Figma 沒給 SVG 的位置，是把 SVG 疊在設計稿截圖上比對出來的；手機版手寫字位置照公主頁手機版的比例推算。07、08 版面同公主頁（手寫大標沿用公主頁 SVG）：07 只有一個俱樂部「青少年與兒童俱樂部」，第 2 張和下一列 3 張正方形（Adventure Ocean）只有照片；08 避世池（The Hideaway），右下小照片在設計稿比遮罩短 30，改用使用者提供的 `adults04.webp`（536×612），CSS 照圖片比例顯示、底下留空同設計稿。08 是最後一區，下方留白 71.7（手機版同 MSC 126.9）。
