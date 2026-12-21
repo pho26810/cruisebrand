@@ -16,7 +16,7 @@
 /* ---------- 整頁 ---------- */
 
 /* default.css 的 "ol li" 有上下 0.5em 間距，品牌頁的清單都不要 */
-.product-item,
+.product-row,
 .feature-item,
 .brand-sidebar-item {
     margin: 0;
@@ -630,6 +630,18 @@
     }
 }
 
+/* 內文齊頭齊尾：瀏覽器會把每行剩下的空間平均分給字與字之間，讓右邊也對齊；
+   每段的最後一行維持靠左 */
+.facility-desc,
+.dining-desc,
+.shop-desc,
+.cabin-desc,
+.cabin-point,
+.club-desc,
+.others-text {
+    text-align: justify;
+}
+
 /* ---------- 01 產品推薦 ---------- */
 
 .brand-products {
@@ -643,7 +655,9 @@
     list-style: none;
 }
 
-/* 每一列：編號｜名稱｜說明｜按鈕 */
+/* 每一列：編號｜名稱｜說明｜按鈕。
+   .product-item 是 <a>，包住整列，所以點列的任何地方都會開啟行程；
+   裡面的「查看行程」只是外觀（<a> 裡不能再放 <a>） */
 .product-item {
     display: grid;
     grid-template-columns:
@@ -654,6 +668,7 @@
     align-items: center;
     padding: calc(17 / 1920 * 100cqw) calc(34 / 1920 * 100cqw) calc(17 / 1920 * 100cqw) calc(11 / 1920 * 100cqw);
     border-bottom: 1px solid #c5c5c4;
+    text-decoration: none; /* 整列是連結，不要出現底線 */
 }
 
 .product-num {
@@ -699,7 +714,6 @@
     font-weight: 700;
     white-space: nowrap;
     color: #fff;
-    text-decoration: none;
 }
 
 /* 底圖放在 ::before，只轉底圖、文字不動（和報名講座按鈕一樣，10 秒轉一圈） */
@@ -723,14 +737,6 @@
 @media (hover: hover) {
     .product-item:hover {
         background: linear-gradient(to right, rgba(236, 234, 232, 0.5), rgba(204, 204, 204, 0));
-    }
-
-    .product-btn {
-        transition: transform var(--hover-duration);
-    }
-
-    .product-btn:hover {
-        transform: scale(1.06);
     }
 }
 
