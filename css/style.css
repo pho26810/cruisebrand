@@ -723,7 +723,9 @@
     line-height: 1;
     letter-spacing: 0.05em;
     transform-origin: left center;
-    transition: scale var(--hover-duration) cubic-bezier(0.25, 0.8, 0.25, 1);
+    transition:
+        scale var(--hover-duration) cubic-bezier(0.25, 0.8, 0.25, 1),
+        translate var(--hover-duration) cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
 .map-brand-name {
@@ -779,8 +781,37 @@
 -----------------------------------------------*/
 
 @media (min-width: 769px) {
+    /* 文字放大時左右移動的距離（設計稿數字）：logo 寬度不同，放大後往右長出的長度也不同，
+       所以文字要各自移動，logo 和文字的間距才會都是 15。
+       算法：logo 寬 × 0.74 − 25（正數往右、負數往左）；logo 寬度或放大倍率 1.48 改了要重算。
+       :has() = 「裡面有這個 logo 的那一行」 */
+    .map-brand:has(.map-logo--msc) {
+        --text-shift: 11.3;
+    }
+
+    .map-brand:has(.map-logo--rci) {
+        --text-shift: 10.5;
+    }
+
+    .map-brand:has(.map-logo--ej) {
+        --text-shift: 7.6;
+    }
+
+    .map-brand:has(.map-logo--viking) {
+        --text-shift: 6.8;
+    }
+
+    .map-brand:has(.map-logo--hx) {
+        --text-shift: -2.1;
+    }
+
+    .map-brand:has(.map-logo--princess) {
+        --text-shift: -5;
+    }
+
     .map-brand:focus-visible .map-brand-text {
         scale: calc(20 / 17);
+        translate: calc(var(--text-shift) / 1920 * 100cqw) 0;
     }
 
     .map-brand:focus-visible .map-brand-slogan {
@@ -801,6 +832,7 @@
 @media (hover: hover) and (min-width: 769px) {
     .map-brand:hover .map-brand-text {
         scale: calc(20 / 17);
+        translate: calc(var(--text-shift) / 1920 * 100cqw) 0;
     }
 
     .map-brand:hover .map-brand-slogan {
@@ -836,34 +868,34 @@
 .map-anim.map-seen .map-label {
     filter: blur(0);
     transition: filter 1s ease-out;
-    transition-delay: 2s; /* 捲到觸發線後，先等 2 秒才開始變清楚 */
+    transition-delay: 0.3s;
 }
 
 /* 各區域依序錯開 0.5 秒：地中海（2s，沿用上面）→ 極地 → 萊茵河 → 日本 → 基隆港 → 阿拉斯加
    電腦版標題包在 .map-region--xxx 裡；手機版 .map-label 本身有 --xxx */
 .map-anim.map-seen .map-region--polar .map-region-head,
 .map-anim.map-seen .map-label--polar {
-    transition-delay: 2.5s;
+    transition-delay: 0.6s;
 }
 
 .map-anim.map-seen .map-region--river .map-region-head,
 .map-anim.map-seen .map-label--river {
-    transition-delay: 3s;
+    transition-delay: 0.9s;
 }
 
 .map-anim.map-seen .map-region--japan .map-region-head,
 .map-anim.map-seen .map-label--japan {
-    transition-delay: 3.5s;
+    transition-delay: 1.2s;
 }
 
 .map-anim.map-seen .map-region--keelung .map-region-head,
 .map-anim.map-seen .map-label--keelung {
-    transition-delay: 4s;
+    transition-delay: 1.5s;
 }
 
 .map-anim.map-seen .map-region--alaska .map-region-head,
 .map-anim.map-seen .map-label--alaska {
-    transition-delay: 4.5s;
+    transition-delay: 1.8s;
 }
 
 /* 電腦版：讓標題從頭到尾都用同一種方式畫，避免變清楚的最後一刻跳一下
