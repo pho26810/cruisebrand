@@ -130,9 +130,15 @@
 
 /* ---------- 頁首 ---------- */
 
+/* 電腦版置頂。sticky：平常跟著版面走，捲到 top 指定的位置就停住，不會讓下面的內容跳動。
+   top 設 53px：網站標頭（.topbanner）固定在畫面最上面、高 53px，頁首要停在它下面才不會被蓋住。
+   手機版另外設定，見下面的 @media */
 .brand-head {
-    position: relative;
+    position: sticky;
+    top: 53px;
+    z-index: 20; /* 疊在內容和章節側欄（z-index: 10）上面 */
     height: calc(173 / 1920 * 100cqw); /* 52 → 225 */
+    background: #f7f7f7; /* 同面板底色，捲動時內容才不會從頁籤後面透出來 */
 }
 
 /* 品牌頁籤 */
@@ -306,9 +312,8 @@
        top 設 -53px，停住時的位置剛好和 margin-top 上移後一樣，畫面不會跳一下。
        設計稿的 y 是從畫面頂端算，換到頁首裡面要再加 53px。 */
     .brand-head {
-        position: sticky;
         top: -53px;
-        z-index: 20; /* 疊在內容和章節側欄（z-index: 10）上面 */
+        background: none; /* 不用電腦版的底色，停住時改用下面 ::before 的白色漸層 */
         height: calc(167 / 450 * 100cqw);
         margin-top: -53px; /* 整個頁首往上移 53px（下面的內容一起上移）；固定 px，不跟著畫面寬度縮放 */
     }
@@ -404,6 +409,11 @@
 
     .brand-head.is-scrolled .brand-tabs {
         top: calc(54 / 450 * 100cqw + 53px);
+    }
+
+    /* 停住時頁首背景是半透明漸層，非目前品牌的頁籤加白底，文字才不會和後面的內容混在一起 */
+    .brand-head.is-scrolled .brand-tab:not(.is-active) {
+        background: #fff;
     }
 
     .brand-head.is-scrolled .brand-close {
@@ -594,9 +604,9 @@
 
 /* ---------- 區塊共用 ---------- */
 
-/* 點側欄跳到區塊時，上方留一點空間 */
+/* 點側欄跳到區塊時，區塊頂端留出網站標頭（53px）＋置頂頁首（173）的高度，標題才不會被蓋住 */
 .brand-section {
-    scroll-margin-top: calc(40 / 1920 * 100cqw);
+    scroll-margin-top: calc(173 / 1920 * 100cqw + 53px);
 }
 
 /* 手機版：點錨點跳到區塊時，區塊頂端留出頁首的高度（134），標題才不會被蓋住 */

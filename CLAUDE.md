@@ -77,7 +77,8 @@ BBC 不要露出的元素，請加上 class `.no_bbc`。
 - 區域標題（電腦 `.map-region-head`、手機 `.map-label`）捲到地圖時從模糊到清楚，到觸發線後先等 2 秒（`transition-delay`）再用 1 秒變清楚、只播一次；6 區依序錯開 0.5 秒（地中海 2s → 極地 → 萊茵河 → 日本 → 基隆港 → 阿拉斯加 4.5s，電腦／手機相同）。電腦版 `.map-region-head` 加了 `will-change: filter`，避免變清楚的最後一刻因切換繪製方式而跳一下。`js/map.js` 先在 `<html>` 加 `.map-anim`（模糊起始狀態），任一標題捲到觸發線（畫面高度的電腦 70%、手機 90%，`js/map.js` 開頭的 `TRIGGER_PC` / `TRIGGER_MOBILE`）以上再加 `.map-seen`（只看地圖上緣會太早觸發，標題還在畫面外就播完）；JS 沒執行時標題正常顯示。減少動態效果時不模糊。
 - 品牌 logo 光暈（只有電腦版，整段寫在 `@media (min-width: 769px)` 裡）：`filter: drop-shadow` 白光（半徑 4、亮度 1，疊兩層讓光比較集中明顯），從無到有再到無，一直循環（2 秒變亮、2 秒變暗，`alternate`）。光暈半徑用 `--logo-glow`。減少動態效果時只顯示靜態光暈。
 - 手機版區域按鈕：未選中是漸層 `linear-gradient(to top, #012749, #063756)`，選中（`.map-tab.is-active`，JS 同時切換按鈕和區域的 `is-active`）是 `#075e80`。漸層屬於背景圖片，選中樣式要用 `background` 而不是 `background-color` 才蓋得掉。
-- 待補：品牌項目與「報名 遊輪講座」的連結目前都是 `#`。
+- 「報名遊輪講座」（首頁 1 個、每個品牌頁 2 個）連到 `https://www.bwt.com.tw/action/theme/cruiseslecture/index.asp`，一律用新分頁開啟（`target="_blank" rel="noopener"`），不然在品牌頁的 iframe 裡會直接取代品牌頁。
+- 待補：還沒做品牌頁的品牌項目，連結目前是 `#`。
 
 ## 圖片
 
@@ -102,6 +103,7 @@ BBC 不要露出的元素，請加上 class `.no_bbc`。
 - `default.css` 的 `ol li` 有 `margin: 0.5em 0`，品牌頁的清單項目要自己設 `margin: 0`。
 - 手寫英文標題（Brittany Signature 字型）用 Figma 匯出外框後的 SVG；其他外框文字都改回真文字。
 - 手機版品牌頁籤：各品牌頁在自己的頁籤加 `is-active` 和 `aria-current="page"`，`js/brand.js` 會把它捲到頁籤列中間（載入、字型載入完、畫面寬度改變時都會重算），不用另外設定；最前面（MSC）和最後面（EJ）捲不到正中間，會盡量靠近。
+- 電腦版頁首：`.brand-head` 是 `position: sticky; top: 53px`（停在固定的網站標頭 `.topbanner` 53px 下面），有底色 `#f7f7f7`；`.brand-section` 的 `scroll-margin-top` 要留「頁首 173 ＋ 53px」。
 - 手機版頁首（Figma 新檔 `次頁面_m 2` 往下滑、`次頁面_m 3` 往上滑）：`.brand-head` 是 `position: sticky; top: -53px`（和 `margin-top: -53px` 對應），`js/brand.js` 依捲動方向加 class：在最頂端沒有 class（頁籤列、不透明）；往上滑 `.is-scrolled`（頁籤列＋白色漸層）；往下滑 `.is-scrolled.is-down`（`.brand-mbtns` 的產品推薦、報名遊輪講座）。設計稿 y 換到頁首裡要加 53px。sticky 需要 `.brand-panel` 用 `overflow: clip`（`hidden` 會讓 sticky 失效）＋`display: flow-root`（讓頁首的負 margin 不穿出面板）。
 - MSC 頁（`msc.html`、`css/brand-msc.css`、`images/msc/`）：Figma 檔 key `LDRT0PSiDBrVES4bhrLA0P`，電腦版 node `1:3`（只有電腦版，寬 1350 = 面板，x 不用再減 570；艙房後半在 `2:36`；畫框外的 `次頁面_msc_pc01`～`04` 依序是遊輪氛圍第 2 張、全能運動館、La Brasserie 自助餐、兒童專屬右下）。沒有手機版設計稿，手機版照公主頁排法。MSC 深藍是 `#011e41`。主視覺標題 MSC Cruises（Bodoni MT）與三大特色的手寫英文（Kunstler Script）都轉成 SVG。義式美學區塊是整張圖 `images/msc/italy.webp`（使用者提供的 2 倍 PNG 以 `cwebp -lossless -z 9` 轉出，文字圖用無損比有損小）。
 - 手機版輪播：可滑動＋左右箭頭，頁碼用微軟正黑體，第一張隱藏左箭頭、最後一張隱藏右箭頭，不循環。
