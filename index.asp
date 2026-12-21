@@ -19,6 +19,8 @@
         <link rel="stylesheet" href="css/base.css" type="text/css" />
         <link rel="stylesheet" href="css/default.css" type="text/css" />
         <link rel="stylesheet" href="css/style.css" type="text/css" />
+        <!-- 網站右側側邊欄的外觀、滑入效果 -->
+        <link rel="stylesheet" href="css/sidebar.css" type="text/css" />
 
         <!-- /public裡有共用CSS和JS可以使用，如果需要其他版本可以放在自己資料夾內或使用cdn -->
         <!-- jquery的JS請勿再重複引用，引免造成版本錯誤!! -->
@@ -200,7 +202,7 @@
                     </div>
                     <ul class="map-brands map-brands--med">
                         <li class="map-brand-item">
-                            <a class="map-brand" href="msc.html" data-brand-page="msc.html">
+                            <a class="map-brand" href="msc.asp" data-brand-page="msc.asp">
                                 <span class="map-brand-logo"
                                     ><img class="map-logo map-logo--msc" src="images/logo01.png" alt=""
                                 /></span>
@@ -211,7 +213,7 @@
                             </a>
                         </li>
                         <li class="map-brand-item">
-                            <a class="map-brand" href="rci.html" data-brand-page="rci.html">
+                            <a class="map-brand" href="rci.asp" data-brand-page="rci.asp">
                                 <span class="map-brand-logo"
                                     ><img class="map-logo map-logo--rci" src="images/logo02.png" alt=""
                                 /></span>
@@ -222,7 +224,7 @@
                             </a>
                         </li>
                         <li class="map-brand-item">
-                            <a class="map-brand" href="princess.html" data-brand-page="princess.html">
+                            <a class="map-brand" href="princess.asp" data-brand-page="princess.asp">
                                 <span class="map-brand-logo"
                                     ><img class="map-logo map-logo--princess" src="images/logo03.png" alt=""
                                 /></span>
@@ -277,7 +279,7 @@
                     </div>
                     <ul class="map-brands map-brands--alaska">
                         <li class="map-brand-item">
-                            <a class="map-brand" href="princess.html" data-brand-page="princess.html">
+                            <a class="map-brand" href="princess.asp" data-brand-page="princess.asp">
                                 <span class="map-brand-logo"
                                     ><img class="map-logo map-logo--princess" src="images/logo03.png" alt=""
                                 /></span>
@@ -354,7 +356,7 @@
                     </div>
                     <ul class="map-brands map-brands--keelung">
                         <li class="map-brand-item">
-                            <a class="map-brand" href="msc.html" data-brand-page="msc.html">
+                            <a class="map-brand" href="msc.asp" data-brand-page="msc.asp">
                                 <span class="map-brand-logo"
                                     ><img class="map-logo map-logo--msc" src="images/logo01.png" alt=""
                                 /></span>
@@ -381,11 +383,15 @@
         <!-- 航線地圖：手機版區域切換、標題模糊到清楚 -->
         <script src="js/map.js"></script>
 
-        <!-- 品牌分頁：點地圖上的品牌，從右側滑入（iframe 載入 princess.html 等品牌頁） -->
+        <!-- 品牌分頁：點地圖上的品牌，從右側滑入（iframe 載入 princess.asp 等品牌頁） -->
         <div class="brand-layer" hidden>
             <iframe class="brand-layer-frame" title="品牌介紹"></iframe>
         </div>
         <script src="js/brand-layer.js"></script>
+
+        <!-- 回到頂端按鈕、網站右側側邊欄：捲過主視覺後出現 -->
+        <button class="gotop" type="button" aria-label="回到頂端"></button>
+        <script src="js/sidebar.js"></script>
 
         <!-- ↓↓↓ 引用footer ↓↓↓ -->
         <footer class="footer">

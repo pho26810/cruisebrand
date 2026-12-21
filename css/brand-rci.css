@@ -1,11 +1,11 @@
 @charset "UTF-8";
 
 /* =================================================
-   RCI 皇家加勒比品牌頁專屬樣式（rci.html）
+   RCI 皇家加勒比品牌頁專屬樣式（rci.asp）
    載入順序：base.css → default.css → brand.css → brand-rci.css
 
    - 7 個品牌頁共用的樣式寫在 brand.css；只有 RCI 頁才需要的寫在這裡。
-   - 每條規則都以 .brand--rci 開頭（rci.html 的 <body> 上的 class），
+   - 每條規則都以 .brand--rci 開頭（rci.asp 的 <body> 上的 class），
      這樣就算不小心被別的頁面載入，也不會影響其他品牌。
    - 設計稿只有電腦版（Figma 檔 nLdK2OKHTqrYJp6gibOHvy，node 1:2，寬 1350 = 面板），
      所以設計稿的 x 就是面板內的 x，不用再減 570。

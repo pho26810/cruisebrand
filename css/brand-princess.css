@@ -1,11 +1,11 @@
 @charset "UTF-8";
 
 /* =================================================
-   公主遊輪品牌頁專屬樣式（princess.html）
+   公主遊輪品牌頁專屬樣式（princess.asp）
    載入順序：base.css → default.css → brand.css → brand-princess.css
 
    - 7 個品牌頁共用的樣式寫在 brand.css；只有公主頁才需要的寫在這裡。
-   - 每條規則都以 .brand--princess 開頭（princess.html 的 <body> 上的 class），
+   - 每條規則都以 .brand--princess 開頭（princess.asp 的 <body> 上的 class），
      這樣就算不小心被別的頁面載入，也不會影響其他品牌。
      例：.brand--princess .facility-photo { ... }
    - 其他品牌頁照同樣規則：<body class="brand-body brand--msc"> 配 css/brand-msc.css，以此類推。

@@ -35,6 +35,8 @@
         <meta name="robots" content="noindex" />
         <link rel="stylesheet" href="css/base.css" type="text/css" />
         <link rel="stylesheet" href="css/default.css" type="text/css" />
+        <!-- 網站右側側邊欄的外觀、滑入效果；放在 brand.css 前面，brand.css 才蓋得掉 -->
+        <link rel="stylesheet" href="css/sidebar.css" type="text/css" />
         <link rel="stylesheet" href="css/brand.css" type="text/css" />
         <!-- MSC 頁專屬樣式：規則都以 .brand--msc 開頭 -->
         <link rel="stylesheet" href="css/brand-msc.css" type="text/css" />
@@ -131,14 +133,14 @@
                         <ul class="brand-tab-list">
                             <!-- 其他品牌頁還沒做，先連 # -->
                             <li class="brand-tab-item">
-                                <a class="brand-tab is-active" href="msc.html" aria-current="page">MSC 地中海遊輪</a>
+                                <a class="brand-tab is-active" href="msc.asp" aria-current="page">MSC 地中海遊輪</a>
                                 <a class="brand-subnav" href="#sec01"
                                     >產品推薦<svg class="brand-subnav-icon icon-anchor" viewBox="0 0 16 18" aria-hidden="true">
                                         <circle cx="8" cy="3" r="2" />
                                         <path d="M8 5v12M4.5 8h7M1.5 11.5c0 3 3 5.5 6.5 5.5s6.5-2.5 6.5-5.5" /></svg></a>
                             </li>
-                            <li class="brand-tab-item"><a class="brand-tab" href="rci.html">RCI 皇家加勒比</a></li>
-                            <li class="brand-tab-item"><a class="brand-tab" href="princess.html">公主遊輪</a></li>
+                            <li class="brand-tab-item"><a class="brand-tab" href="rci.asp">RCI 皇家加勒比</a></li>
+                            <li class="brand-tab-item"><a class="brand-tab" href="princess.asp">公主遊輪</a></li>
                             <li class="brand-tab-item"><a class="brand-tab" href="#">維京河輪</a></li>
                             <li class="brand-tab-item"><a class="brand-tab" href="#">維京遊輪</a></li>
                             <li class="brand-tab-item"><a class="brand-tab" href="#">HX遊輪</a></li>
@@ -784,5 +786,8 @@
         <script src="/action/public/js/act_grup_multi_new.js"></script>
 
         <script src="js/brand.js"></script>
+        <!-- 回到頂端按鈕、網站右側側邊欄：捲過主視覺後出現 -->
+        <button class="gotop" type="button" aria-label="回到頂端"></button>
+        <script src="js/sidebar.js"></script>
     </body>
 </html>

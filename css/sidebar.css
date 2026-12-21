@@ -1,0 +1,360 @@
+@charset "UTF-8";
+
+/* =================================================
+   網站右側側邊欄（首頁、品牌頁共用）
+   - 側邊欄的 HTML 和原本樣式來自公司的 header_sidebar.asp，這裡只蓋掉外觀，不改公用檔。
+     所以這個檔案要放在 header 引用的後面。
+   - 樣式參考 https://www.bwt.com.tw/action/theme/europe2026/
+   - 平常藏在畫面右邊外面，捲過主視覺 70% 後，js/sidebar.js 加上 .sidebar-effect 才滑進來。
+   - 真正的手機會自動轉到 m.bwt.com.tw，那邊沒有側邊欄，而是底部橫條 .bottom-bar，樣式在本檔最下面。
+   - 用電腦把視窗縮到 768px 以下時（www），側邊欄維持公司原本的樣子。
+================================================= */
+
+/* 從右邊滑入 */
+@keyframes sidebar-in {
+    from {
+        right: -100px;
+    }
+
+    to {
+        right: 0;
+    }
+}
+
+@media (min-width: 769px) {
+    /* ---------- 外框 ---------- */
+    .main_sidebar {
+        top: 25%;
+        right: -100px; /* 藏在畫面外 */
+        width: 80px;
+        height: auto; /* 原本是整個畫面高，改成由內容撐開 */
+        border-left: 0;
+        background: transparent;
+    }
+
+    /* 等 0.5 秒，再用 0.4 秒滑入；both 讓它滑完停在最後的位置 */
+    .main_sidebar.sidebar-effect {
+        animation: sidebar-in 0.4s ease-out 0.5s both;
+    }
+
+    /* 上方空白區、內建的 top 按鈕不用（改用 .gotop） */
+    .main_sidebar .ms_top,
+    .main_sidebar .ms_item_list.sidebar_top_btn {
+        display: none;
+    }
+
+    /* 淺灰半透明圓角框 */
+    .main_sidebar .main_sidebar_ul {
+        margin: 0;
+        padding: 35px 0;
+        border-radius: 10px 0 0 10px;
+        background: rgba(236, 236, 236, 0.9);
+    }
+
+    /* ---------- 每一個項目 ---------- */
+    .main_sidebar .ms_item_list {
+        height: 100px;
+        margin: 0;
+        padding: 15px 0 0;
+        justify-content: flex-start; /* 圖示都從同一個高度開始排 */
+    }
+
+    /* 查看紀錄比其他項目多包一層連結，拿掉它的間距，圖示和文字的距離才會一致 */
+    .main_sidebar .ms_item_list.product_history_btn > * {
+        gap: 0;
+    }
+
+    /* 文字直排：寬度只有一個字（1em），每個字自動換行 */
+    .main_sidebar .ms_item_list .list-name {
+        width: 1em;
+        height: auto;
+        line-height: 1.1;
+        color: #161717;
+    }
+
+    .main_sidebar .list-name > * {
+        white-space: normal; /* 公司原本設定不換行，要改回可換行 */
+    }
+
+    /* 圖示：藏起原本的圖（數字 .clt-nb-top 要留著），改用背景圖 */
+    .main_sidebar .ms_item-view,
+    .main_sidebar .ms_item-contact,
+    .main_sidebar .item-share,
+    .main_sidebar .item-compare {
+        flex-shrink: 0; /* 空間不夠時圖示不要被壓扁，四個項目的間距才會一致 */
+        width: 20px;
+        height: 24px; /* 圖示 20 ＋ 和文字的間距 4 */
+        padding: 0;
+        border-radius: 0;
+        background: center top / 100% no-repeat;
+    }
+
+    .main_sidebar .ms_item-view > *,
+    .main_sidebar .ms_item-contact > *,
+    .main_sidebar .item-share > *,
+    .main_sidebar .item-compare > :not(.clt-nb-top) {
+        opacity: 0;
+    }
+
+    .main_sidebar .ms_item-view {
+        background-image: url("../images/sidebar/history.png"); /* 查看紀錄 */
+    }
+
+    .main_sidebar .ms_item-contact {
+        background-image: url("../images/sidebar/contact.png"); /* 聯絡我們 */
+    }
+
+    .main_sidebar .item-share {
+        background-image: url("../images/sidebar/share.png"); /* 分享資訊 */
+    }
+
+    .main_sidebar .item-compare {
+        background-image: url("../images/sidebar/favorite.png"); /* 最愛清單 */
+    }
+
+    .main_sidebar .item-compare .clt-nb-top {
+        right: -14px;
+    }
+
+    /* ---------- 浮出的小視窗 ---------- */
+    /* 聯絡我們、分享資訊 */
+    .main_sidebar .ms_item_list_ol {
+        top: 60%;
+        border-radius: 5px;
+        background: rgba(236, 236, 236, 0.9);
+    }
+
+    .main_sidebar .ms_item_list_ol-list {
+        border: 0;
+    }
+
+    /* 小視窗裡的圖示：在文字上方置中 */
+    .main_sidebar .ms_item-contact-line,
+    .main_sidebar .ms_item-contact-fb,
+    .main_sidebar .ms_item-contact-store {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 35px;
+        margin: 0 auto;
+    }
+
+    /* 最愛清單 */
+    .main_sidebar .collect {
+        right: 90px;
+    }
+
+    /* ---------- 回到頂端按鈕（大小、位置在 default.css） ---------- */
+    /* 顏色和側邊欄一致：淺灰底、深色箭頭 */
+    .gotop {
+        border: 1px solid #c8c8c8; /* 和參考頁一樣的淺灰細框 */
+        background: rgba(236, 236, 236, 0.9);
+        color: #161717; /* 箭頭用 currentColor，跟著文字顏色 */
+        opacity: 1;
+    }
+
+    .gotop.is-shown {
+        display: block;
+    }
+}
+
+/* 滑鼠移上去才浮出（只在有滑鼠的裝置） */
+@media (hover: hover) and (min-width: 769px) {
+    .main_sidebar .ms_item_list:hover .ms_item_list_ol {
+        right: 90px;
+        width: 340px;
+    }
+}
+
+/* 一般筆電寬度：縮小成 0.9 倍、位置往上，貼齊右邊縮放 */
+@media (min-width: 961px) and (max-width: 1600px) {
+    .main_sidebar {
+        top: 10%;
+        transform: scale(0.9);
+        transform-origin: right top;
+    }
+}
+
+/* default.css 在 1921 以上把 .gotop 往內移 21rem，但本頁在大螢幕是滿版，改回靠右 */
+@media (min-width: 1921px) {
+    .gotop {
+        right: 2rem;
+    }
+}
+
+/* 平板寬度：改成畫面底部的橫條，一直顯示、不滑入 */
+@media (min-width: 769px) and (max-width: 960px) {
+    .main_sidebar,
+    .main_sidebar.sidebar-effect {
+        top: auto;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        background: rgba(250, 250, 250, 0.9);
+        animation: none;
+    }
+
+    .main_sidebar .ms_bottom {
+        width: 100%;
+    }
+
+    .main_sidebar .main_sidebar_ul {
+        flex-direction: row;
+        padding: 0 10%;
+        border-radius: 0;
+        background: transparent;
+    }
+
+    .main_sidebar .ms_item_list {
+        flex: 1; /* 每個項目平分寬度 */
+        height: 80px;
+        padding: 10px 0 0;
+    }
+
+    /* 橫條高度不夠放直排四個字，改回兩字一行 */
+    .main_sidebar .ms_item_list .list-name {
+        width: auto;
+        line-height: 1.2;
+    }
+
+    .main_sidebar .list-name > * {
+        white-space: nowrap;
+    }
+
+    /* 小視窗改成往上浮出，不會超出畫面 */
+    .main_sidebar .ms_item_list_ol {
+        top: auto;
+        bottom: 100%;
+        transform: none;
+    }
+
+    .main_sidebar .ms_item_list:hover .ms_item_list_ol {
+        right: 0;
+    }
+
+    .main_sidebar .collect {
+        right: 0;
+        bottom: 100%;
+    }
+
+    .gotop {
+        bottom: 100px; /* 避開底部橫條 */
+    }
+}
+
+/* 減少動態效果時直接出現，不滑動 */
+@media (prefers-reduced-motion: reduce) and (min-width: 769px) {
+    .main_sidebar.sidebar-effect {
+        right: 0;
+        animation: none;
+    }
+}
+
+/* =================================================
+   手機版底部橫條（m.bwt.com.tw 才有）
+   - 公司的 mobile_footer.css 比這個檔案晚載入，選擇器一樣時會以公司的為準，
+     所以前面都多寫 .mobile_footer，讓這裡的優先
+================================================= */
+
+/* 從底部滑上來 */
+@keyframes bottom-bar-in {
+    from {
+        bottom: -60px;
+        opacity: 0;
+    }
+
+    to {
+        bottom: 0;
+        opacity: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .mobile_footer .bottom-bar {
+        background: rgba(255, 255, 255, 0.97);
+        /* 0.4 秒滑入，載入後先等 3.8 秒；both：等待時停在藏起來的位置 */
+        animation: bottom-bar-in 0.4s ease-out 3.8s both;
+    }
+
+    .mobile_footer .bottom-bar .bottom-btm {
+        position: relative; /* 圖示的定位基準 */
+        background: none; /* 拿掉公司原本的圖示 */
+        /* 黑體：依序找裝置裡有的字型（iPhone 是蘋方、Windows 是微軟正黑體） */
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 1px;
+        white-space: nowrap;
+    }
+
+    /* 圖示：五個畫在同一張 nav-icons.png，用 24px 的小框露出其中一個。
+       圖縮成 400px 寬，圖示間隔 80px，所以每往右一個，圖就往左多移 80px */
+    .mobile_footer .bottom-bar .bottom-btm::before {
+        content: "";
+        position: absolute;
+        top: 9px;
+        left: 50%;
+        width: 24px;
+        height: 24px;
+        margin-left: -12px; /* 往左移一半寬，才會置中 */
+        background: url(../images/sidebar/nav-icons.png) no-repeat -28px -3px / 400px auto; /* 首頁 */
+    }
+
+    .mobile_footer .bottom-bar .btm-join::before {
+        background-position-x: -108px; /* 快速查團 */
+    }
+
+    .mobile_footer .bottom-bar .btm-compare::before {
+        background-position-x: -188px; /* 最愛清單 */
+    }
+
+    .mobile_footer .bottom-bar .btm-product_history::before {
+        background-position-x: -268px; /* 查看紀錄 */
+    }
+
+    .mobile_footer .bottom-bar .btm-msg::before {
+        background-position-x: -348px; /* 聯絡/分享 */
+    }
+
+    /* 公司原本是「.分享」 */
+    .mobile_footer .bottom-bar .btm-msg::after {
+        content: "/分享";
+    }
+
+    /* 最愛清單的數字：放在橘色圓圈正中間 */
+    .mobile_footer .bottom-bar .compareListNum {
+        top: -26px;
+        right: 0;
+        padding: 0;
+        font-size: 11px;
+        letter-spacing: 0;
+    }
+
+    /* 彈窗：第一欄（聯絡、分享）較窄，圖示置中對齊下面的文字 */
+    .mobile_footer .msg-box-row {
+        grid-template-columns: 0.4fr 1fr 1fr 1fr;
+    }
+
+    .mobile_footer .msg-box-item > :first-child {
+        margin: 0 auto;
+    }
+
+    /* 聯絡/分享彈窗右上角的 ✕（點擊關閉寫在 js/sidebar.js） */
+    .mobile_footer .msg-box-row:first-child .msg-box-item-icon::before {
+        content: "\2715";
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 36px;
+        color: #333;
+        font-size: 16px;
+        line-height: 36px;
+    }
+}
+
+/* 減少動態效果時直接出現 */
+@media (prefers-reduced-motion: reduce) and (max-width: 768px) {
+    .mobile_footer .bottom-bar {
+        animation: none;
+    }
+}

@@ -2665,3 +2665,19 @@
         display: none;
     }
 }
+
+/* ---------- 網站右側側邊欄（公司 header 帶進來的，外觀見 css/sidebar.css） ---------- */
+
+/* 從置頂頁首的下緣開始，才不會蓋住關閉按鈕：網站標頭 53px ＋ 頁首 173。
+   側邊欄在 .brand 外面，所以用 vw */
+@media (min-width: 961px) {
+    .brand-body .main_sidebar {
+        top: calc(53px + 173 / 1920 * 100vw);
+    }
+}
+
+/* 面板還沒滑入、或正在關閉時，先不顯示側邊欄和回到頂端按鈕 */
+.brand-anim:not(.is-open) .main_sidebar,
+.brand-anim:not(.is-open) .gotop {
+    visibility: hidden;
+}
