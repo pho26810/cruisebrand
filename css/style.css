@@ -469,6 +469,9 @@
     position: relative;
     container-type: inline-size; /* 讓裡面可以用 cqw（1cqw = 地圖區塊寬度的 1%） */
     aspect-ratio: 1920 / 916;
+    /* 往上移 4px，藏到青色浪底下：電腦版背景圖最上面幾行顏色不均（有一條淺色邊），露出來會有色差。
+       用 margin-top 不用 top：下面的 footer 會一起往上，不會多出空隙 */
+    margin-top: -4px;
     color: #fff;
 }
 
