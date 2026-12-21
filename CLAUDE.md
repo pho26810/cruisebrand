@@ -19,7 +19,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 `index.html` 依賴只存在於正式伺服器上的資源，因此在本機開啟時不會顯示 header/footer 與產品資料：
 
-- ASP SSI include：`/public/header_app.asp`（活動頁專用 header）與 `/action/public/footer.asp`。
+- ASP SSI include：首頁和品牌頁都用 `/action/public/header_sidebar.asp`（含網站右側側邊欄），首頁另外引用 `/action/public/footer.asp`。不可再和 `/public/header_app.asp` 同時引用（首頁改成 `.asp` 上測試機時，兩個一起引用曾出現 500 錯誤）。
 - ASP 變數：`<%=strlink%>`、`<%=strbanner%>`、`<%=bodyclass%>`、`<%=p_server_name%>`（用於 `og:url` / `og:image`）。
 - 共用 JS：`/action/public/js/act_grup_multi_new.js`（以及 CDN 載入的 Vue 與 axios），必須放在 `</body>` 前引用。**請勿再引用 jQuery**：`/public` 已提供，重複引用會造成版本衝突。
 
@@ -96,7 +96,7 @@ BBC 不要露出的元素，請加上 class `.no_bbc`。
 - 側欄目前章節：區塊頂端過畫面中線就算進入；最後一區很短，所以 `js/brand.js` 在捲到底時直接選最後一個。
 - `default.css` 的 `ul` 有 `height: 100%`：清單放在卡片裡（例如 `.cabin-points`）要設 `height: auto`，不然會撐成整張卡的高度。
 - 手機版輪播寫在 `js/brand.js`：`.js-carousel` 裡放 `.js-carousel-track`、`.js-carousel-prev/next`、`.js-carousel-current/total`，停點交給 CSS `scroll-snap`。只要左右滑、沒有箭頭的（小檔案照片、明星設施）直接用 `overflow-x: auto` + `scroll-snap`。
-- 開啟方式：首頁地圖上有 `data-brand-page="xxx.html"` 的品牌連結，由 `js/brand-layer.js` 用全螢幕 iframe（`.brand-layer`）打開；品牌頁按關閉後 `postMessage({ type: "brand-close" })` 通知首頁收起。品牌頁保留範本的 ASP（`header_app.asp` include、`<%=strlink%>`、og 的 `<%=p_server_name%>`、`<body class="<%=bodyclass%> brand-body brand--<品牌>">`、`<%=strbanner %>`），但不放 footer 和團號程式；`<%=strlink%>` 帶進的網站 CSS 可能有白底，所以 `<html>`（`.brand-html`）和 `<body>`（`.brand-body`）都要設透明。
+- 開啟方式：首頁地圖上有 `data-brand-page="xxx.html"` 的品牌連結，由 `js/brand-layer.js` 用全螢幕 iframe（`.brand-layer`）打開；品牌頁按關閉後 `postMessage({ type: "brand-close" })` 通知首頁收起。品牌頁保留範本的 ASP（`header_sidebar.asp` include、`<%=strlink%>`、og 的 `<%=p_server_name%>`、`<body class="<%=bodyclass%> brand-body brand--<品牌>">`、`<%=strbanner %>`），但不放 footer 和團號程式；`<%=strlink%>` 帶進的網站 CSS 可能有白底，所以 `<html>`（`.brand-html`）和 `<body>`（`.brand-body`）都要設透明。
 - 共用：`css/brand.css`、`js/brand.js`、`images/brand/`（查看行程、報名講座的不規則圓形底圖）；各品牌圖片放 `images/<品牌>/`。
 - 品牌專屬樣式：每頁 `<body>` 加品牌 class（`brand-body brand--princess`），並在 `brand.css` 之後載入自己的 `css/brand-<品牌>.css`，裡面每條規則都以 `.brand--<品牌>` 開頭。品牌代號：`princess`、`msc`、`rci`、`viking-river`、`viking-ocean`、`hx`、`ej`。目前的版面都還在 `brand.css` 共用；做其他品牌時發現版面不同，再把不同的部分移到各品牌的檔案。
 - 版面：iframe（`style.css` 的 `.brand-layer`）電腦版、手機版都蓋滿整個畫面，包含網站 header。電腦版左邊 570（÷1920）透明露出首頁、右邊 1350 是面板；尺寸一樣用「設計稿數字 ÷ 1920（手機 ÷450）× 100cqw」，x 座標 = 設計稿 x − 570。固定位置的章節側欄放在 `.brand` 外面、用 `vw`（`container-type` 會讓 `position: fixed` 失效）。
