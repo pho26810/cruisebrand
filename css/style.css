@@ -137,7 +137,7 @@
 /*-----------------------------------------------
     波浪
     形狀以設計稿為底（高低差有減少）；動畫寫在 images/wave-*.svg 檔案裡：
-    起伏由中間往左右兩邊傳，中間（scroll 後面）跟 scroll 同步升降。
+    起伏由中間往左右兩邊傳，來回 5 秒（scroll 按鈕是 2 秒，兩者不同步）。
     SVG 上方多留了一點空間給浪往上起伏，
     所以 top 比設計稿高一點、height 多一點（註解寫的是設計稿原始數字）。
 -----------------------------------------------*/
@@ -430,7 +430,7 @@
     background-color: var(--navy);
     color: #fff;
     font-size: 13px;
-    animation: hero-float 1.5s ease-in-out infinite alternate; /* 上 1.5 秒、下 1.5 秒 = 來回 3 秒，和波浪同週期 */
+    animation: hero-float 1s ease-in-out infinite alternate; /* 上 1 秒、下 1 秒 = 來回 2 秒 */
     transition: none; /* 取消 default.css 對所有 a 設的 transition，避免載入時樣式漸變閃一下 */
 }
 
@@ -868,34 +868,34 @@
 .map-anim.map-seen .map-label {
     filter: blur(0);
     transition: filter 1s ease-out;
-    transition-delay: 0.3s;
+    transition-delay: 0.1s;
 }
 
-/* 各區域依序錯開 0.5 秒：地中海（2s，沿用上面）→ 極地 → 萊茵河 → 日本 → 基隆港 → 阿拉斯加
+/* 各區域依序錯開 0.1 秒：地中海（0.1s，沿用上面）→ 極地 → 萊茵河 → 日本 → 基隆港 → 阿拉斯加
    電腦版標題包在 .map-region--xxx 裡；手機版 .map-label 本身有 --xxx */
 .map-anim.map-seen .map-region--polar .map-region-head,
 .map-anim.map-seen .map-label--polar {
-    transition-delay: 0.6s;
+    transition-delay: 0.2s;
 }
 
 .map-anim.map-seen .map-region--river .map-region-head,
 .map-anim.map-seen .map-label--river {
-    transition-delay: 0.9s;
+    transition-delay: 0.3s;
 }
 
 .map-anim.map-seen .map-region--japan .map-region-head,
 .map-anim.map-seen .map-label--japan {
-    transition-delay: 1.2s;
+    transition-delay: 0.4s;
 }
 
 .map-anim.map-seen .map-region--keelung .map-region-head,
 .map-anim.map-seen .map-label--keelung {
-    transition-delay: 1.5s;
+    transition-delay: 0.5s;
 }
 
 .map-anim.map-seen .map-region--alaska .map-region-head,
 .map-anim.map-seen .map-label--alaska {
-    transition-delay: 1.8s;
+    transition-delay: 0.6s;
 }
 
 /* 電腦版：讓標題從頭到尾都用同一種方式畫，避免變清楚的最後一刻跳一下
