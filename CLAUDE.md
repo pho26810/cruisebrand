@@ -78,7 +78,7 @@ BBC 不要露出的元素，請加上 class `.no_bbc`。
 - Figma 來源：電腦版 `section01`（node `70:603`）、手機版 `section1-m`（node `73:723`），檔案 key `8xcd3NwXKBnxjcMNGhgHZO`。
 - 寫法同 banner：`.map` 只寫一次整體比例（電腦 `1920 / 916`、手機 `450 / 748`），裡面全部 `position: absolute`，數字一律「設計稿數字 ÷ 1920（手機 ÷450）× 100cqw」。
 - 背景 `section01_bg.webp` / `section01-m_bg_2x.webp`（用 `<picture>` 換圖）已含地圖、光柱、光點；CSS 只疊文字、按鈕、logo。
-- 電腦版定位：`.map-region--xxx` 的位置 = 設計稿上區域名稱框的左上角；`.map-brands--xxx` 以名稱框為基準偏移。區域代號：`med`（地中海、北歐）、`polar`（極地）、`alaska`（阿拉斯加）、`river`（萊茵河、多瑙河）、`japan`（日本）、`keelung`（基隆港）。
+- 電腦版定位：`.map-region--xxx` 的位置 = 設計稿上區域名稱框的左上角（例外：電腦版背景 `section01_bg.webp` 於 2026-12-22 換成使用者提供的新圖，極地、阿拉斯加、日本改依新背景手動對齊，不是設計稿座標）；`.map-brands--xxx` 以名稱框為基準偏移。區域代號：`med`（地中海、北歐）、`polar`（極地）、`alaska`（阿拉斯加）、`river`（萊茵河、多瑙河）、`japan`（日本）、`keelung`（基隆港）。
 - 電腦版和手機版共用同一份品牌清單 HTML，改文字只改一處。手機版地圖上的小標（`.map-label`）和區域按鈕（`.map-tab`）是另外的元素。
 - 手機版切換：6 個 `.map-region` 疊在同一位置，只顯示有 `is-active` 的那一個（預設地中海、北歐）。切換的 JS 寫在 `js/map.js`（`index.html` 底部引用），以按鈕的 `aria-controls` 找到對應區域，並更新 `aria-pressed`。事件綁在 `document` 上，不直接綁在按鈕上，以免頁面被 Vue（`act_grup_multi_new.js`）重新產生後失效。
 - `.pc` / `.tablet` 會設定 `display`，會蓋掉（或被蓋掉）元素自己的 `display: flex / grid`。所以要用 flex、grid 的元素不直接加 `.pc` / `.tablet`，而是外面多包一層 div 來加。

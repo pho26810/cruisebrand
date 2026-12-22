@@ -552,6 +552,8 @@
     區域（電腦版：排在地圖上）
     .map-region 的位置 = 設計稿上「區域名稱框」的左上角，
     品牌清單再以名稱框為基準往下排。
+    極地、阿拉斯加、日本已改依新背景（2026-12-22 換的 section01_bg.webp）
+    手動對齊，不是設計稿座標。
 -----------------------------------------------*/
 
 .map-region {
@@ -564,13 +566,13 @@
 }
 
 .map-region--polar {
-    left: calc(686 / 1920 * 100cqw);
-    top: calc(236 / 1920 * 100cqw);
+    left: calc(661 / 1920 * 100cqw);
+    top: calc(148 / 1920 * 100cqw);
 }
 
 .map-region--alaska {
-    left: calc(1225 / 1920 * 100cqw);
-    top: calc(212 / 1920 * 100cqw);
+    left: calc(1228 / 1920 * 100cqw);
+    top: calc(311 / 1920 * 100cqw);
 }
 
 .map-region--river {
@@ -579,8 +581,8 @@
 }
 
 .map-region--japan {
-    left: calc(1035 / 1920 * 100cqw);
-    top: calc(483 / 1920 * 100cqw);
+    left: calc(983 / 1920 * 100cqw);
+    top: calc(147 / 1920 * 100cqw);
 }
 
 .map-region--keelung {
