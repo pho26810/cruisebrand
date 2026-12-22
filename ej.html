@@ -1,0 +1,591 @@
+﻿<!doctype html>
+<!-- brand-html：讓整頁背景透明，看得到 iframe 後面的首頁（css/brand.css） -->
+<html class="brand-html" lang="zh-Hant">
+    <head>
+        <meta charset="utf-8" />
+        <!-- 品牌分頁：由首頁用 iframe 從右側滑入（js/brand-layer.js），不放 footer / 團號程式 -->
+        <!-- ↓↓↓ 引用header(header_app為活動頁專用) ↓↓↓ -->
+        <!--#include virtual="/action/public/header_sidebar.asp" -->
+        <%=strlink%>
+        <title>EJ 意鉑遊輪｜全球遊輪品牌專頁｜百威旅遊</title>
+        <!-- 第一次畫面前決定面板的起始位置（css/brand.css 開關動畫），js/brand.js 載得再慢也不會先畫在錯的位置：
+             - 從首頁打開：.brand-anim，面板藏在右邊外面，等 brand.js 加 .is-open 滑進來
+             - 從品牌頁籤切換過來（brand.js 點頁籤時記下 brand-switch）：.brand-anim + .is-open，直接在原位、不滑入；關閉時照樣滑出 -->
+        <script>
+            (function () {
+                var cls = ["brand-anim"];
+                try {
+                    var t = Number(sessionStorage.getItem("brand-switch"));
+                    sessionStorage.removeItem("brand-switch");
+                    // 10 秒內點的才算，避免換頁失敗時標記留著，下次從首頁打開也不滑入
+                    if (t && Date.now() - t < 10000) cls.push("is-open");
+                } catch (e) {} // 無痕模式等情況讀不到 sessionStorage：照常滑入
+                document.documentElement.classList.add.apply(document.documentElement.classList, cls);
+            })();
+        </script>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="keywords" runat="server" content="這裡設定關鍵字1,關鍵字2,可多組" />
+        <meta name="description" content="這裡填入網頁主旨說明，會顯示在搜尋結果頁">
+        <meta property="og:url" content="https://<%=p_server_name %>/action/設定您的專頁網址" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="分享連結時的標題" />
+        <meta property="og:description" content="分享連結時的標題下方的說明" />
+        <meta property="og:image" content="https://<%=p_server_name %>/action/設定FB縮圖片網址" />
+        <meta name="robots" content="noindex" />
+        <link rel="stylesheet" href="css/base.css" type="text/css" />
+        <link rel="stylesheet" href="css/default.css" type="text/css" />
+        <!-- 網站右側側邊欄的外觀、滑入效果；放在 brand.css 前面，brand.css 才蓋得掉 -->
+        <link rel="stylesheet" href="css/sidebar.css" type="text/css" />
+        <link rel="stylesheet" href="css/brand.css" type="text/css" />
+        <!-- EJ 頁專屬樣式：規則都以 .brand--ej 開頭 -->
+        <link rel="stylesheet" href="css/brand-ej.css" type="text/css" />
+    </head>
+
+    <!-- brand--ej：EJ 頁專屬樣式的開頭（css/brand-ej.css） -->
+    <body class="<%=bodyclass%> brand-body brand--ej">
+        <%=strbanner %>
+        <!-- 電腦版左側透明區（看得到後面的首頁），點了關閉分頁 -->
+        <div class="brand-backdrop js-brand-close"></div>
+
+        <!-- 章節側欄 01–07：固定在畫面上，捲過主視覺後出現，目前章節加 is-active（js/brand.js） -->
+        <nav class="brand-sidebar" aria-label="本頁章節">
+            <ol class="brand-sidebar-list">
+                <li class="brand-sidebar-item">
+                    <a class="brand-sidebar-link is-active" href="#sec01">
+                        <span class="brand-sidebar-num">01</span>
+                        <span class="brand-sidebar-name">產品推薦</span>
+                        <svg class="brand-sidebar-icon icon-anchor" viewBox="0 0 16 18" aria-hidden="true">
+                            <circle cx="8" cy="3" r="2" />
+                            <path d="M8 5v12M4.5 8h7M1.5 11.5c0 3 3 5.5 6.5 5.5s6.5-2.5 6.5-5.5" />
+                        </svg>
+                    </a>
+                </li>
+                <li class="brand-sidebar-item">
+                    <a class="brand-sidebar-link" href="#sec02">
+                        <span class="brand-sidebar-num">02</span>
+                        <span class="brand-sidebar-name">小檔案</span>
+                        <svg class="brand-sidebar-icon icon-anchor" viewBox="0 0 16 18" aria-hidden="true">
+                            <circle cx="8" cy="3" r="2" />
+                            <path d="M8 5v12M4.5 8h7M1.5 11.5c0 3 3 5.5 6.5 5.5s6.5-2.5 6.5-5.5" />
+                        </svg>
+                    </a>
+                </li>
+                <li class="brand-sidebar-item">
+                    <a class="brand-sidebar-link" href="#sec03">
+                        <span class="brand-sidebar-num">03</span>
+                        <span class="brand-sidebar-name">明星設施</span>
+                        <svg class="brand-sidebar-icon icon-anchor" viewBox="0 0 16 18" aria-hidden="true">
+                            <circle cx="8" cy="3" r="2" />
+                            <path d="M8 5v12M4.5 8h7M1.5 11.5c0 3 3 5.5 6.5 5.5s6.5-2.5 6.5-5.5" />
+                        </svg>
+                    </a>
+                </li>
+                <li class="brand-sidebar-item">
+                    <a class="brand-sidebar-link" href="#sec04">
+                        <span class="brand-sidebar-num">04</span>
+                        <span class="brand-sidebar-name">餐廳介紹</span>
+                        <svg class="brand-sidebar-icon icon-anchor" viewBox="0 0 16 18" aria-hidden="true">
+                            <circle cx="8" cy="3" r="2" />
+                            <path d="M8 5v12M4.5 8h7M1.5 11.5c0 3 3 5.5 6.5 5.5s6.5-2.5 6.5-5.5" />
+                        </svg>
+                    </a>
+                </li>
+                <li class="brand-sidebar-item">
+                    <a class="brand-sidebar-link" href="#sec05">
+                        <span class="brand-sidebar-num">05</span>
+                        <span class="brand-sidebar-name">設施和商店</span>
+                        <svg class="brand-sidebar-icon icon-anchor" viewBox="0 0 16 18" aria-hidden="true">
+                            <circle cx="8" cy="3" r="2" />
+                            <path d="M8 5v12M4.5 8h7M1.5 11.5c0 3 3 5.5 6.5 5.5s6.5-2.5 6.5-5.5" />
+                        </svg>
+                    </a>
+                </li>
+                <li class="brand-sidebar-item">
+                    <a class="brand-sidebar-link" href="#sec06">
+                        <span class="brand-sidebar-num">06</span>
+                        <span class="brand-sidebar-name">艙房亮點</span>
+                        <svg class="brand-sidebar-icon icon-anchor" viewBox="0 0 16 18" aria-hidden="true">
+                            <circle cx="8" cy="3" r="2" />
+                            <path d="M8 5v12M4.5 8h7M1.5 11.5c0 3 3 5.5 6.5 5.5s6.5-2.5 6.5-5.5" />
+                        </svg>
+                    </a>
+                </li>
+                <li class="brand-sidebar-item">
+                    <a class="brand-sidebar-link" href="#sec07">
+                        <span class="brand-sidebar-num">07</span>
+                        <span class="brand-sidebar-name">兒童專屬</span>
+                        <svg class="brand-sidebar-icon icon-anchor" viewBox="0 0 16 18" aria-hidden="true">
+                            <circle cx="8" cy="3" r="2" />
+                            <path d="M8 5v12M4.5 8h7M1.5 11.5c0 3 3 5.5 6.5 5.5s6.5-2.5 6.5-5.5" />
+                        </svg>
+                    </a>
+                </li>
+            </ol>
+        </nav>
+
+        <div class="brand">
+            <div class="brand-panel">
+                <!-- ===== 頁首：品牌頁籤、報名講座、關閉 ===== -->
+                <header class="brand-head">
+                    <nav class="brand-tabs" aria-label="遊輪品牌">
+                        <ul class="brand-tab-list">
+                            <!-- 其他品牌頁還沒做，先連 # -->
+                            <li class="brand-tab-item"><a class="brand-tab" href="msc.html">MSC 地中海遊輪</a></li>
+                            <li class="brand-tab-item"><a class="brand-tab" href="rci.html">RCI 皇家加勒比</a></li>
+                            <li class="brand-tab-item"><a class="brand-tab" href="princess.html">公主遊輪</a></li>
+                            <li class="brand-tab-item"><a class="brand-tab" href="#">維京河輪</a></li>
+                            <li class="brand-tab-item"><a class="brand-tab" href="#">維京遊輪</a></li>
+                            <li class="brand-tab-item"><a class="brand-tab" href="#">HX遊輪</a></li>
+                            <li class="brand-tab-item">
+                                <a class="brand-tab is-active" href="ej.html" aria-current="page">EJ 意鉑遊輪</a>
+                                <a class="brand-subnav" href="#sec01"
+                                    >產品推薦<svg class="brand-subnav-icon icon-anchor" viewBox="0 0 16 18" aria-hidden="true">
+                                        <circle cx="8" cy="3" r="2" />
+                                        <path d="M8 5v12M4.5 8h7M1.5 11.5c0 3 3 5.5 6.5 5.5s6.5-2.5 6.5-5.5" /></svg></a>
+                            </li>
+                        </ul>
+                    </nav>
+
+                    <!-- 報名講座只有電腦版；.pc 包在外層，避免蓋掉按鈕自己的 display -->
+                    <div class="pc">
+                        <a class="brand-seminar" href="https://www.bwt.com.tw/action/theme/cruiseslecture/index.asp" target="_blank" rel="noopener">報名<br />遊輪講座</a>
+                    </div>
+
+                    <!-- 手機版往下滑時才出現（js/brand.js 在頁首加 .is-down）；.tablet 包在外層，避免蓋掉 flex -->
+                    <div class="tablet">
+                        <div class="brand-mbtns">
+                            <a class="brand-mbtn brand-mbtn--line" href="#sec01">
+                                產品推薦
+                                <svg class="brand-mbtn-icon icon-anchor" viewBox="0 0 16 18" aria-hidden="true">
+                                    <circle cx="8" cy="3" r="2" />
+                                    <path d="M8 5v12M4.5 8h7M1.5 11.5c0 3 3 5.5 6.5 5.5s6.5-2.5 6.5-5.5" />
+                                </svg>
+                            </a>
+                            <a class="brand-mbtn brand-mbtn--fill" href="https://www.bwt.com.tw/action/theme/cruiseslecture/index.asp" target="_blank" rel="noopener">報名遊輪講座</a>
+                        </div>
+                    </div>
+
+                    <button class="brand-close js-brand-close" type="button" aria-label="關閉品牌介紹"></button>
+                </header>
+
+                <!-- ===== 主視覺 ===== -->
+                <section class="brand-kv">
+                    <picture class="brand-kv-photo">
+                        <source media="(max-width: 768px)" srcset="images/ej/kv-m.webp" />
+                        <img class="brand-kv-photo-img" src="images/ej/kv.webp" alt="" />
+                    </picture>
+                    <picture class="brand-kv-logo">
+                        <img class="brand-kv-logo-img" src="images/ej/logo.svg" width="154" height="125" alt="Explora Journeys 意鉑遊輪" />
+                    </picture>
+                    <p class="brand-kv-lead">以海上隱園的品味，打造當代奢華海上旅居</p>
+                    <!-- 手寫 Explora Journeys（文字轉成的 SVG） -->
+                    <h1 class="brand-kv-title">
+                        <img class="brand-kv-title-img" src="images/ej/title-explora-journeys.svg" width="945" height="255" alt="Explora Journeys" />
+                    </h1>
+                </section>
+                <!-- ===== 01 產品推薦 ===== -->
+                <section class="brand-section brand-products" id="sec01">
+                    <h2 class="brand-heading">產品推薦</h2>
+                    <ol class="product-list">
+                        <li class="product-row">
+                            <!-- 行程連結待提供，先連 # -->
+                            <a class="product-item" href="https://www.bwt.com.tw/destination/5/SAREA00747" target="_blank" rel="noopener">
+                                <span class="product-num">01</span>
+                                <div class="product-name-group">
+                                    <h3 class="product-name">日本</h3>
+                                    <span class="product-en">Japan</span>
+                                </div>
+                                <p class="product-desc">大城與離島秘境，一次揭曉</p>
+                                <span class="product-btn">查看行程</span>
+                            </a>
+                        </li>
+                    </ol>
+                </section>
+                <!-- ===== 02 小檔案 ===== -->
+                <div class="brand-section" id="sec02">
+                    <!-- 海上版的陶朱隱園：整張是圖（文字已轉外框，SVG 480×150），alt 寫出圖上的文字 -->
+                    <div class="ej-hideaway">
+                        <img class="ej-hideaway-img" src="images/ej/hideaway.svg" width="480" height="150" loading="lazy" alt="海上版的陶朱隱園" />
+                    </div>
+                    <section class="features">
+                        <div class="features-inner">
+                            <h2 class="features-title">三大特色</h2>
+                            <!-- 手機版是左右滑動的一排。
+                                 EJ 每欄由上往下：數字 → 上方的字（各欄不同）→ 手寫英文（SVG）→ 大字 → 說明 → 照片。
+                                 用 grid 分成固定的列，三欄的大字、說明、照片才會對齊 -->
+                            <ol class="feature-list">
+                                <li class="feature-item feature-item--1">
+                                    <span class="feature-num">1</span>
+                                    <p class="feature-pre">全套房式</p>
+                                    <img class="feature-script" src="images/ej/script-all-suite.svg" width="163" height="41" loading="lazy" alt="All-suite style" />
+                                    <h3 class="feature-key">海景</h3>
+                                    <p class="feature-caption"><span class="feature-zh">奢華旅居</span></p>
+                                    <img class="feature-img" src="images/ej/feature01.webp" width="429" height="335" loading="lazy" alt="" />
+                                </li>
+                                <li class="feature-item feature-item--2">
+                                    <span class="feature-num">2</span>
+                                    <p class="feature-pre">頂級</p>
+                                    <!-- 手寫英文兩行（Premium / Diversity）各一張 SVG，第二行往右下錯開 -->
+                                    <span class="feature-script ej-script-pair">
+                                        <img class="ej-script-premium" src="images/ej/script-premium.svg" width="100" height="34" loading="lazy" alt="Premium" />
+                                        <img class="ej-script-diversity" src="images/ej/script-diversity.svg" width="116" height="36" loading="lazy" alt="Diversity" />
+                                    </span>
+                                    <h3 class="feature-key">多元</h3>
+                                    <p class="feature-caption"><span class="feature-zh">餐飲藝術</span></p>
+                                    <img class="feature-img" src="images/ej/feature02.webp" width="429" height="335" loading="lazy" alt="" />
+                                </li>
+                                <li class="feature-item feature-item--3">
+                                    <span class="feature-num">3</span>
+                                    <!-- 直排字上方多一段橫排的小字 -->
+                                    <div class="feature-pre ej-feature-pre">
+                                        <p class="ej-feature-ratio"><span class="ej-feature-ratio-num">1:1.5</span><br />服務人員比</p>
+                                        <p class="ej-feature-vertical">精品</p>
+                                    </div>
+                                    <img class="feature-script" src="images/ej/script-boutique.svg" width="204" height="45" loading="lazy" alt="Boutique Vacation" />
+                                    <h3 class="feature-key">度假</h3>
+                                    <p class="feature-caption"><span class="feature-zh">酒店式服務</span></p>
+                                    <img class="feature-img" src="images/ej/feature03.webp" width="429" height="335" loading="lazy" alt="" />
+                                </li>
+                            </ol>
+                        </div>
+                    </section>
+                    <!-- 遊輪氛圍、適合旅客 -->
+                    <div class="profile">
+                        <h3 class="profile-tag profile-tag--mood">遊輪氛圍</h3>
+                        <p class="profile-lead profile-lead--mood">沉浸在低調靜奢的<br />寬敞私宅度假空間。</p>
+                        <!-- 手機版是左右滑動的一排 -->
+                        <div class="profile-photos">
+                            <img class="profile-photo" src="images/ej/profile01.webp" loading="lazy" alt="" />
+                            <img class="profile-photo profile-photo--2" src="images/ej/profile02.webp" loading="lazy" alt="" />
+                        </div>
+                        <p class="profile-en profile-en--mood">Understated Quiet Luxury.<br />Spacious Vacation Space.</p>
+                        <h3 class="profile-tag profile-tag--guest">適合旅客</h3>
+                        <p class="profile-lead profile-lead--guest">極度追求旅遊品味。<br />高資產族群、科技新貴。<br />精品愛好者。</p>
+                        <picture class="profile-glacier">
+                            <img class="profile-glacier-img" src="images/ej/ship.webp" width="2298" height="1378" loading="lazy" alt="" />
+                        </picture>
+                        <!-- 電腦版在照片右上方，手機版在照片下面 -->
+                        <p class="profile-en profile-en--guest">Pursuing a refined travel experience.<br />Luxury goods enthusiast.</p>
+                    </div>
+                </div>
+                <!-- ===== 03 明星設施 ===== -->
+                <section class="brand-section facilities" id="sec03">
+                    <h2 class="brand-heading brand-heading--center">明星設施</h2>
+                    <!-- 電腦版：上排 2 張，下面每排 3 張（米色底，最後一排只有 1 張）；手機版：一排左右滑 -->
+                    <ul class="facility-list">
+                        <li class="facility-item">
+                            <div class="facility-head">
+                                <h3 class="facility-name">玻璃天幕泳池</h3>
+                                <span class="facility-badge"><span class="facility-badge-en">Free</span>免費</span>
+                            </div>
+                            <div class="facility-text">
+                                <p class="facility-desc">配有可伸縮式玻璃屋頂，無論晴雨或寒冷海域都能四季恆溫暢游，夜晚還會變身為池畔電影院與酒廊。</p>
+                            </div>
+                            <img class="facility-photo" src="images/ej/facility01.webp" loading="lazy" alt="" />
+                            <p class="facility-en">The Conservatory</p>
+                        </li>
+                        <li class="facility-item">
+                            <div class="facility-head">
+                                <h3 class="facility-name">成人專享全景泳池</h3>
+                                <span class="facility-badge"><span class="facility-badge-en">Free</span>免費</span>
+                            </div>
+                            <div class="facility-text">
+                                <p class="facility-desc">位於 12 樓船首陽光最充足的制高點，僅限成人進入，提供無邊際海景視野與靜謐池畔酒吧。</p>
+                            </div>
+                            <img class="facility-photo" src="images/ej/facility02.webp" loading="lazy" alt="" />
+                            <p class="facility-en">Helios</p>
+                        </li>
+                        <li class="facility-item">
+                            <div class="facility-head">
+                                <h3 class="facility-name">私人休憩帳篷</h3>
+                                <span class="facility-badge"><span class="facility-badge-en">Free</span>免費</span>
+                            </div>
+                            <div class="facility-text">
+                                <p class="facility-desc">全船戶外甲板配置超過 60 間免費使用的精品級遮陽躺椅帳篷與 5 座室內外按摩池，確保每位旅客都有宛如私人遊艇的空間感。</p>
+                            </div>
+                            <img class="facility-photo" src="images/ej/facility03.webp" loading="lazy" alt="" />
+                            <p class="facility-en">Cabanas</p>
+                        </li>
+                        <li class="facility-item">
+                            <div class="facility-head">
+                                <h3 class="facility-name">海上養護中心</h3>
+                                <span class="facility-badge"><span class="facility-badge-en">Free</span>免費</span>
+                            </div>
+                            <div class="facility-text">
+                                <p class="facility-desc">免費熱療區包含水療按摩池、芬蘭桑拿、鹽晶洞（Salt Cave）、冰瀑與加熱大理石躺椅。<br />※採「部分免費、部分付費」所有的硬體水療熱療設施、健身房與團體運動課程皆為「免費全包」。</p>
+                            </div>
+                            <img class="facility-photo" src="images/ej/facility04.webp" loading="lazy" alt="" />
+                            <p class="facility-en">Salt Cave</p>
+                        </li>
+                        <li class="facility-item">
+                            <!-- 設計稿這張沒有設施名稱，只有「自費」 -->
+                            <div class="facility-head">
+                                <span class="facility-badge facility-badge--paid">自費</span>
+                            </div>
+                            <div class="facility-text">
+                                <p class="facility-desc">獨家引進創新聲波療癒艙（Sava Sound Pod）透過精準調校的聲波頻率與震動帶來深層放鬆與減壓體驗。全船設有 11 間護理室與頂級保養品牌 Sisley合作推出獨家臉部護理。<br />頂級健身器材與皮拉提斯：配備義大利Technogym頂級健身器材，並引進海上專屬核心皮拉提斯私人訓練室。</p>
+                            </div>
+                            <img class="facility-photo" src="images/ej/facility05.webp" loading="lazy" alt="" />
+                            <p class="facility-en">Ocean Wellness</p>
+                        </li>
+                        <li class="facility-item">
+                            <div class="facility-head">
+                                <h3 class="facility-name">270 度全景落地窗</h3>
+                                <span class="facility-badge"><span class="facility-badge-en">Free</span>免費</span>
+                            </div>
+                            <div class="facility-text">
+                                <p class="facility-desc">位於船頭的標誌性觀景酒廊，擁有環繞式的270度巨幅落地玻璃窗與戶外環景露台。白天可在此享用英式下午茶、飽覽航行海景；夜晚則伴隨現場鋼琴與爵士演奏小酌。</p>
+                            </div>
+                            <img class="facility-photo" src="images/ej/facility06.webp" loading="lazy" alt="" />
+                            <p class="facility-en">Explora Lounge</p>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- ===== 04 餐廳介紹 ===== -->
+                <section class="brand-section dining" id="sec04">
+                    <h2 class="brand-heading brand-heading--center">餐廳介紹</h2>
+                    <p class="ej-dining-lead">船上全包式餐飲禮遇（Anthology餐廳除外）</p>
+                    <!-- 電腦版：3 欄；手機版：一次一張的輪播（js/brand.js） -->
+                    <div class="carousel js-carousel">
+                        <div class="tablet">
+                            <p class="carousel-count">
+                                <span class="carousel-current js-carousel-current">1</span>
+                                <span class="carousel-total js-carousel-total"></span>
+                            </p>
+                        </div>
+                        <ul class="dining-list js-carousel-track">
+                            <li class="dining-item">
+                                <p class="dining-en">Sakura</p>
+                                <img class="dining-photo" src="images/ej/dining01.webp" loading="lazy" alt="" />
+                                <h3 class="dining-name">泛亞洲／日式料理</h3>
+                                <p class="dining-desc">充滿日式禪意空間設計，以新鮮食材和職人手藝，提供正宗的日式料理和其他亞洲特色菜餚（刺身、壽司、和牛料理、清酒佐餐）</p>
+                                <p class="dining-price">免費</p>
+                            </li>
+                            <li class="dining-item">
+                                <p class="dining-en">Marble &amp; Co. Grill</p>
+                                <img class="dining-photo" src="images/ej/dining02.webp" loading="lazy" alt="" />
+                                <h3 class="dining-name">歐式頂級牛排館</h3>
+                                <p class="dining-desc">餐廳名稱取自頂級肉品細膩的油花紋理，主打熟成30至45天的頂級牛排、龍蝦湯，備受饕客推崇。</p>
+                                <p class="dining-price">免費</p>
+                            </li>
+                            <li class="dining-item">
+                                <p class="dining-en">Fil Rouge</p>
+                                <img class="dining-photo" src="images/ej/dining03.webp" loading="lazy" alt="" />
+                                <h3 class="dining-name">法式餐廳</h3>
+                                <p class="dining-desc">以精緻法式技法，完美演繹視覺與美食饗宴，提供法式經典料理與甜點，隨停靠港口調整季節風味。</p>
+                                <p class="dining-price">免費</p>
+                            </li>
+                            <li class="dining-item">
+                                <p class="dining-en">Med Yacht Club</p>
+                                <img class="dining-photo" src="images/ej/dining04.webp" loading="lazy" alt="" />
+                                <h3 class="dining-name">地中海沿岸料理</h3>
+                                <p class="dining-desc">供應午餐與晚餐，匯聚義大利、西班牙、希臘與南法沿岸料理，主打現流海鮮、手工義大利麵與適合分食的 Tapas。</p>
+                                <p class="dining-price">免費</p>
+                            </li>
+                            <li class="dining-item">
+                                <p class="dining-en">Emporium Marketplace</p>
+                                <img class="dining-photo" src="images/ej/dining05.webp" loading="lazy" alt="" />
+                                <h3 class="dining-name">環球現做美食市集</h3>
+                                <p class="dining-desc">設有多達 18 個開放式現做料理台，提供壽司、現煮義大利麵、現煎排餐、手工披薩與法式烘焙，打破傳統郵輪自助餐形式。</p>
+                                <p class="dining-price">免費</p>
+                            </li>
+                            <li class="dining-item">
+                                <p class="dining-en">The Conservatory</p>
+                                <img class="dining-photo" src="images/ej/dining06.webp" loading="lazy" alt="" />
+                                <h3 class="dining-name">海灘俱樂部休閒餐廳</h3>
+                                <p class="dining-desc">白天至傍晚供應地中海風味輕食、現做法式可麗餅與手工義式冰淇淋。不用換正式服裝，在泳池畔就能享受高品質餐點。</p>
+                                <p class="dining-price">免費</p>
+                            </li>
+                            <li class="dining-item">
+                                <p class="dining-en">The Chef's Table（Explora III 專屬）</p>
+                                <img class="dining-photo" src="images/ej/dining07.webp" loading="lazy" alt="" />
+                                <h3 class="dining-name">主廚餐桌</h3>
+                                <p class="dining-desc">全新的私密互動餐飲空間。不同於固定菜單，賓客可與主廚團隊一對一溝通喜好與故事，量身打造獨一無二的專屬晚宴，現場包含料理展演與說菜互動，非常適合家庭包場或紀念日慶祝。</p>
+                                <p class="dining-price">免費</p>
+                            </li>
+                            <li class="dining-item">
+                                <p class="dining-en">Anthology</p>
+                                <img class="dining-photo" src="images/ej/dining08.webp" loading="lazy" alt="" />
+                                <h3 class="dining-name">義式頂級主廚晚宴</h3>
+                                <p class="dining-desc">船上最高規格的餐廳，由星級主廚團隊研發菜單，採用最好的當地食材，營造出私密而優雅的用餐氛圍。在 EXPLORA III 上推出全新當代義式頂級品鑑套餐（Tasting Menu）與珍稀葡萄酒配餐。</p>
+                                <p class="dining-note">※額外付費餐飲體驗，不包含於船上全包式餐飲禮遇。</p>
+                                <p class="dining-price dining-price--paid">自費</p>
+                            </li>
+                        </ul>
+                        <!-- 左右箭頭只有手機版；.tablet 包在外層，第一張隱藏左箭頭、最後一張隱藏右箭頭 -->
+                        <div class="tablet">
+                            <button class="carousel-btn carousel-btn--prev js-carousel-prev" type="button" aria-label="上一個"></button>
+                            <button class="carousel-btn carousel-btn--next js-carousel-next" type="button" aria-label="下一個"></button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===== 05 設施和商店 ===== -->
+                <section class="brand-section shops" id="sec05">
+                    <h2 class="brand-heading brand-heading--center">設施和商店</h2>
+                    <!-- 電腦版：2 張並排；手機版：一排左右滑 -->
+                    <ul class="shop-list">
+                        <li class="shop-item">
+                            <div class="shop-text">
+                                <!-- 名稱旁的免費標籤沿用明星設施的 .facility-badge -->
+                                <div class="ej-shop-head">
+                                    <h3 class="shop-name">咖啡廳、酒廊與客房餐飲</h3>
+                                    <span class="facility-badge"><span class="facility-badge-en">Free</span>免費</span>
+                                </div>
+                                <p class="shop-desc">船上還提供升級版的 Crema Café（歐式精品咖啡與甜點）、Explora Lounge（海景下午茶與調酒）以及 24 小時全天候套房內用餐（In-Suite Dining），隨時都能在自己套房內享用現做餐點。</p>
+                            </div>
+                            <img class="shop-photo" src="images/ej/shop01.webp" loading="lazy" alt="" />
+                            <p class="shop-en">Crema Café</p>
+                        </li>
+                        <li class="shop-item">
+                            <div class="shop-text">
+                                <h3 class="shop-name">海上專賣精品店授權進駐</h3>
+                                <p class="shop-desc">• 勞力士（Rolex）Explora Journeys 是全球唯一獲勞力士授權開設海上專賣店的郵輪品牌。全由勞力士受訓人員服務，並採一對一預約制。<br />• 卡地亞（Cartier）提供經典腕錶與珠寶作品。<br />• 蕭邦（Chopard）首度在海上引進家族製錶珠寶品牌蕭邦專賣店。<br />• 自家品牌珠寶概念店 Ocean Atelier（主打 Mandala 系列）及精品選物店 The Journey。</p>
+                            </div>
+                            <img class="shop-photo" src="images/ej/shop02.webp" loading="lazy" alt="" />
+                            <p class="shop-en">Boutique</p>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- ===== 06 艙房亮點 ===== -->
+                <section class="brand-section cabins" id="sec06">
+                    <h2 class="brand-heading brand-heading--center">艙房亮點</h2>
+                    <!-- 電腦版：3 欄（同餐廳介紹）；手機版：一次一張的輪播（js/brand.js）。
+                         共 6 張：前 2 張是特色（照片上壓手寫英文 SVG、一段說明），
+                         後 4 張是艙房型錄（照片右下角黑色英文標籤、條列） -->
+                    <div class="carousel js-carousel">
+                        <div class="tablet">
+                            <p class="carousel-count">
+                                <span class="carousel-current js-carousel-current">1</span>
+                                <span class="carousel-total js-carousel-total"></span>
+                            </p>
+                        </div>
+                        <ul class="cabin-list js-carousel-track">
+                            <li class="cabin-item">
+                                <div class="cabin-photo-box">
+                                    <img class="cabin-photo" src="images/ej/cabin01.webp" loading="lazy" alt="" />
+                                    <img class="cabin-script cabin-script--sea" src="images/ej/title-sea-to-yourself.svg" width="289" height="85" loading="lazy" alt="Sea to Yourself" />
+                                </div>
+                                <h3 class="cabin-name">全寬敞海景套房和附私人露台</h3>
+                                <p class="cabin-desc">基礎房型海景露台套房面積即達 35 平方公尺起跳，配有大面積落地窗、專屬日光躺椅與戶外用餐區。</p>
+                            </li>
+                            <li class="cabin-item">
+                                <div class="cabin-photo-box">
+                                    <img class="cabin-photo" src="images/ej/cabin02.webp" loading="lazy" alt="" />
+                                    <!-- 設計稿就是 Comfor（少了 t），照設計稿 -->
+                                    <img class="cabin-script cabin-script--comfor" src="images/ej/title-refined-comfor.svg" width="278" height="86" loading="lazy" alt="Refined Comfor" />
+                                </div>
+                                <h3 class="cabin-name">極高套房標配規格</h3>
+                                <p class="cabin-desc">包含獨立更衣間、Dyson 吹風機、浴室地暖系統、義式濃縮咖啡機、依喜好客製化補貨的免費迷你吧與雙筒望遠鏡。</p>
+                            </li>
+                            <li class="cabin-item">
+                                <div class="cabin-photo-box">
+                                    <img class="cabin-photo" src="images/ej/cabin03.webp" loading="lazy" alt="" />
+                                    <p class="cabin-label">Ocean Terrace Suite</p>
+                                </div>
+                                <h3 class="cabin-name">海景露臺套房<span class="cabin-size">（約10.6坪含陽台約2.1坪）</span></h3>
+                                <!-- 紅點（cabin-point--key）是該艙房的特色，灰點是基本配備 -->
+                                <ul class="cabin-points">
+                                    <li class="cabin-point">全景落地窗、私人海景露臺，配有躺床及餐桌</li>
+                                    <li class="cabin-point">特製King Size大床，部分房型配置雙床</li>
+                                    <li class="cabin-point">沙發休憩區、步入式衣帽間及梳妝台</li>
+                                    <li class="cabin-point">獨立淋浴間、浴室地板加熱設施</li>
+                                    <li class="cabin-point">Dyson吹風機、專屬品牌沐浴備品及浴袍</li>
+                                    <li class="cabin-point">迎賓香檳、客製化迷你吧、咖啡機及茶具</li>
+                                </ul>
+                                <p class="cabin-note">（實際依所在樓層、艙房配置略有不同）</p>
+                            </li>
+                            <li class="cabin-item">
+                                <div class="cabin-photo-box">
+                                    <img class="cabin-photo" src="images/ej/cabin04.webp" loading="lazy" alt="" />
+                                    <p class="cabin-label">Premier Penthouse</p>
+                                </div>
+                                <h3 class="cabin-name">海中閣私享套房<span class="cabin-size">（14.5坪含陽台約3坪）</span></h3>
+                                <ul class="cabin-points">
+                                    <li class="cabin-point cabin-point--key">全景落地窗、私人海景露臺，配有躺床及餐桌</li>
+                                    <li class="cabin-point cabin-point--key">獨立客廳、海景臥室及四人餐桌</li>
+                                    <li class="cabin-point cabin-point--key">特製King Size大床、步入式衣帽間及梳妝台</li>
+                                    <li class="cabin-point cabin-point--key">寬敞淋浴間、浴室地板加熱，部分房型配有浴缸</li>
+                                    <li class="cabin-point">Dyson吹風機、專屬品牌沐浴備品及浴袍</li>
+                                    <li class="cabin-point">迎賓香檳、客製化迷你吧、咖啡機及健身器材</li>
+                                </ul>
+                                <p class="cabin-note">（實際依所在樓層、艙房配置略有不同）</p>
+                            </li>
+                            <li class="cabin-item">
+                                <div class="cabin-photo-box">
+                                    <img class="cabin-photo" src="images/ej/cabin05.webp" loading="lazy" alt="" />
+                                    <p class="cabin-label">Cove Residence with Whirlpool</p>
+                                </div>
+                                <h3 class="cabin-name">港灣海景別苑<span class="cabin-size">（約21.2坪含陽台約4.2坪）</span></h3>
+                                <ul class="cabin-points">
+                                    <li class="cabin-point cabin-point--key">私人海景露臺、戶外按摩浴池、餐桌及日光躺椅</li>
+                                    <li class="cabin-point cabin-point--key">獨立客廳、海景臥室、四人餐桌及書桌</li>
+                                    <li class="cabin-point cabin-point--key">特製King Size大床、雙人沙發床、步入式衣帽間</li>
+                                    <li class="cabin-point cabin-point--key">寬敞淋浴間、地板加熱、Dyson吹風機及專屬沐浴備品</li>
+                                    <li class="cabin-point cabin-point--key">專屬別苑管家服務，提供行李整理及預約安排</li>
+                                    <li class="cabin-point">迎賓香檳、客製化迷你吧、咖啡機及健身器材</li>
+                                </ul>
+                                <p class="cabin-note">（實際依所在樓層、艙房配置略有不同）</p>
+                            </li>
+                            <li class="cabin-item">
+                                <div class="cabin-photo-box">
+                                    <img class="cabin-photo" src="images/ej/cabin06.webp" loading="lazy" alt="" />
+                                    <p class="cabin-label">Retreat Residence</p>
+                                </div>
+                                <h3 class="cabin-name">養修海景別苑<span class="cabin-size">（約23.3坪含陽台約4.2坪）</span></h3>
+                                <ul class="cabin-points">
+                                    <li class="cabin-point cabin-point--key">船首全景視野、私人海景露臺及戶外按摩浴池</li>
+                                    <li class="cabin-point cabin-point--key">寬敞獨立客廳、海景臥室、四人餐桌及書桌</li>
+                                    <li class="cabin-point cabin-point--key">200×200公分特製大床、步入式衣帽間及梳妝台</li>
+                                    <li class="cabin-point cabin-point--key">豪華大理石浴室、獨立浴缸及淋浴間，另設客用化妝室</li>
+                                    <li class="cabin-point cabin-point--key">Dyson吹風機、專屬沐浴備品、迎賓香檳及客製化迷你吧</li>
+                                    <li class="cabin-point cabin-point--key">專屬別苑管家服務，提供私人套房用餐及預約安排</li>
+                                </ul>
+                                <p class="cabin-note">（實際依所在樓層、艙房配置略有不同）</p>
+                            </li>
+                        </ul>
+                        <!-- 左右箭頭只有手機版；.tablet 包在外層，第一張隱藏左箭頭、最後一張隱藏右箭頭 -->
+                        <div class="tablet">
+                            <button class="carousel-btn carousel-btn--prev js-carousel-prev" type="button" aria-label="上一個"></button>
+                            <button class="carousel-btn carousel-btn--next js-carousel-next" type="button" aria-label="下一個"></button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===== 07 兒童專屬 ===== -->
+                <section class="brand-section kids" id="sec07">
+                    <img class="club-script club-script--kids" src="images/princess/title-kids-tweens-club.svg" width="432" height="90" loading="lazy" alt="Kids Club. Tweens Club." />
+                    <h2 class="brand-heading club-heading">兒童專屬</h2>
+                    <!-- 電腦版：俱樂部文字＋第 1 張照片（左）、第 2 張照片（右，往下錯開）並排；手機版：一排左右滑。
+                         版面同 MSC 頁，只有一個俱樂部，第 2 項只有照片 -->
+                    <ul class="kids-list">
+                        <li class="kids-item kids-item--kids">
+                            <h3 class="club-name">兒童與青少年俱樂部</h3>
+                            <p class="club-desc">針對家庭旅客，規劃兩個獨立分齡空間（3–5 歲幼兒區、6–17 歲兒童與青少年區），配備專業活動指導員與遊戲設施，讓家長能安心享受水療與米其林級晚宴，同時也保有成人專享區域的寧靜。</p>
+                            <img class="kids-photo" src="images/ej/kids01.webp" loading="lazy" alt="" />
+                            <p class="club-en">Nautilus Club</p>
+                        </li>
+                        <li class="kids-item kids-item--tweens">
+                            <img class="kids-photo" src="images/ej/kids02.webp" loading="lazy" alt="" />
+                        </li>
+                    </ul>
+                </section>
+            </div>
+            <!-- /brand-panel -->
+        </div>
+        <!-- /brand -->
+
+        <!--在頁面最後</body>前 需要引用以下這隻JS就才可以生效-->
+        <script src="https://cdn.jsdelivr.net/npm/vue/dist/vue.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/0.21.0/axios.min.js"></script>
+        <script src="/action/public/js/act_grup_multi_new.js"></script>
+
+        <script src="js/brand.js"></script>
+        <!-- 回到頂端按鈕、網站右側側邊欄：捲過主視覺後出現 -->
+        <button class="gotop" type="button" aria-label="回到頂端"></button>
+        <script src="js/sidebar.js"></script>
+    </body>
+</html>

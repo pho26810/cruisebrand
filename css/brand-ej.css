@@ -1,0 +1,672 @@
+@charset "UTF-8";
+
+/* =================================================
+   EJ 意鉑遊輪（Explora Journeys）品牌頁專屬樣式（ej.html）
+   載入順序：base.css → default.css → brand.css → brand-ej.css
+
+   - 7 個品牌頁共用的樣式寫在 brand.css；只有 EJ 頁才需要的寫在這裡。
+   - 每條規則都以 .brand--ej 開頭（ej.html 的 <body> 上的 class），
+     這樣就算不小心被別的頁面載入，也不會影響其他品牌。
+   - 設計稿只有電腦版（Figma 檔 gfZibW8ps4vOqP5WBb3TsL，node 2:1308，寬 1350 = 面板），
+     所以設計稿的 x 就是面板內的 x，不用再減 570。
+     手機版沒有設計稿，照公主頁的手機版排法。
+   - 版面大致同 MSC 頁，但 02 以後各區的內容比公主頁、MSC 頁偏右 8.5。
+   - 主題色：米色底 #e1dad1、棕色字 #956d4b、深藍 #0c2340
+================================================= */
+
+/* ---------- 主視覺 ---------- */
+
+/* 米色底 */
+.brand--ej .brand-kv::before {
+    background: #e1dad1;
+}
+
+/* 照片貼齊面板右邊（公主頁右邊留 22） */
+.brand--ej .brand-kv-photo {
+    right: 0;
+}
+
+/* logo（金色太陽＋Explora Journeys）中心在 x = 675.5 */
+.brand--ej .brand-kv-logo {
+    left: calc(675.5 / 1920 * 100cqw);
+    top: calc(42 / 1920 * 100cqw); /* 267 */
+    width: calc(154 / 1920 * 100cqw);
+}
+
+/* 標語中心在 x = 674.5，字距同 RCI（設計稿 19 個字寬 440） */
+.brand--ej .brand-kv-lead {
+    left: calc(674.5 / 1920 * 100cqw);
+    top: calc(197 / 1920 * 100cqw); /* 字頂 423 */
+    letter-spacing: 0.16em;
+}
+
+/* 手寫 Explora Journeys（文字轉成的 SVG，上方和左邊有留白，
+   所以位置比設計稿的字偏左上：字的左邊 x = 60、字頂 y = 609） */
+.brand--ej .brand-kv-title {
+    left: calc(47.4 / 1920 * 100cqw);
+    top: calc(351.3 / 1920 * 100cqw); /* 576.3 */
+    width: calc(945 / 1920 * 100cqw);
+}
+
+@media (max-width: 768px) {
+    .brand--ej .brand-kv-logo {
+        left: 50%;
+        top: calc(40 / 450 * 100cqw);
+        width: calc(140 / 450 * 100cqw);
+    }
+
+    .brand--ej .brand-kv-lead {
+        left: 50%;
+        top: calc(170 / 450 * 100cqw);
+        font-size: calc(17 / 450 * 100cqw);
+        letter-spacing: 0.1em;
+    }
+
+    .brand--ej .brand-kv-title {
+        left: calc(15 / 450 * 100cqw);
+        top: calc(380 / 450 * 100cqw);
+        width: calc(420 / 450 * 100cqw);
+    }
+}
+
+/* ---------- 02 小檔案：海上版的陶朱隱園 ----------
+   （取代公主頁的「海上假期」）設計稿裡是一張 480 × 150 的圖，放在 x = 444、y = 1404 */
+
+.brand--ej .ej-hideaway {
+    width: calc(480 / 1920 * 100cqw);
+    margin-left: calc(444 / 1920 * 100cqw);
+    padding-top: calc(219 / 1920 * 100cqw); /* 列表底 1185 → 圖頂 1404 */
+}
+
+.brand--ej .ej-hideaway-img {
+    display: block;
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    .brand--ej .ej-hideaway {
+        width: calc(380 / 450 * 100cqw);
+        margin: 0 auto;
+        padding-top: calc(120 / 450 * 100cqw);
+    }
+}
+
+/* ---------- 02 小檔案：三大特色 ----------
+   每欄由上往下：數字 → 上方的字（各欄不同）→ 手寫英文（SVG）→ 大字 → 說明 → 照片。
+   用 grid 把每欄分成固定的 6 列（grid-row 指定放第幾列），三欄的大字、說明、照片才會對齊。 */
+
+/* 米色底、棕色字，右下角圓角同 brand.css */
+.brand--ej .features {
+    margin-top: calc(106.8 / 1920 * 100cqw); /* 圖底 1554 → 米色底頂 1660.8 */
+    padding: calc(64 / 1920 * 100cqw) 0 calc(98 / 1920 * 100cqw); /* 米色底高 744（1660.8 → 2404.8） */
+    background: #e1dad1;
+    color: #956d4b;
+}
+
+/* 三欄各 277 寬，中心在 x = 391、668、945 */
+.brand--ej .features-inner {
+    width: calc(831 / 1920 * 100cqw);
+    margin-left: calc(252.5 / 1920 * 100cqw);
+}
+
+.brand--ej .feature-item {
+    display: grid;
+    /* 6 列的高度：數字 | 上方的字 | 英文 | 大字 | 說明 | 照片 */
+    grid-template-rows:
+        auto
+        calc(94 / 1920 * 100cqw)
+        calc(60 / 1920 * 100cqw)
+        calc(59 / 1920 * 100cqw)
+        auto
+        auto;
+    justify-items: center;
+    align-items: start;
+}
+
+/* 數字：淺棕色 */
+.brand--ej .feature-num {
+    grid-row: 1;
+    margin: calc(19 / 1920 * 100cqw) 0 calc(21 / 1920 * 100cqw);
+    font-size: calc(53 / 1920 * 100cqw);
+    color: #bba48e;
+}
+
+.brand--ej .feature-num::before {
+    background: #bba48e;
+}
+
+/* 上方的直排字 */
+.brand--ej .feature-pre {
+    grid-row: 2;
+    margin-top: 0;
+    font-size: calc(26 / 1920 * 100cqw);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.15em;
+    white-space: nowrap;
+}
+
+/* 第 2 欄「頂級」字比較大、往下一點 */
+.brand--ej .feature-item--2 .feature-pre {
+    margin-top: calc(16 / 1920 * 100cqw);
+    font-size: calc(28 / 1920 * 100cqw);
+}
+
+/* 第 3 欄：上面是橫排兩行小字（1:1.5／服務人員比），下面是直排的「精品」 */
+.brand--ej .ej-feature-pre {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    writing-mode: horizontal-tb;
+}
+
+.brand--ej .ej-feature-ratio {
+    font-size: calc(19.5 / 1920 * 100cqw);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: 0;
+    text-align: center;
+}
+
+.brand--ej .ej-feature-vertical {
+    margin-top: calc(14 / 1920 * 100cqw);
+    writing-mode: vertical-rl;
+    font-size: calc(28 / 1920 * 100cqw);
+}
+
+/* 手寫英文（SVG）：寬度 = SVG 原始寬度，往下壓到大字上 */
+.brand--ej .feature-script {
+    grid-row: 3;
+    display: block;
+    position: relative; /* 疊在大字上面 */
+    z-index: 1;
+    margin-top: calc(29 / 1920 * 100cqw);
+}
+
+/* 各欄手寫英文的位置（使用者在瀏覽器手動調整過，不是設計稿座標）：
+   left：往右移多少（第 1 欄 16.5、第 2 欄 9.7、第 3 欄 25）
+   margin-top：和上方直排字的距離（第 1 欄 20.2、第 2 欄 −8.5、第 3 欄 18.8），英文底部疊在大字上
+   第 2 欄的寬度和 margin-top 寫在下面的 .ej-script-pair（第 2 欄的 .feature-script 是外層的 span） */
+.brand--ej .feature-item--1 .feature-script {
+    left: calc(16.5 / 1920 * 100cqw);
+    width: calc(163 / 1920 * 100cqw);
+    margin-top: calc(20.2 / 1920 * 100cqw);
+}
+
+.brand--ej .feature-item--2 .feature-script {
+    left: calc(9.7 / 1920 * 100cqw);
+}
+
+.brand--ej .feature-item--3 .feature-script {
+    left: calc(25 / 1920 * 100cqw);
+    width: calc(204 / 1920 * 100cqw);
+    margin-top: calc(18.8 / 1920 * 100cqw);
+}
+
+/* 第 2 欄兩行英文：Premium（寬 100）、Diversity（寬 116，往右 37、往上疊 12） */
+.brand--ej .ej-script-pair {
+    width: calc(154 / 1920 * 100cqw);
+    margin-top: calc(-8.5 / 1920 * 100cqw);
+}
+
+.brand--ej .ej-script-premium {
+    display: block;
+    width: calc(100 / 1920 * 100cqw);
+}
+
+.brand--ej .ej-script-diversity {
+    display: block;
+    width: calc(116 / 1920 * 100cqw);
+    margin: calc(-12.2 / 1920 * 100cqw) 0 0 calc(37 / 1920 * 100cqw);
+}
+
+/* 大字：橫排、不要白色光暈（寫在 media query 外，手機版也一樣） */
+.brand--ej .feature-key {
+    grid-row: 4;
+    margin-top: 0;
+    letter-spacing: 0.03em;
+    text-shadow: none;
+}
+
+.brand--ej .feature-caption {
+    grid-row: 5;
+    margin-top: 0;
+}
+
+.brand--ej .feature-zh {
+    letter-spacing: 0.02em;
+}
+
+/* 照片是膠囊形（設計稿的遮罩，寬 214、高 167） */
+.brand--ej .feature-img {
+    grid-row: 6;
+    margin-top: calc(33 / 1920 * 100cqw);
+    border-radius: 999px;
+}
+
+@media (max-width: 768px) {
+    /* 寬度和左邊距改回 brand.css 的手機版（滿版），不然滑動區只有電腦版那麼窄 */
+    .brand--ej .features-inner {
+        width: auto;
+        margin-left: 0;
+    }
+
+    .brand--ej .features {
+        margin-top: calc(52 / 450 * 100cqw);
+        padding: calc(69 / 450 * 100cqw) 0 calc(61 / 450 * 100cqw);
+    }
+
+    /* 手機的字是電腦版的 0.875 倍（同公主頁） */
+    .brand--ej .feature-item {
+        grid-template-rows:
+            auto
+            calc(82 / 450 * 100cqw)
+            calc(52.5 / 450 * 100cqw)
+            calc(52 / 450 * 100cqw)
+            auto
+            auto;
+    }
+
+    .brand--ej .feature-num {
+        margin: 0 0 calc(12 / 450 * 100cqw);
+        font-size: calc(46 / 450 * 100cqw);
+    }
+
+    .brand--ej .feature-pre {
+        font-size: calc(23 / 450 * 100cqw);
+    }
+
+    .brand--ej .feature-item--2 .feature-pre {
+        margin-top: calc(14 / 450 * 100cqw);
+        font-size: calc(24.5 / 450 * 100cqw);
+    }
+
+    .brand--ej .ej-feature-ratio {
+        font-size: calc(17 / 450 * 100cqw);
+    }
+
+    .brand--ej .ej-feature-vertical {
+        margin-top: calc(12 / 450 * 100cqw);
+        font-size: calc(24.5 / 450 * 100cqw);
+    }
+
+    .brand--ej .feature-script {
+        margin-top: calc(25 / 450 * 100cqw);
+    }
+
+    /* 各欄手寫英文的位置（使用者在瀏覽器手動調整過）：
+       寬度 = 電腦版 × 0.875；margin-top 第 1 欄 17.7、第 2 欄 −7.4、第 3 欄 16.5
+       left：第 1 欄 10.66、第 2 欄 12.82、第 3 欄 21.09 */
+    .brand--ej .feature-item--1 .feature-script {
+        width: calc(142.6 / 450 * 100cqw);
+        left: calc(10.66 / 450 * 100cqw);
+        margin-top: calc(17.7 / 450 * 100cqw);
+    }
+
+    .brand--ej .feature-item--2 .feature-script {
+        left: calc(12.82 / 450 * 100cqw);
+    }
+
+    .brand--ej .feature-item--3 .feature-script {
+        width: calc(178.5 / 450 * 100cqw);
+        left: calc(21.09 / 450 * 100cqw);
+        margin-top: calc(16.5 / 450 * 100cqw);
+    }
+
+    .brand--ej .ej-script-pair {
+        width: calc(134.8 / 450 * 100cqw);
+        margin-top: calc(-7.4 / 450 * 100cqw);
+    }
+
+    .brand--ej .ej-script-premium {
+        width: calc(87.5 / 450 * 100cqw);
+    }
+
+    .brand--ej .ej-script-diversity {
+        width: calc(101.5 / 450 * 100cqw);
+        margin: calc(-10.7 / 450 * 100cqw) 0 0 calc(32.4 / 450 * 100cqw);
+    }
+
+    .brand--ej .feature-img {
+        margin-top: calc(24 / 450 * 100cqw);
+    }
+}
+
+/* ---------- 02 小檔案：遊輪氛圍、適合旅客 ----------
+   位置同 RCI 頁（.profile 裡面全部 position: absolute，top = 設計稿 y − 2404.8），
+   整塊往右 8.5。EJ 的三大特色底在 y = 2404.8，大船照片底 4346 */
+
+.brand--ej .profile {
+    left: calc(8.5 / 1920 * 100cqw);
+    aspect-ratio: 1350 / 1941;
+}
+
+/* 膠囊是深藍底、白字、沒有外框 */
+.brand--ej .profile-tag {
+    border: 0;
+    background: #0c2340;
+    color: #fff;
+}
+
+.brand--ej .profile-tag--mood {
+    top: calc(147 / 1920 * 100cqw); /* 2551.5 */
+}
+
+.brand--ej .profile-tag--guest {
+    top: calc(989 / 1920 * 100cqw); /* 3393.9 */
+}
+
+/* 字距同 RCI */
+.brand--ej .profile-lead {
+    letter-spacing: 0.03em;
+}
+
+.brand--ej .profile-lead--mood {
+    top: calc(222 / 1920 * 100cqw); /* 字頂 2637.4 */
+}
+
+.brand--ej .profile-lead--guest {
+    top: calc(1059 / 1920 * 100cqw); /* 字頂 3477.4 */
+}
+
+.brand--ej .profile-photos {
+    top: calc(356 / 1920 * 100cqw); /* 2760.8 */
+}
+
+.brand--ej .profile-en--mood {
+    top: calc(441 / 1920 * 100cqw); /* 字頂 2849.7 */
+}
+
+/* 英文在大船照片右上方，x = 1012（整塊已往右 8.5） */
+.brand--ej .profile-en--guest {
+    left: calc(1003.5 / 1920 * 100cqw);
+    top: calc(1184 / 1920 * 100cqw); /* 字頂 3592.7 */
+}
+
+/* 大船照片：x = 114、寬 1149 */
+.brand--ej .profile-glacier {
+    top: calc(1252 / 1920 * 100cqw); /* 3657 */
+}
+
+@media (max-width: 768px) {
+    .brand--ej .profile {
+        left: 0;
+        aspect-ratio: auto;
+    }
+}
+
+/* ---------- 03 明星設施 ----------
+   排法同 MSC 頁再往右 8.5：上排 2 張（x = 209、724），下面每排 3 張（x = 56、479、902），
+   共 6 張（最後一排只有 1 張）。底色是米色、字是深色。 */
+
+/* 大船照片底 4346 → 標題 4528 */
+.brand--ej .facilities {
+    padding: calc(182 / 1920 * 100cqw) 0 calc(59 / 1920 * 100cqw); /* 米色底到 y = 7160.8 */
+}
+
+/* 米色底從 y = 4913.8 開始（標題下方 386），左上角大圓角同 brand.css */
+.brand--ej .facilities::before {
+    top: calc(568 / 1920 * 100cqw);
+    background: #e1dad1;
+}
+
+.brand--ej .facility-list {
+    row-gap: calc(77 / 1920 * 100cqw);
+    padding-left: calc(56 / 1920 * 100cqw);
+}
+
+/* 下排在米色底上，字不用改成白色 */
+.brand--ej .facility-item:nth-child(n + 3) {
+    color: inherit;
+}
+
+/* 自費標籤：米色底上是深色字和框線（brand.css 是白色，給深藍底用） */
+.brand--ej .facility-badge--paid {
+    color: #222;
+}
+
+/* 第 6 張（第 3 排第 1 張）左上圓角（第 1、2、3、5 張 brand.css 已設定） */
+.brand--ej .facility-item:nth-child(6) .facility-photo {
+    border-top-left-radius: calc(50 / 1920 * 100cqw);
+}
+
+.brand--ej .facility-text {
+    padding-bottom: calc(30 / 1920 * 100cqw);
+}
+
+.brand--ej .facility-item:nth-child(-n + 2) .facility-text {
+    padding-bottom: calc(22 / 1920 * 100cqw);
+}
+
+/* 說明比公主頁窄一點 */
+.brand--ej .facility-desc {
+    max-width: calc(376 / 1920 * 100cqw);
+}
+
+/* 英文都只有一行，不用保留兩行高度；米色底上的英文是淺棕色 */
+.brand--ej .facility-en {
+    min-height: 0;
+    color: #baa799;
+}
+
+@media (max-width: 768px) {
+    /* 手機版：整區米色底（上面電腦版的數字手機版不用） */
+    .brand--ej .facilities {
+        padding: calc(70 / 450 * 100cqw) 0 calc(55 / 450 * 100cqw);
+        background: #e1dad1;
+    }
+
+    /* 左右留白改回 brand.css 的手機版 */
+    .brand--ej .facility-list {
+        padding-left: calc(29 / 450 * 100cqw);
+    }
+
+    .brand--ej .facility-text,
+    .brand--ej .facility-item:nth-child(-n + 2) .facility-text {
+        padding-bottom: calc(30 / 450 * 100cqw);
+    }
+
+    .brand--ej .facility-desc {
+        max-width: calc(224 / 450 * 100cqw);
+    }
+
+    /* 手機版只有第一張和最後一張有圓角（brand.css 已設定）。
+       上面第 6 張的規則優先順序比較高，手機版改回：最後一張右下圓角 */
+    .brand--ej .facility-item:nth-child(6) .facility-photo {
+        border-radius: 0 0 calc(35 / 450 * 100cqw) 0;
+    }
+}
+
+/* ---------- 04 餐廳介紹 ----------
+   版面同公主頁再往右 8.5（3 欄，x = 99、494、890），共 8 間（3 + 3 + 2）。
+   標題下面多一行說明。 */
+
+/* 米色底底部 7160.8 → 標題 7374.7 */
+.brand--ej .dining {
+    padding-top: calc(214 / 1920 * 100cqw);
+}
+
+/* 標題下的說明：置中，字頂 7425.8 */
+.brand--ej .ej-dining-lead {
+    margin-top: calc(19 / 1920 * 100cqw);
+    padding-right: calc(42 / 1920 * 100cqw); /* 同 .brand-heading--center，和標題同一條中心線 */
+    font-family: var(--font-family3);
+    font-size: max(12px, calc(14 / 1920 * 100cqw));
+    line-height: 1.2;
+    text-align: center;
+    color: #000;
+}
+
+.brand--ej .dining-list {
+    margin-top: calc(59 / 1920 * 100cqw);
+    padding-left: calc(99 / 1920 * 100cqw);
+}
+
+@media (max-width: 768px) {
+    /* 上方距離改回 brand.css 的手機版 */
+    .brand--ej .dining {
+        padding-top: calc(92 / 450 * 100cqw);
+    }
+
+    .brand--ej .ej-dining-lead {
+        margin-top: calc(14 / 450 * 100cqw);
+        padding: 0 calc(25 / 450 * 100cqw);
+        font-size: calc(14 / 450 * 100cqw);
+    }
+
+    /* 左右留白改回 brand.css 的手機版 */
+    .brand--ej .dining-list {
+        margin-top: calc(8 / 450 * 100cqw);
+        padding-left: calc(54.2 / 450 * 100cqw);
+    }
+}
+
+/* ---------- 05 設施和商店 ----------
+   版面同公主頁再往右 8.5（2 張並排，x = 232、742，每張各有文字），
+   第 1 張的名稱旁有免費標籤（沿用明星設施的 .facility-badge） */
+
+/* 最後一間餐廳的底線 → 標題 9553.7，比公主頁多 21（瀏覽器實測調整） */
+.brand--ej .shops {
+    padding-top: calc(186 / 1920 * 100cqw);
+}
+
+.brand--ej .shop-list {
+    gap: calc(101 / 1920 * 100cqw);
+    padding-left: calc(232 / 1920 * 100cqw);
+}
+
+/* 名稱＋標籤排一列。標籤比名稱高，設計稿裡往上凸出 29.5，
+   用負的 margin 讓它不撐高這一列，名稱和說明的高度才會和右邊第 2 間一樣 */
+.brand--ej .ej-shop-head {
+    display: flex;
+    align-items: flex-start;
+    gap: calc(4 / 1920 * 100cqw);
+}
+
+.brand--ej .ej-shop-head .facility-badge {
+    margin: calc(-29.5 / 1920 * 100cqw) 0 calc(-7 / 1920 * 100cqw);
+}
+
+@media (max-width: 768px) {
+    /* 上方距離、間距、左右留白改回 brand.css 的手機版 */
+    .brand--ej .shops {
+        padding-top: calc(98 / 450 * 100cqw);
+    }
+
+    .brand--ej .shop-list {
+        gap: calc(47 / 450 * 100cqw);
+        padding-left: calc(66.5 / 450 * 100cqw);
+    }
+
+    /* 手機版是左右滑的清單（overflow-x: auto），往上凸出的標籤會被切掉，
+       所以改回 brand.css 的寫法：標籤底邊對齊名稱底邊 */
+    .brand--ej .ej-shop-head {
+        align-items: flex-end;
+        gap: calc(8 / 450 * 100cqw);
+    }
+
+    .brand--ej .ej-shop-head .facility-badge {
+        margin: 0 0 calc(-10 / 450 * 100cqw);
+    }
+}
+
+/* ---------- 06 艙房亮點 ----------
+   版面同公主頁再往右 8.5（3 欄，x = 99、494、890），共 6 張（2 排）：前 2 張是特色
+   （照片上壓手寫英文 SVG、一段說明），後 4 張是艙房型錄（黑色英文標籤、條列，樣式沿用 brand.css）。
+   照片圓角同 brand.css（左欄左上、右欄右下） */
+
+/* 設施和商店的英文 → 標題 10738.6，比公主頁多 25.5（瀏覽器實測調整） */
+.brand--ej .cabins {
+    padding-top: calc(239.5 / 1920 * 100cqw);
+}
+
+/* 每排之間的距離（註記底 → 下一排照片）比公主頁近 */
+.brand--ej .cabin-list {
+    row-gap: calc(54 / 1920 * 100cqw);
+    padding-left: calc(99 / 1920 * 100cqw);
+}
+
+/* 手寫英文：位置是設計稿上相對照片左上角的距離，寬度 = SVG 原始寬度 */
+.brand--ej .cabin-script--sea {
+    left: calc(76 / 1920 * 100cqw);
+    top: calc(231 / 1920 * 100cqw);
+    width: calc(289 / 1920 * 100cqw);
+}
+
+.brand--ej .cabin-script--comfor {
+    left: calc(91 / 1920 * 100cqw);
+    top: calc(231 / 1920 * 100cqw);
+    width: calc(278 / 1920 * 100cqw);
+}
+
+@media (max-width: 768px) {
+    /* 上方距離、左右留白改回 brand.css 的手機版 */
+    .brand--ej .cabins {
+        padding-top: calc(151 / 450 * 100cqw);
+    }
+
+    .brand--ej .cabin-list {
+        padding-left: calc(53.8 / 450 * 100cqw);
+    }
+
+    /* 手機版沒有設計稿：照片寬 331（電腦版 379.5），手寫英文的位置、大小都照比例縮小（× 0.872） */
+    .brand--ej .cabin-script--sea {
+        left: calc(66 / 450 * 100cqw);
+        top: calc(201 / 450 * 100cqw);
+        width: calc(252 / 450 * 100cqw);
+    }
+
+    .brand--ej .cabin-script--comfor {
+        left: calc(79 / 450 * 100cqw);
+        top: calc(201 / 450 * 100cqw);
+        width: calc(242 / 450 * 100cqw);
+    }
+}
+
+/* ---------- 07 兒童專屬 ----------
+   排法同 MSC 頁再往右 8.5（第 1 張 x = 412、第 2 張 x = 853，往下錯開），
+   只有一個俱樂部：文字在第 1 張照片上方，第 2 張只有照片。這是 EJ 最後一區，下方要留白。 */
+
+/* 內容 x = 114（公主頁 105.5）；下方留白：第 2 張照片底 → 頁面底（設計稿 125） */
+.brand--ej .kids {
+    padding: calc(161 / 1920 * 100cqw) 0 calc(128 / 1920 * 100cqw) calc(114 / 1920 * 100cqw);
+}
+
+/* 沒有公主頁的說明，清單往上：標題 → 俱樂部名稱同設計稿 */
+.brand--ej .kids-list {
+    margin-top: calc(50 / 1920 * 100cqw);
+}
+
+/* 說明 → 第 1 張照片 */
+.brand--ej .kids-item--kids .kids-photo {
+    margin-top: calc(16 / 1920 * 100cqw);
+}
+
+/* 第 2 張只有照片：從俱樂部名稱頂端往下 305（設計稿 12953） */
+.brand--ej .kids-item--tweens {
+    margin-top: calc(305 / 1920 * 100cqw);
+}
+
+.brand--ej .kids-item--tweens .kids-photo {
+    margin-top: 0;
+}
+
+@media (max-width: 768px) {
+    /* 上方距離、清單位置改回 brand.css 的手機版；下方留白同公主頁最後一區（同 MSC） */
+    .brand--ej .kids {
+        padding: calc(147.8 / 450 * 100cqw) 0 calc(126.9 / 450 * 100cqw);
+    }
+
+    .brand--ej .kids-list {
+        margin-top: calc(67.3 / 450 * 100cqw);
+    }
+
+    .brand--ej .kids-item--kids .kids-photo {
+        margin-top: calc(32.2 / 450 * 100cqw);
+    }
+
+    /* 手機版一排左右滑：第 2 張往下推到和第 1 張照片同高 */
+    .brand--ej .kids-item--tweens {
+        margin-top: calc(137 / 450 * 100cqw);
+    }
+}
