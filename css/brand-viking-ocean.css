@@ -263,6 +263,15 @@
     padding-right: 0;
 }
 
+/* ---------- 章節側欄 ----------
+   「一價全包服務」有 6 個字，比其他名稱長，白色膠囊要往左加寬才包得住（設計稿寬 197，其他 168）。
+   只改電腦版：手機版的膠囊寬度本來就由文字撐開。側欄在 .brand 外面，所以用 vw */
+@media (min-width: 769px) {
+    .brand--viking-ocean .brand-sidebar-item:nth-child(3) .brand-sidebar-link.is-active::before {
+        left: calc(-150 / 1920 * 100vw);
+    }
+}
+
 /* ---------- 03 一價全包服務 ----------
    只有這頁有：6 個線條圖示＋文字，電腦版 3 欄 2 列，手機版 2 欄 3 列 */
 
