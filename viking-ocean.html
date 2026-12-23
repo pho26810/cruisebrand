@@ -1,0 +1,523 @@
+﻿<!doctype html>
+<!-- brand-html：讓整頁背景透明，看得到 iframe 後面的首頁（css/brand.css） -->
+<html class="brand-html" lang="zh-Hant">
+    <head>
+        <meta charset="utf-8" />
+        <!-- 品牌分頁：由首頁用 iframe 從右側滑入（js/brand-layer.js），不放 footer / 團號程式 -->
+        <!-- ↓↓↓ 引用header(header_app為活動頁專用) ↓↓↓ -->
+        <!--#include virtual="/action/public/header_sidebar.asp" -->
+        <%=strlink%>
+        <title>維京遊輪｜全球遊輪品牌專頁｜百威旅遊</title>
+        <!-- 第一次畫面前決定面板的起始位置（css/brand.css 開關動畫），js/brand.js 載得再慢也不會先畫在錯的位置：
+             - 從首頁打開：.brand-anim，面板藏在右邊外面，等 brand.js 加 .is-open 滑進來
+             - 從品牌頁籤切換過來（brand.js 點頁籤時記下 brand-switch）：.brand-anim + .is-open，直接在原位、不滑入；關閉時照樣滑出 -->
+        <script>
+            (function () {
+                var cls = ["brand-anim"];
+                try {
+                    var t = Number(sessionStorage.getItem("brand-switch"));
+                    sessionStorage.removeItem("brand-switch");
+                    // 10 秒內點的才算，避免換頁失敗時標記留著，下次從首頁打開也不滑入
+                    if (t && Date.now() - t < 10000) cls.push("is-open");
+                } catch (e) {} // 無痕模式等情況讀不到 sessionStorage：照常滑入
+                document.documentElement.classList.add.apply(document.documentElement.classList, cls);
+            })();
+        </script>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="keywords" runat="server" content="這裡設定關鍵字1,關鍵字2,可多組" />
+        <meta name="description" content="這裡填入網頁主旨說明，會顯示在搜尋結果頁">
+        <meta property="og:url" content="https://<%=p_server_name %>/action/設定您的專頁網址" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="分享連結時的標題" />
+        <meta property="og:description" content="分享連結時的標題下方的說明" />
+        <meta property="og:image" content="https://<%=p_server_name %>/action/設定FB縮圖片網址" />
+        <meta name="robots" content="noindex" />
+        <link rel="stylesheet" href="css/base.css" type="text/css" />
+        <link rel="stylesheet" href="css/default.css" type="text/css" />
+        <!-- 網站右側側邊欄的外觀、滑入效果；放在 brand.css 前面，brand.css 才蓋得掉 -->
+        <link rel="stylesheet" href="css/sidebar.css" type="text/css" />
+        <link rel="stylesheet" href="css/brand.css" type="text/css" />
+        <!-- 維京遊輪頁專屬樣式：規則都以 .brand--viking-ocean 開頭 -->
+        <link rel="stylesheet" href="css/brand-viking-ocean.css" type="text/css" />
+    </head>
+
+    <!-- brand--viking-ocean：維京遊輪頁專屬樣式的開頭（css/brand-viking-ocean.css） -->
+    <body class="<%=bodyclass%> brand-body brand--viking-ocean">
+        <%=strbanner %>
+        <!-- 電腦版左側透明區（看得到後面的首頁），點了關閉分頁 -->
+        <div class="brand-backdrop js-brand-close"></div>
+
+        <!-- 章節側欄 01–07：固定在畫面上，捲過主視覺後出現，目前章節加 is-active（js/brand.js） -->
+        <nav class="brand-sidebar" aria-label="本頁章節">
+            <ol class="brand-sidebar-list">
+                <li class="brand-sidebar-item">
+                    <a class="brand-sidebar-link is-active" href="#sec01">
+                        <span class="brand-sidebar-num">01</span>
+                        <span class="brand-sidebar-name">產品推薦</span>
+                        <svg class="brand-sidebar-icon icon-anchor" viewBox="0 0 16 18" aria-hidden="true">
+                            <circle cx="8" cy="3" r="2" />
+                            <path d="M8 5v12M4.5 8h7M1.5 11.5c0 3 3 5.5 6.5 5.5s6.5-2.5 6.5-5.5" />
+                        </svg>
+                    </a>
+                </li>
+                <li class="brand-sidebar-item">
+                    <a class="brand-sidebar-link" href="#sec02">
+                        <span class="brand-sidebar-num">02</span>
+                        <span class="brand-sidebar-name">小檔案</span>
+                        <svg class="brand-sidebar-icon icon-anchor" viewBox="0 0 16 18" aria-hidden="true">
+                            <circle cx="8" cy="3" r="2" />
+                            <path d="M8 5v12M4.5 8h7M1.5 11.5c0 3 3 5.5 6.5 5.5s6.5-2.5 6.5-5.5" />
+                        </svg>
+                    </a>
+                </li>
+                <li class="brand-sidebar-item">
+                    <a class="brand-sidebar-link" href="#sec03">
+                        <span class="brand-sidebar-num">03</span>
+                        <span class="brand-sidebar-name">一價全包服務</span>
+                        <svg class="brand-sidebar-icon icon-anchor" viewBox="0 0 16 18" aria-hidden="true">
+                            <circle cx="8" cy="3" r="2" />
+                            <path d="M8 5v12M4.5 8h7M1.5 11.5c0 3 3 5.5 6.5 5.5s6.5-2.5 6.5-5.5" />
+                        </svg>
+                    </a>
+                </li>
+                <li class="brand-sidebar-item">
+                    <a class="brand-sidebar-link" href="#sec04">
+                        <span class="brand-sidebar-num">04</span>
+                        <span class="brand-sidebar-name">明星設施</span>
+                        <svg class="brand-sidebar-icon icon-anchor" viewBox="0 0 16 18" aria-hidden="true">
+                            <circle cx="8" cy="3" r="2" />
+                            <path d="M8 5v12M4.5 8h7M1.5 11.5c0 3 3 5.5 6.5 5.5s6.5-2.5 6.5-5.5" />
+                        </svg>
+                    </a>
+                </li>
+                <li class="brand-sidebar-item">
+                    <a class="brand-sidebar-link" href="#sec05">
+                        <span class="brand-sidebar-num">05</span>
+                        <span class="brand-sidebar-name">餐廳介紹</span>
+                        <svg class="brand-sidebar-icon icon-anchor" viewBox="0 0 16 18" aria-hidden="true">
+                            <circle cx="8" cy="3" r="2" />
+                            <path d="M8 5v12M4.5 8h7M1.5 11.5c0 3 3 5.5 6.5 5.5s6.5-2.5 6.5-5.5" />
+                        </svg>
+                    </a>
+                </li>
+                <li class="brand-sidebar-item">
+                    <a class="brand-sidebar-link" href="#sec06">
+                        <span class="brand-sidebar-num">06</span>
+                        <span class="brand-sidebar-name">特別推薦</span>
+                        <svg class="brand-sidebar-icon icon-anchor" viewBox="0 0 16 18" aria-hidden="true">
+                            <circle cx="8" cy="3" r="2" />
+                            <path d="M8 5v12M4.5 8h7M1.5 11.5c0 3 3 5.5 6.5 5.5s6.5-2.5 6.5-5.5" />
+                        </svg>
+                    </a>
+                </li>
+                <li class="brand-sidebar-item">
+                    <a class="brand-sidebar-link" href="#sec07">
+                        <span class="brand-sidebar-num">07</span>
+                        <span class="brand-sidebar-name">艙房亮點</span>
+                        <svg class="brand-sidebar-icon icon-anchor" viewBox="0 0 16 18" aria-hidden="true">
+                            <circle cx="8" cy="3" r="2" />
+                            <path d="M8 5v12M4.5 8h7M1.5 11.5c0 3 3 5.5 6.5 5.5s6.5-2.5 6.5-5.5" />
+                        </svg>
+                    </a>
+                </li>
+            </ol>
+        </nav>
+
+        <div class="brand">
+            <div class="brand-panel">
+                <!-- ===== 頁首：品牌頁籤、報名講座、關閉 ===== -->
+                <header class="brand-head">
+                    <nav class="brand-tabs" aria-label="遊輪品牌">
+                        <ul class="brand-tab-list">
+                            <!-- 其他品牌頁還沒做，先連 # -->
+                            <li class="brand-tab-item"><a class="brand-tab" href="msc.html">MSC 地中海遊輪</a></li>
+                            <li class="brand-tab-item"><a class="brand-tab" href="rci.html">RCI 皇家加勒比</a></li>
+                            <li class="brand-tab-item"><a class="brand-tab" href="princess.html">公主遊輪</a></li>
+                            <li class="brand-tab-item"><a class="brand-tab" href="#">維京河輪</a></li>
+                            <li class="brand-tab-item">
+                                <a class="brand-tab is-active" href="viking-ocean.html" aria-current="page">維京遊輪</a>
+                                <a class="brand-subnav" href="#sec01"
+                                    >產品推薦<svg class="brand-subnav-icon icon-anchor" viewBox="0 0 16 18" aria-hidden="true">
+                                        <circle cx="8" cy="3" r="2" />
+                                        <path d="M8 5v12M4.5 8h7M1.5 11.5c0 3 3 5.5 6.5 5.5s6.5-2.5 6.5-5.5" /></svg></a>
+                            </li>
+                            <li class="brand-tab-item"><a class="brand-tab" href="#">HX遊輪</a></li>
+                            <li class="brand-tab-item"><a class="brand-tab" href="ej.html">EJ 意鉑遊輪</a></li>
+                        </ul>
+                    </nav>
+
+                    <!-- 報名講座只有電腦版；.pc 包在外層，避免蓋掉按鈕自己的 display -->
+                    <div class="pc">
+                        <a class="brand-seminar" href="https://www.bwt.com.tw/action/theme/cruiseslecture/index.asp" target="_blank" rel="noopener">報名<br />遊輪講座</a>
+                    </div>
+
+                    <!-- 手機版往下滑時才出現（js/brand.js 在頁首加 .is-down）；.tablet 包在外層，避免蓋掉 flex -->
+                    <div class="tablet">
+                        <div class="brand-mbtns">
+                            <a class="brand-mbtn brand-mbtn--line" href="#sec01">
+                                產品推薦
+                                <svg class="brand-mbtn-icon icon-anchor" viewBox="0 0 16 18" aria-hidden="true">
+                                    <circle cx="8" cy="3" r="2" />
+                                    <path d="M8 5v12M4.5 8h7M1.5 11.5c0 3 3 5.5 6.5 5.5s6.5-2.5 6.5-5.5" />
+                                </svg>
+                            </a>
+                            <a class="brand-mbtn brand-mbtn--fill" href="https://www.bwt.com.tw/action/theme/cruiseslecture/index.asp" target="_blank" rel="noopener">報名遊輪講座</a>
+                        </div>
+                    </div>
+
+                    <button class="brand-close js-brand-close" type="button" aria-label="關閉品牌介紹"></button>
+                </header>
+
+                <!-- ===== 主視覺 ===== -->
+                <section class="brand-kv">
+                    <picture class="brand-kv-photo">
+                        <source media="(max-width: 768px)" srcset="images/viking-ocean/kv-m.webp" />
+                        <img class="brand-kv-photo-img" src="images/viking-ocean/kv.webp" alt="" />
+                    </picture>
+                    <picture class="brand-kv-logo">
+                        <img class="brand-kv-logo-img" src="images/viking-ocean/logo.svg" width="182" height="99" alt="Viking 維京遊輪" />
+                    </picture>
+                    <p class="brand-kv-lead">北歐設計美學，無喧鬧的高品味旅行風範</p>
+                    <!-- 手寫 Viking Ocean Cruises（文字轉成的 SVG） -->
+                    <h1 class="brand-kv-title">
+                        <img class="brand-kv-title-img" src="images/viking-ocean/title-viking-ocean.svg" width="997" height="257" alt="Viking Ocean Cruises" />
+                    </h1>
+                </section>
+                <!-- ===== 01 產品推薦 ===== -->
+                <section class="brand-section brand-products" id="sec01">
+                    <h2 class="brand-heading">產品推薦</h2>
+                    <ol class="product-list">
+                        <li class="product-row">
+                            <a class="product-item" href="https://www.bwt.com.tw/destination/5/SAREA00624/OAREA01538?groupShowType=horizontal" target="_blank" rel="noopener">
+                                <span class="product-num">01</span>
+                                <div class="product-name-group">
+                                    <h3 class="product-name">北歐</h3>
+                                    <span class="product-en">Northern Europe</span>
+                                </div>
+                                <p class="product-desc">冰與火．地質奇觀日不落夢幻風情</p>
+                                <span class="product-btn">查看行程</span>
+                            </a>
+                        </li>
+                        <li class="product-row">
+                            <a class="product-item" href="https://www.bwt.com.tw/destination/5/SAREA00623/OAREA01527?groupShowType=horizontal" target="_blank" rel="noopener">
+                                <span class="product-num">02</span>
+                                <div class="product-name-group">
+                                    <h3 class="product-name">地中海‧愛琴海</h3>
+                                    <span class="product-en">Mediterranean</span>
+                                </div>
+                                <p class="product-desc">串聯星光熠熠的地中海明星大城</p>
+                                <span class="product-btn">查看行程</span>
+                            </a>
+                        </li>
+                    </ol>
+                </section>
+                <!-- ===== 02 小檔案 ===== -->
+                <div class="brand-section" id="sec02">
+                    <!-- 大人系：同公主頁的「海上假期」，但大字在上、小字在下 -->
+                    <div class="brand-vacation">
+                        <p class="brand-vacation-main">大人系</p>
+                        <p class="brand-vacation-sub">海上 靜謐之所</p>
+                        <img class="brand-vacation-title" src="images/viking-ocean/title-serenity.svg" width="349" height="94" loading="lazy" alt="Serenity at Sea" />
+                    </div>
+                    <section class="features">
+                        <div class="features-inner">
+                            <h2 class="features-title">三大特色</h2>
+                            <!-- 手機版是左右滑動的一排。
+                                 每欄由上往下：數字 → 直排小字 → 大字（兩行中間夾兩行英文）→ 照片 -->
+                            <ol class="feature-list">
+                                <li class="feature-item">
+                                    <span class="feature-num">1</span>
+                                    <p class="feature-pre">涵蓋最多</p>
+                                    <h3 class="feature-key">一價<span class="feature-en">More<br />Included</span>全包</h3>
+                                    <img class="feature-img" src="images/viking-ocean/feature01.webp" width="429" height="334" loading="lazy" alt="" />
+                                </li>
+                                <li class="feature-item">
+                                    <span class="feature-num">2</span>
+                                    <p class="feature-pre">評選海上</p>
+                                    <h3 class="feature-key">最佳<span class="feature-en">Award<br />Winning</span>衛浴</h3>
+                                    <img class="feature-img" src="images/viking-ocean/feature02.webp" width="429" height="334" loading="lazy" alt="" />
+                                </li>
+                                <li class="feature-item">
+                                    <span class="feature-num">3</span>
+                                    <p class="feature-pre">最佳遊輪</p>
+                                    <h3 class="feature-key">SPA<span class="feature-en">Best<br />Cruise Spa</span>體驗</h3>
+                                    <img class="feature-img" src="images/viking-ocean/feature03.webp" width="429" height="334" loading="lazy" alt="" />
+                                </li>
+                            </ol>
+                        </div>
+                    </section>
+                    <!-- 遊輪氛圍、適合旅客 -->
+                    <div class="profile">
+                        <h3 class="profile-tag profile-tag--mood">遊輪氛圍</h3>
+                        <p class="profile-lead profile-lead--mood">北歐美學明亮調性<br />舒享靜謐優雅的文化氣息。</p>
+                        <!-- 手機版是左右滑動的一排 -->
+                        <div class="profile-photos">
+                            <img class="profile-photo" src="images/viking-ocean/profile01.webp" loading="lazy" alt="" />
+                            <img class="profile-photo profile-photo--2" src="images/viking-ocean/profile02.webp" loading="lazy" alt="" />
+                        </div>
+                        <p class="profile-en profile-en--mood">Bright Nordic-Aesthetic Tone.<br />serene and elegant cultural atmosphere.</p>
+                        <h3 class="profile-tag profile-tag--guest">適合旅客</h3>
+                        <p class="profile-lead profile-lead--guest">追求質感美學。<br />偏愛靜謐空間。<br />追求細膩的生活品味。</p>
+                        <picture class="profile-glacier">
+                            <img class="profile-glacier-img" src="images/viking-ocean/ship.webp" width="2298" height="1378" loading="lazy" alt="" />
+                        </picture>
+                        <!-- 電腦版在照片右上方，手機版在照片下面 -->
+                        <p class="profile-en profile-en--guest">Pursuing an aesthetic of refinement and serene spaces.<br />Pursuing a Refined Taste in Life.</p>
+                    </div>
+                </div>
+                <!-- ===== 03 一價全包服務（只有維京遊輪頁有） ===== -->
+                <section class="brand-section included" id="sec03">
+                    <h2 class="brand-heading brand-heading--center">一價全包服務</h2>
+                    <!-- 電腦版 3 欄 2 列，手機版 2 欄 3 列 -->
+                    <ul class="included-list">
+                        <li class="included-item">
+                            <div class="included-icon">
+                                <img class="included-icon-img included-icon-img--dining" src="images/viking-ocean/icon-dining.svg" width="110" height="72" loading="lazy" alt="" />
+                            </div>
+                            <p class="included-desc">全船星級主餐廳、義式餐廳、<br />主廚桌宴等頂級主題餐廳</p>
+                            <h3 class="included-name">皆可免費預約用餐</h3>
+                        </li>
+                        <li class="included-item">
+                            <div class="included-icon">
+                                <img class="included-icon-img included-icon-img--drinks" src="images/viking-ocean/icon-drinks.svg" width="136" height="69" loading="lazy" alt="" />
+                            </div>
+                            <p class="included-desc">每日午餐與晚餐時段，<br />紅白酒、啤酒及軟性飲料</p>
+                            <h3 class="included-name">皆免費無限暢飲</h3>
+                        </li>
+                        <li class="included-item">
+                            <div class="included-icon">
+                                <img class="included-icon-img included-icon-img--coffee" src="images/viking-ocean/icon-coffee.svg" width="157" height="74" loading="lazy" alt="" />
+                            </div>
+                            <p class="included-desc">24小時自助吧<br />精品咖啡、茶飲、瓶裝水</p>
+                            <h3 class="included-name">免費供應</h3>
+                        </li>
+                        <li class="included-item">
+                            <div class="included-icon">
+                                <img class="included-icon-img included-icon-img--wifi" src="images/viking-ocean/icon-wifi.svg" width="68" height="67" loading="lazy" alt="" />
+                            </div>
+                            <p class="included-desc">全船</p>
+                            <h3 class="included-name">免費 Wi-Fi</h3>
+                        </li>
+                        <li class="included-item">
+                            <div class="included-icon">
+                                <img class="included-icon-img included-icon-img--tips" src="images/viking-ocean/icon-tips.svg" width="76" height="74" loading="lazy" alt="" />
+                            </div>
+                            <p class="included-desc">稅金與船員小費</p>
+                            <h3 class="included-name">全包</h3>
+                        </li>
+                        <li class="included-item">
+                            <div class="included-icon">
+                                <img class="included-icon-img included-icon-img--shore" src="images/viking-ocean/icon-shore.svg" width="73" height="70" loading="lazy" alt="" />
+                            </div>
+                            <p class="included-desc">含岸上觀光</p>
+                            <h3 class="included-name">含岸上觀光</h3>
+                        </li>
+                    </ul>
+                </section>
+                <!-- ===== 04 明星設施 ===== -->
+                <section class="brand-section facilities" id="sec04">
+                    <h2 class="brand-heading brand-heading--center">明星設施</h2>
+                    <!-- 電腦版：2 張並排（下半部米色底）；手機版：一排左右滑 -->
+                    <ul class="facility-list">
+                        <li class="facility-item">
+                            <div class="facility-head">
+                                <h3 class="facility-name">舒享北歐頂級SPA設施</h3>
+                                <span class="facility-badge"><span class="facility-badge-en">Free</span>免費</span>
+                            </div>
+                            <div class="facility-text">
+                                <p class="facility-desc">免費享用獲獎無數的LivNordic水療中心 ，由瑞典高端水療品牌 Raison d'Etre 專門為維京遊輪量身打造，</p>
+                            </div>
+                            <img class="facility-photo" src="images/viking-ocean/facility01.webp" loading="lazy" alt="" />
+                            <p class="facility-en">FlowRider</p>
+                        </li>
+                        <li class="facility-item">
+                            <!-- 設計稿這張沒有設施名稱和標籤，說明接續第 1 張 -->
+                            <div class="facility-text">
+                                <p class="facility-desc">設有芬蘭傳統桑拿、高檔陶瓷加熱躺椅、海上首創「雪花飄落的雪窟SnowGrotto」與熱療池等設施，搭配先進硬體設備，屢次獲得Cruise Critic評選「海上最佳遊輪SPA」。</p>
+                            </div>
+                            <img class="facility-photo" src="images/viking-ocean/facility02.webp" loading="lazy" alt="" />
+                            <p class="facility-en">Rock Climbing Wall</p>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- ===== 05 餐廳介紹 ===== -->
+                <section class="brand-section dining" id="sec05">
+                    <h2 class="brand-heading brand-heading--center">餐廳介紹</h2>
+                    <!-- 電腦版：3 欄；手機版：一次一張的輪播（js/brand.js） -->
+                    <div class="carousel js-carousel">
+                        <div class="tablet">
+                            <p class="carousel-count">
+                                <span class="carousel-current js-carousel-current">1</span>
+                                <span class="carousel-total js-carousel-total"></span>
+                            </p>
+                        </div>
+                        <ul class="dining-list js-carousel-track">
+                            <li class="dining-item">
+                                <p class="dining-en">The Chef's Table</p>
+                                <img class="dining-photo" src="images/viking-ocean/dining01.webp" loading="lazy" alt="" />
+                                <h3 class="dining-name">主廚的餐桌</h3>
+                                <p class="dining-desc">供應主廚團隊精心設計的世界各地的創意菜肴，融入各地的特色佳餚，包括途經目的地的當地風味，充分展現一場結合世界美食、地理歷史文化與精緻餐酒搭配的感官料理饗宴。</p>
+                                <p class="dining-price">免費</p>
+                            </li>
+                            <li class="dining-item">
+                                <p class="dining-en">Manfredi's</p>
+                                <img class="dining-photo" src="images/viking-ocean/dining02.webp" loading="lazy" alt="" />
+                                <h3 class="dining-name">義大利餐廳</h3>
+                                <p class="dining-desc">從每日新鮮出爐的麵包和義式冰淇淋，到現切的義式乳酪及火腿，以及從《馬可•波羅遊記》為靈感而創的義式特色菜，感受滿滿原汁原味的托斯卡納式的熱情服務及濃濃的義式經典風味！</p>
+                                <p class="dining-price">免費</p>
+                            </li>
+                            <li class="dining-item">
+                                <p class="dining-en">World Café</p>
+                                <img class="dining-photo" src="images/viking-ocean/dining03.webp" loading="lazy" alt="" />
+                                <h3 class="dining-name">環球餐廳</h3>
+                                <p class="dining-desc">從中國傳統小吃、到日本特色風味美食，再到美式烤肉、義大利匹薩，海鮮大拼盤等等，供應著種類繁多的前菜、主菜和甜品。輪換的菜單，讓您在每次用餐時都有新的驚喜。</p>
+                                <p class="dining-price">免費</p>
+                            </li>
+                            <li class="dining-item">
+                                <p class="dining-en">The Restaurant</p>
+                                <img class="dining-photo" src="images/viking-ocean/dining04.webp" loading="lazy" alt="" />
+                                <h3 class="dining-name">中餐廳</h3>
+                                <p class="dining-desc">每日輪換的主廚精選套餐，集合了中國經典菜系。晚餐融入船上廚師團隊精心打造的主廚推薦創意菜及故事，每一道滋味都承載匠心與溫度。</p>
+                                <p class="dining-price">免費</p>
+                            </li>
+                            <li class="dining-item">
+                                <p class="dining-en">Mamsen's</p>
+                                <img class="dining-photo" src="images/viking-ocean/dining05.webp" loading="lazy" alt="" />
+                                <h3 class="dining-name">北歐點心</h3>
+                                <p class="dining-desc">以維京總裁母親命名的餐吧，菜單上各式經典挪威點心，每一口都是原味北歐特色，品嘗最傳統經典挪威點心！</p>
+                                <p class="dining-price">免費</p>
+                            </li>
+                            <li class="dining-item">
+                                <p class="dining-en">Wintergarden</p>
+                                <img class="dining-photo" src="images/viking-ocean/dining06.webp" loading="lazy" alt="" />
+                                <h3 class="dining-name">冬季花園</h3>
+                                <p class="dining-desc">在北歐白樺木建築美學空間中，享用頂級英式下午茶，品嘗精緻美味的手指三明治、司康與甜點，佐飲各國茗茶，現場更有悠揚古典樂相伴！</p>
+                                <p class="dining-price">免費</p>
+                            </li>
+                            <li class="dining-item">
+                                <p class="dining-en">Explorers' Lounge</p>
+                                <img class="dining-photo" src="images/viking-ocean/dining07.webp" loading="lazy" alt="" />
+                                <h3 class="dining-name">探索者酒廊</h3>
+                                <p class="dining-desc">擁有大片挑高的全景落地窗，提供極佳的寬廣視野，在白天或傍晚時分，來此窩在舒適的沙發上，毫無阻礙地欣賞180度的壯闊海景與夕陽。<br />暖色系木質裝潢，散發安定沉穩的氣息，周邊佈置了許多維京時代的航海工具、天文儀器與精選藏書，宛如置身海上圖書館。</p>
+                                <p class="dining-price">免費</p>
+                            </li>
+                        </ul>
+                        <!-- 左右箭頭只有手機版；.tablet 包在外層，第一張隱藏左箭頭、最後一張隱藏右箭頭 -->
+                        <div class="tablet">
+                            <button class="carousel-btn carousel-btn--prev js-carousel-prev" type="button" aria-label="上一個"></button>
+                            <button class="carousel-btn carousel-btn--next js-carousel-next" type="button" aria-label="下一個"></button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===== 06 特別推薦 ===== -->
+                <!-- 版面同其他品牌頁的「設施和商店」，所以沿用 .shop-* 的樣式 -->
+                <section class="brand-section shops" id="sec06">
+                    <h2 class="brand-heading brand-heading--center">特別推薦</h2>
+                    <!-- 電腦版：2 張並排；手機版：一排左右滑 -->
+                    <ul class="shop-list">
+                        <li class="shop-item">
+                            <div class="shop-text">
+                                <h3 class="shop-name">邂逅蒙克 X 北歐藝術</h3>
+                                <p class="shop-desc">由藝術視角出發，穿梭於船上的北歐設計細節與珍稀館藏之間，靜心領略斯堪地那維亞那份簡約而深邃的美學靈魂。挪威表現主義大師愛德華．蒙克（Edvard Munch）的數位藝術展，在流淌的古典樂章中，讓名畫躍然眼前。</p>
+                            </div>
+                            <img class="shop-photo" src="images/viking-ocean/special01.webp" loading="lazy" alt="" />
+                            <p class="shop-en">Viking Art Collection</p>
+                        </li>
+                        <li class="shop-item">
+                            <div class="shop-text">
+                                <h3 class="shop-name">海上圖書館</h3>
+                                <p class="shop-desc">喜愛閱讀的旅客依定會愛上這片寧靜空間，館內悉心挑選逾 2,000 本中英文藏書，從歷史科學到暢銷小說與小眾詩集一應俱全，是您航程中尋找靈感與共鳴的絕佳去處。</p>
+                            </div>
+                            <img class="shop-photo" src="images/viking-ocean/special02.webp" loading="lazy" alt="" />
+                            <p class="shop-en">The Viking Library</p>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- ===== 07 艙房亮點 ===== -->
+                <section class="brand-section cabins" id="sec07">
+                    <h2 class="brand-heading brand-heading--center">艙房亮點</h2>
+                    <!-- 電腦版：3 欄（同餐廳介紹）；手機版：一次一張的輪播（js/brand.js）。
+                         共 4 張：前 2 張是特色（照片上壓手寫英文 SVG、一段說明），
+                         後 2 張是艙房型錄（照片右下角黑色英文標籤、條列） -->
+                    <div class="carousel js-carousel">
+                        <div class="tablet">
+                            <p class="carousel-count">
+                                <span class="carousel-current js-carousel-current">1</span>
+                                <span class="carousel-total js-carousel-total"></span>
+                            </p>
+                        </div>
+                        <ul class="cabin-list js-carousel-track">
+                            <li class="cabin-item">
+                                <div class="cabin-photo-box">
+                                    <img class="cabin-photo" src="images/viking-ocean/cabin01.webp" loading="lazy" alt="" />
+                                    <img class="cabin-script cabin-script--sea-stillness" src="images/viking-ocean/title-sea-stillness.svg" width="289" height="81" loading="lazy" alt="Sea &amp; Stillness" />
+                                </div>
+                                <h3 class="cabin-name">全陽台海景房配置</h3>
+                                <p class="cabin-desc">每間艙房皆附私人陽台，可隨時欣賞海景。以溫潤木質與明亮採光，帶來北歐設計風格。</p>
+                            </li>
+                            <li class="cabin-item">
+                                <div class="cabin-photo-box">
+                                    <img class="cabin-photo" src="images/viking-ocean/cabin02.webp" loading="lazy" alt="" />
+                                    <img class="cabin-script cabin-script--comfortable-space" src="images/viking-ocean/title-comfortable-space.svg" width="321" height="86" loading="lazy" alt="Comfortable Space" />
+                                </div>
+                                <h3 class="cabin-name">評選「海上最佳衛浴」</h3>
+                                <p class="cabin-desc">藏有別於傳統遊輪衛浴的狹小空間，浴室內擁有超大玻璃淋浴間、德國Freyja頂級備品、地暖設備、防霧鏡，宛若六星級海上飯店。</p>
+                            </li>
+                            <li class="cabin-item">
+                                <div class="cabin-photo-box">
+                                    <img class="cabin-photo" src="images/viking-ocean/cabin03.webp" loading="lazy" alt="" />
+                                    <p class="cabin-label">Deluxe Veranda</p>
+                                </div>
+                                <h3 class="cabin-name">高級陽台房<span class="cabin-size">（約7.6坪）</span></h3>
+                                <ul class="cabin-points">
+                                    <li class="cabin-point">加大雙人床(可轉換為兩張單人床)</li>
+                                    <li class="cabin-point">浴室手持花灑</li>
+                                    <li class="cabin-point">咖啡機(精選優質咖啡和茶)、傳統挪威毛毯、望遠鏡</li>
+                                </ul>
+                                <p class="cabin-note">（實際依遊輪公司公告為準）</p>
+                            </li>
+                            <li class="cabin-item">
+                                <div class="cabin-photo-box">
+                                    <img class="cabin-photo" src="images/viking-ocean/cabin04.webp" loading="lazy" alt="" />
+                                    <p class="cabin-label">Penthouse Veranda</p>
+                                </div>
+                                <h3 class="cabin-name">豪華隔台房<span class="cabin-size">（約9.5坪）</span></h3>
+                                <!-- 紅點（cabin-point--key）是該艙房的特色，灰點是基本配備 -->
+                                <ul class="cabin-points">
+                                    <li class="cabin-point cabin-point--key">沙發區</li>
+                                    <li class="cabin-point cabin-point--key">免費熨燙和擦鞋服務</li>
+                                    <li class="cabin-point cabin-point--key">迎賓香檳瓶</li>
+                                    <li class="cabin-point">加大雙人床(可轉換為兩張單人床)</li>
+                                    <li class="cabin-point">浴室手持花灑</li>
+                                    <li class="cabin-point">咖啡機(精選優質咖啡和茶)、傳統挪威毛毯、望遠鏡</li>
+                                </ul>
+                                <p class="cabin-note">（實際依遊輪公司公告為準）</p>
+                            </li>
+                        </ul>
+                        <!-- 左右箭頭只有手機版；.tablet 包在外層，第一張隱藏左箭頭、最後一張隱藏右箭頭 -->
+                        <div class="tablet">
+                            <button class="carousel-btn carousel-btn--prev js-carousel-prev" type="button" aria-label="上一個"></button>
+                            <button class="carousel-btn carousel-btn--next js-carousel-next" type="button" aria-label="下一個"></button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            <!-- /brand-panel -->
+        </div>
+        <!-- /brand -->
+
+        <!--在頁面最後</body>前 需要引用以下這隻JS就才可以生效-->
+        <script src="https://cdn.jsdelivr.net/npm/vue/dist/vue.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/0.21.0/axios.min.js"></script>
+        <script src="/action/public/js/act_grup_multi_new.js"></script>
+
+        <script src="js/brand.js"></script>
+        <!-- 回到頂端按鈕、網站右側側邊欄：捲過主視覺後出現 -->
+        <button class="gotop" type="button" aria-label="回到頂端"></button>
+        <script src="js/sidebar.js"></script>
+    </body>
+</html>
