@@ -310,7 +310,7 @@
        清單離畫面剩一個螢幕高時，把裡面的圖改成立即載入。
        電腦版清單不能左右滑動（全部攤開），照原本的 lazy 就好 */
     var SLIDE_LISTS =
-        ".feature-list, .profile-photos, .facility-list, .dining-list, .shop-list, .cabin-list, .kids-list, .adults-photos";
+        ".feature-list, .profile-photos, .facility-list, .dining-list, .shop-list, .cabin-list, .kids-list, .adults-photos, .activity-list";
 
     if ("IntersectionObserver" in window) {
         var slideObserver = new IntersectionObserver(

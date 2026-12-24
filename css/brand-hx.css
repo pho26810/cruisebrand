@@ -1,0 +1,831 @@
+@charset "UTF-8";
+
+/* =================================================
+   HX 遊輪（HX Expeditions）品牌頁專屬樣式（hx.html）
+   載入順序：base.css → default.css → brand.css → brand-hx.css
+
+   - 7 個品牌頁共用的樣式寫在 brand.css；只有 HX 頁才需要的寫在這裡。
+   - 每條規則都以 .brand--hx 開頭（hx.html 的 <body> 上的 class），
+     這樣就算不小心被別的頁面載入，也不會影響其他品牌。
+   - 設計稿只有電腦版（Figma 檔 VRoaEfjoTkxtTg2zlaP8b3，node 1:1495，寬 1350 = 面板），
+     所以設計稿的 x 就是面板內的 x，不用再減 570。
+     手機版沒有設計稿，照公主頁的手機版排法。
+   - 主題色：深藍 #202835
+================================================= */
+
+/* ---------- 主視覺 ---------- */
+
+/* 深藍底 */
+.brand--hx .brand-kv::before {
+    background: #202835;
+}
+
+/* 照片貼齊面板右邊（公主頁右邊留 22） */
+.brand--hx .brand-kv-photo {
+    right: 0;
+}
+
+/* logo 中心在 x = 696 */
+.brand--hx .brand-kv-logo {
+    left: calc(696 / 1920 * 100cqw);
+    top: calc(45.5 / 1920 * 100cqw); /* 270.5 */
+    width: calc(127 / 1920 * 100cqw);
+}
+
+/* 標語中心在 x = 686 */
+.brand--hx .brand-kv-lead {
+    left: calc(687.5 / 1920 * 100cqw);
+    top: calc(197 / 1920 * 100cqw); /* 字頂 423 */
+    letter-spacing: 0.17em;
+}
+
+/* HX Expeditions（文字轉成的 SVG），左半壓在深藍底上 */
+.brand--hx .brand-kv-title {
+    left: calc(69.5 / 1920 * 100cqw);
+    top: calc(429 / 1920 * 100cqw); /* 654 */
+    width: calc(889 / 1920 * 100cqw);
+}
+
+@media (max-width: 768px) {
+    .brand--hx .brand-kv-logo {
+        left: 50%;
+        top: calc(55 / 450 * 100cqw);
+        width: calc(118 / 450 * 100cqw);
+    }
+
+    .brand--hx .brand-kv-lead {
+        left: 50%;
+        top: calc(186 / 450 * 100cqw);
+        font-size: calc(17 / 450 * 100cqw);
+        letter-spacing: 0.1em;
+    }
+
+    .brand--hx .brand-kv-title {
+        left: calc(22 / 450 * 100cqw);
+        top: calc(425 / 450 * 100cqw);
+        width: calc(406 / 450 * 100cqw);
+    }
+}
+
+/* ---------- 02 小檔案：專家引領 ----------
+   由上往下置中排：大字 → EXPERT LED（SVG）→ 小字＋底線 → 英文。
+   整欄寬 330，放在 x = 510 */
+
+.brand--hx .expert {
+    width: calc(330 / 1920 * 100cqw);
+    margin-left: calc(510 / 1920 * 100cqw);
+    padding-top: calc(251 / 1920 * 100cqw); /* 字頂 1541 */
+    line-height: 1;
+    text-align: center;
+    color: #222;
+}
+
+/* letter-spacing 會在最後一個字後面也多一段空白；text-indent 在前面補一樣寬的，才會置中 */
+.brand--hx .expert-main {
+    font-size: calc(33 / 1920 * 100cqw);
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-indent: 0.24em;
+}
+
+.brand--hx .expert-title {
+    display: block;
+    width: calc(150 / 1920 * 100cqw);
+    margin: calc(12 / 1920 * 100cqw) auto 0;
+}
+
+/* 底線跟文字一樣寬（295） */
+.brand--hx .expert-sub {
+    width: calc(295 / 1920 * 100cqw);
+    margin: calc(31 / 1920 * 100cqw) auto 0;
+    padding-bottom: calc(13 / 1920 * 100cqw);
+    border-bottom: 1px solid #222;
+    font-size: calc(21 / 1920 * 100cqw);
+    font-weight: 700;
+    letter-spacing: 1.61em;
+    white-space: nowrap;
+}
+
+.brand--hx .expert-en {
+    margin-top: calc(27 / 1920 * 100cqw);
+    font-family: var(--font-family3);
+    font-size: calc(14 / 1920 * 100cqw);
+    letter-spacing: 1.45em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+    .brand--hx .expert {
+        width: calc(334 / 450 * 100cqw);
+        margin: 0 auto;
+        padding-top: calc(120 / 450 * 100cqw);
+    }
+
+    .brand--hx .expert-main {
+        font-size: calc(32 / 450 * 100cqw);
+    }
+
+    .brand--hx .expert-title {
+        width: calc(150 / 450 * 100cqw);
+        margin-top: calc(9 / 450 * 100cqw);
+    }
+
+    .brand--hx .expert-sub {
+        width: calc(295 / 450 * 100cqw);
+        margin-top: calc(28 / 450 * 100cqw);
+        padding-bottom: calc(13 / 450 * 100cqw);
+        font-size: calc(21 / 450 * 100cqw);
+    }
+
+    .brand--hx .expert-en {
+        margin-top: calc(20 / 450 * 100cqw);
+        font-size: calc(14 / 450 * 100cqw);
+    }
+}
+
+/* ---------- 02 小檔案：三大特色 ----------
+   每欄由上往下：數字 → 小字 → 英文（SVG）＋小字 → 直排大字 → 小字 → 照片 */
+
+/* 深藍底，右下角圓角同 brand.css */
+.brand--hx .features {
+    margin-top: calc(75 / 1920 * 100cqw); /* 英文底 1705 → 深藍底頂 1781 */
+    padding: calc(66 / 1920 * 100cqw) 0 calc(73 / 1920 * 100cqw); /* 深藍底高 701（1781 → 2482） */
+    background: #202835;
+}
+
+/* 三欄各 277 寬，中心在 x = 382、659、936 */
+.brand--hx .features-inner {
+    width: calc(831 / 1920 * 100cqw);
+    margin-left: calc(243.5 / 1920 * 100cqw);
+}
+
+/* 數字是黑體斜體、灰色 */
+.brand--hx .feature-num {
+    margin-top: calc(15 / 1920 * 100cqw);
+    font-family: var(--font-family3);
+    font-size: calc(54 / 1920 * 100cqw);
+    font-weight: 400;
+    color: #9093a0;
+}
+
+.brand--hx .feature-num::before {
+    background: #9093a0;
+}
+
+/* 稀有：橫排（brand.css 是直排） */
+.brand--hx .feature-pre {
+    margin-top: calc(23 / 1920 * 100cqw);
+    writing-mode: horizontal-tb;
+    font-size: calc(30 / 1920 * 100cqw);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+}
+
+/* 小字和大字中間：固定高 69，三欄的大字才會同高 */
+.brand--hx .feature-mid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: calc(69 / 1920 * 100cqw);
+    padding-top: calc(14 / 1920 * 100cqw);
+}
+
+/* 英文寬度 = SVG 原始寬度 */
+.brand--hx .feature-title {
+    display: block;
+    height: auto;
+}
+
+.brand--hx .feature-title--secret {
+    width: calc(67 / 1920 * 100cqw);
+}
+
+.brand--hx .feature-title--adventure {
+    width: calc(108 / 1920 * 100cqw);
+}
+
+.brand--hx .feature-title--nordic {
+    width: calc(127 / 1920 * 100cqw);
+}
+
+/* 大字：直排，不要白色光暈（寫在 media query 外，手機版也一樣） */
+.brand--hx .feature-key {
+    margin-top: 0;
+    writing-mode: vertical-rl;
+    font-size: calc(50 / 1920 * 100cqw);
+    text-shadow: none;
+}
+
+/* 大字下面的小字 */
+.brand--hx .feature-zh {
+    margin-top: calc(9 / 1920 * 100cqw);
+    line-height: 1;
+}
+
+/* 照片是膠囊形（設計稿的遮罩，寬 214、高 167）。
+   margin-top: auto 推到底：第 3 欄大字下面沒有小字，照片也會對齊 */
+.brand--hx .feature-img {
+    margin-top: auto;
+    border-radius: 999px;
+}
+
+/* 小字 → 照片至少留 19（最後一個小字才有） */
+.brand--hx .feature-key + .feature-zh {
+    margin-bottom: calc(19 / 1920 * 100cqw);
+}
+
+@media (max-width: 768px) {
+    /* 間距、左右留白改回 brand.css 的手機版（滿版），不然滑動區只有電腦版那麼窄 */
+    .brand--hx .features {
+        margin-top: calc(52 / 450 * 100cqw);
+        padding: calc(69 / 450 * 100cqw) 0 calc(61 / 450 * 100cqw);
+    }
+
+    .brand--hx .features-inner {
+        width: auto;
+        margin-left: 0;
+    }
+
+    /* 手機的字是電腦版的 0.875 倍（同公主頁） */
+    .brand--hx .feature-num {
+        margin-top: 0;
+        font-size: calc(47 / 450 * 100cqw);
+    }
+
+    .brand--hx .feature-pre {
+        margin-top: calc(16 / 450 * 100cqw);
+        font-size: calc(26 / 450 * 100cqw);
+    }
+
+    .brand--hx .feature-mid {
+        height: calc(62 / 450 * 100cqw);
+        padding-top: calc(12 / 450 * 100cqw);
+    }
+
+    .brand--hx .feature-title--secret {
+        width: calc(62 / 450 * 100cqw);
+    }
+
+    .brand--hx .feature-title--adventure {
+        width: calc(100 / 450 * 100cqw);
+    }
+
+    .brand--hx .feature-title--nordic {
+        width: calc(117 / 450 * 100cqw);
+    }
+
+    .brand--hx .feature-key {
+        margin-top: 0;
+        font-size: calc(44 / 450 * 100cqw);
+        text-shadow: none;
+    }
+
+    .brand--hx .feature-zh {
+        margin-top: calc(8 / 450 * 100cqw);
+    }
+
+    .brand--hx .feature-key + .feature-zh {
+        margin-bottom: calc(18 / 450 * 100cqw);
+    }
+
+    .brand--hx .feature-img {
+        margin-top: auto;
+    }
+}
+
+/* ---------- 02 小檔案：遊輪氛圍、適合旅客 ----------
+   .profile 裡面全部 position: absolute（brand.css），top = 設計稿 y − 2482。
+   三大特色底在 y = 2482，大照片底 4406。手機版改回由上往下排，top、left 不會有作用 */
+
+.brand--hx .profile {
+    aspect-ratio: 1350 / 1924;
+}
+
+.brand--hx .profile-tag--mood {
+    top: calc(129 / 1920 * 100cqw); /* 2611 */
+}
+
+.brand--hx .profile-tag--guest {
+    top: calc(972 / 1920 * 100cqw); /* 3454 */
+}
+
+.brand--hx .profile-lead--mood {
+    top: calc(206 / 1920 * 100cqw); /* 字頂 2698 */
+}
+
+.brand--hx .profile-lead--guest {
+    top: calc(1042 / 1920 * 100cqw); /* 字頂 3538 */
+}
+
+.brand--hx .profile-photos {
+    top: calc(339 / 1920 * 100cqw); /* 2821 */
+}
+
+.brand--hx .profile-en--mood {
+    top: calc(425 / 1920 * 100cqw); /* 字頂 2911 */
+}
+
+.brand--hx .profile-glacier {
+    top: calc(1235 / 1920 * 100cqw); /* 3717 */
+}
+
+@media (max-width: 768px) {
+    .brand--hx .profile {
+        aspect-ratio: auto;
+    }
+}
+
+/* ---------- 章節側欄 ----------
+   「全包式探險遊輪體驗」有 9 個字，白色膠囊要往左加寬才包得住。
+   只改電腦版：手機版的膠囊寬度本來就由文字撐開。側欄在 .brand 外面，所以用 vw */
+@media (min-width: 769px) {
+    .brand--hx .brand-sidebar-item:nth-child(3) .brand-sidebar-link.is-active::before {
+        left: calc(-198 / 1920 * 100vw);
+    }
+}
+
+/* ---------- 03 全包式探險遊輪體驗 ----------
+   版面、圖示和維京兩頁的「一價全包服務」相同（brand.css 的 .included-*），整區往左 27 */
+
+.brand--hx .included {
+    padding-top: calc(182 / 1920 * 100cqw); /* 大照片底 4406 → 標題 4588 */
+}
+
+/* 標題中心在 x = 647 */
+.brand--hx .included .brand-heading--center {
+    padding-right: calc(56 / 1920 * 100cqw);
+}
+
+/* 三欄中心在 x = 338、649、960 */
+.brand--hx .included-list {
+    margin-left: calc(182.5 / 1920 * 100cqw);
+}
+
+/* 上排：說明有一行也有兩行，一律保留兩行高度，下面的大字才會同高 */
+.brand--hx .included-item:nth-child(-n + 3) .included-desc {
+    min-height: calc(50 / 1920 * 100cqw);
+}
+
+@media (max-width: 768px) {
+    /* 改回 brand.css 的手機版 */
+    .brand--hx .included {
+        padding-top: calc(100 / 450 * 100cqw);
+    }
+
+    .brand--hx .included .brand-heading--center {
+        padding-right: 0;
+    }
+
+    .brand--hx .included-list {
+        margin-left: calc(20 / 450 * 100cqw);
+    }
+
+    /* 手機版一排 2 個：只有第 1 排（第 1、2 個）有兩行說明，第 3 個不用留。
+       行高 1.5625 × 2 行 = 3.125em */
+    .brand--hx .included-item:nth-child(-n + 2) .included-desc {
+        min-height: 3.125em;
+    }
+
+    .brand--hx .included-item:nth-child(3) .included-desc {
+        min-height: 0;
+    }
+}
+
+/* ---------- 04 明星設施 ----------
+   共 7 張（2 + 3 + 2），第 7 張是探險者酒吧的第 2 張照片，沒有名稱和說明。位置同 brand.css */
+
+/* 上一區底 5139 → 標題 5400；深藍底到 y = 7997 */
+.brand--hx .facilities {
+    padding: calc(261 / 1920 * 100cqw) 0 calc(62 / 1920 * 100cqw);
+}
+
+/* 深藍底從 y = 5870 開始，左上角大圓角同 brand.css */
+.brand--hx .facilities::before {
+    top: calc(731 / 1920 * 100cqw);
+    background: #202835;
+}
+
+.brand--hx .facility-list {
+    row-gap: calc(76 / 1920 * 100cqw);
+}
+
+/* 第 1 排和第 2 排的距離多 5 */
+.brand--hx .facility-item:nth-child(-n + 2) {
+    margin-bottom: calc(5 / 1920 * 100cqw);
+}
+
+.brand--hx .facility-item:nth-child(7) {
+    margin-left: calc(14 / 1920 * 100cqw);
+}
+
+.brand--hx .facility-head {
+    gap: calc(10 / 1920 * 100cqw);
+}
+
+/* 說明比公主頁窄一點，換行位置才會和設計稿相同 */
+.brand--hx .facility-desc {
+    max-width: calc(369 / 1920 * 100cqw);
+}
+
+/* 公民科學計畫夾很多英文，左右對齊會把字距拉得很開，改成靠左 */
+.brand--hx .facility-item:nth-child(4) .facility-desc {
+    text-align: left;
+}
+
+.brand--hx .facility-text {
+    padding-bottom: calc(22 / 1920 * 100cqw);
+}
+
+/* 第 6 張（第 3 排第 1 張）左上圓角（第 1、2、3、5 張 brand.css 已設定） */
+.brand--hx .facility-item:nth-child(6) .facility-photo {
+    border-top-left-radius: calc(50 / 1920 * 100cqw);
+}
+
+/* 英文都只有一行，不用保留兩行高度 */
+.brand--hx .facility-en {
+    min-height: 0;
+}
+
+@media (max-width: 768px) {
+    /* 手機版：整區深藍底 */
+    .brand--hx .facilities {
+        padding: calc(70 / 450 * 100cqw) 0 calc(55 / 450 * 100cqw);
+        background: #202835;
+    }
+
+    .brand--hx .facility-item:nth-child(n) {
+        margin-bottom: 0;
+        margin-left: 0;
+    }
+
+    .brand--hx .facility-head {
+        gap: calc(14 / 450 * 100cqw);
+    }
+
+    .brand--hx .facility-text {
+        padding-bottom: calc(30 / 450 * 100cqw);
+    }
+
+    .brand--hx .facility-desc {
+        max-width: calc(248 / 450 * 100cqw);
+        text-align: left; /* 欄位窄又夾英文，左右對齊會把某些行的字距拉得很開 */
+    }
+
+    /* 手機版只有第一張和最後一張有圓角（brand.css 已設定），第 6 張改回直角 */
+    .brand--hx .facility-item:nth-child(6) .facility-photo {
+        border-radius: 0;
+    }
+}
+
+/* ---------- 05 餐廳介紹 ----------
+   版面同公主頁（3 欄），共 3 間。標題下面多了「一價全包」標籤和兩行說明 */
+
+/* 深藍底底部 7997 → 標題 8171 */
+.brand--hx .dining {
+    padding-top: calc(174 / 1920 * 100cqw);
+}
+
+/* 標題在面板正中間（x = 675），不用像公主頁右邊多留 42 */
+.brand--hx .dining .brand-heading--center {
+    padding-right: 0;
+}
+
+/* 一價全包：深藍膠囊。width: fit-content 讓寬度由文字撐開，才能用 margin auto 置中 */
+.brand--hx .dining-tag {
+    width: fit-content;
+    margin: calc(18 / 1920 * 100cqw) auto 0;
+    padding: calc(4.5 / 1920 * 100cqw) calc(23 / 1920 * 100cqw);
+    border-radius: 999px;
+    background: #202835;
+    font-size: calc(18 / 1920 * 100cqw);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.03em;
+    color: #fff;
+}
+
+/* 說明文字太小會看不清楚：max() 取兩者較大的，螢幕再窄也至少 11px */
+.brand--hx .dining-lead {
+    margin-top: calc(27 / 1920 * 100cqw);
+    font-family: var(--font-family3);
+    font-size: max(11px, calc(12 / 1920 * 100cqw));
+    line-height: 2.33; /* 行距 28 */
+    text-align: center;
+    color: #000;
+}
+
+.brand--hx .dining-list {
+    margin-top: calc(44 / 1920 * 100cqw);
+}
+
+/* 說明 → 免費，比公主頁遠一點（設計稿是 47；網頁的主餐廳說明多換一行 28，在這裡扣回，免費才會同高） */
+.brand--hx .dining-price {
+    padding-top: calc(20 / 1920 * 100cqw);
+}
+
+@media (max-width: 768px) {
+    /* 上方距離改回 brand.css 的手機版 */
+    .brand--hx .dining {
+        padding-top: calc(92 / 450 * 100cqw);
+    }
+
+    .brand--hx .dining-tag {
+        margin-top: calc(16 / 450 * 100cqw);
+        padding: calc(5 / 450 * 100cqw) calc(23 / 450 * 100cqw);
+        font-size: calc(18 / 450 * 100cqw);
+    }
+
+    .brand--hx .dining-lead {
+        margin: calc(18 / 450 * 100cqw) calc(54 / 450 * 100cqw) 0;
+        font-size: calc(14 / 450 * 100cqw);
+        line-height: 1.75;
+        text-align: left;
+    }
+
+    .brand--hx .dining-list {
+        margin-top: calc(8 / 450 * 100cqw);
+    }
+
+    .brand--hx .dining-price {
+        padding-top: calc(16 / 450 * 100cqw);
+    }
+}
+
+/* ---------- 06 免費設施 ----------
+   版面同公主頁的「設施和商店」，沿用 brand.css 的 .shop-*。
+   共 3 張（2 + 1，x = 223.5、738.5），第 3 張放不下會自動換到下一排 */
+
+/* 免費的底線 9070 → 標題 9261 */
+.brand--hx .shops {
+    padding-top: calc(191 / 1920 * 100cqw);
+}
+
+/* 標題在面板正中間（x = 675） */
+.brand--hx .shops .brand-heading--center {
+    padding-right: 0;
+}
+
+.brand--hx .shop-list {
+    flex-wrap: wrap;
+    row-gap: calc(85 / 1920 * 100cqw);
+    margin-top: calc(70.5 / 1920 * 100cqw);
+}
+
+.brand--hx .shop-text {
+    padding-bottom: calc(16 / 1920 * 100cqw);
+}
+
+.brand--hx .shop-item:nth-child(3) .shop-text {
+    padding-bottom: calc(24 / 1920 * 100cqw);
+}
+
+@media (max-width: 768px) {
+    /* 改回 brand.css 的手機版：一排左右滑，不換行 */
+    .brand--hx .shops {
+        padding-top: calc(98 / 450 * 100cqw);
+    }
+
+    .brand--hx .shop-list {
+        flex-wrap: nowrap;
+        margin-top: calc(46.5 / 450 * 100cqw);
+    }
+
+    .brand--hx .shop-item:nth-child(n) .shop-text {
+        padding-bottom: calc(18 / 450 * 100cqw);
+    }
+}
+
+/* ---------- 07 艙房亮點 ----------
+   版面同公主頁（3 欄），共 4 張（3 + 1）：第 1 張是特色（照片上壓手寫英文 SVG），
+   後 3 張是艙房型錄。照片圓角同 brand.css（左欄左上、右欄右下） */
+
+/* 桑拿的英文 10923 → 標題 11127 */
+.brand--hx .cabins {
+    padding-top: calc(204 / 1920 * 100cqw);
+}
+
+.brand--hx .cabin-list {
+    row-gap: calc(51 / 1920 * 100cqw);
+    margin-top: calc(60 / 1920 * 100cqw);
+}
+
+/* 手寫英文：位置是設計稿上相對照片左上角的距離，寬度 = SVG 原始寬度 */
+.brand--hx .cabin-script--sea-breeze {
+    left: calc(132 / 1920 * 100cqw);
+    top: calc(231 / 1920 * 100cqw);
+    width: calc(237 / 1920 * 100cqw);
+}
+
+/* 條列後面的補充，字小一點 */
+.brand--hx .cabin-small {
+    font-size: max(11px, calc(12 / 1920 * 100cqw));
+}
+
+/* 探險陽台套房：名稱有兩行，寬度限制成和設計稿一樣的換行位置，行距縮小 */
+.brand--hx .cabin-item:nth-child(4) .cabin-name {
+    max-width: calc(356 / 1920 * 100cqw);
+    margin-top: calc(32 / 1920 * 100cqw);
+    line-height: 1.17;
+}
+
+@media (max-width: 768px) {
+    /* 改回 brand.css 的手機版 */
+    .brand--hx .cabins {
+        padding-top: calc(151 / 450 * 100cqw);
+    }
+
+    .brand--hx .cabin-list {
+        margin-top: calc(11.4 / 450 * 100cqw);
+    }
+
+    /* 手機版沒有設計稿：照片寬 342.5（電腦版 379.5），手寫英文的位置、大小都照比例縮小（× 0.9） */
+    .brand--hx .cabin-script--sea-breeze {
+        left: calc(119 / 450 * 100cqw);
+        top: calc(208 / 450 * 100cqw);
+        width: calc(213 / 450 * 100cqw);
+    }
+
+    .brand--hx .cabin-small {
+        font-size: calc(12 / 450 * 100cqw);
+    }
+
+    .brand--hx .cabin-item:nth-child(4) .cabin-name {
+        max-width: none;
+        margin-top: calc(25.5 / 450 * 100cqw);
+        line-height: 1.3;
+    }
+}
+
+/* ---------- 08 特色活動體驗 ----------
+   電腦版：手寫大標＋標題在左上；第 1、2 項並排、第 2 項低 123；
+   第 3 項滿版寬，文字往上拉到第 1 項下面的空白處，3 張正方形照片並排。
+   名稱和免費標籤沿用 .facility-head，說明、英文沿用 .club-*。
+   這是最後一區，下方留白各品牌頁統一 128（手機版 126.9） */
+
+/* 套房的註記 12604 → 手寫大標 12764 */
+.brand--hx .activities {
+    padding: calc(161 / 1920 * 100cqw) 0 calc(128 / 1920 * 100cqw) calc(105 / 1920 * 100cqw);
+}
+
+/* 寬度 = SVG 原始寬度 */
+.brand--hx .activity-script {
+    display: block;
+    width: calc(393 / 1920 * 100cqw);
+    margin-left: calc(2 / 1920 * 100cqw);
+}
+
+.brand--hx .activity-heading {
+    margin-top: calc(17 / 1920 * 100cqw);
+}
+
+.brand--hx .activity-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    height: auto; /* default.css 的 ul 有 height: 100% */
+    margin-top: calc(71 / 1920 * 100cqw); /* 標題底 12903 → 標籤頂 12974 */
+    list-style: none;
+}
+
+.brand--hx .activity-item {
+    color: #222;
+}
+
+/* 第 1 項 x = 403.5 */
+.brand--hx .activity-item--ceremony {
+    width: calc(409 / 1920 * 100cqw);
+    margin-left: calc(298.5 / 1920 * 100cqw);
+}
+
+/* 第 2 項 x = 845，比第 1 項低 123 */
+.brand--hx .activity-item--plunge {
+    width: calc(409 / 1920 * 100cqw);
+    margin-top: calc(123.5 / 1920 * 100cqw);
+    margin-left: calc(32.5 / 1920 * 100cqw);
+}
+
+/* 第 3 項滿版寬，放不下會換到下一排；用負的 margin-top 往上拉 */
+.brand--hx .activity-item--boat {
+    width: calc(1149 / 1920 * 100cqw);
+    margin-top: calc(-89 / 1920 * 100cqw);
+}
+
+.brand--hx .activities .facility-head {
+    gap: calc(14 / 1920 * 100cqw);
+}
+
+.brand--hx .activity-text .club-desc {
+    margin-top: calc(21 / 1920 * 100cqw);
+    padding-bottom: calc(20 / 1920 * 100cqw);
+}
+
+.brand--hx .activity-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 409 / 513;
+    object-fit: cover;
+}
+
+/* 極地跳水：說明和照片的距離多 4 */
+.brand--hx .activity-item--plunge .club-desc {
+    padding-bottom: calc(24 / 1920 * 100cqw);
+}
+
+/* 3 張正方形照片，每張 372，間距 16.5 */
+.brand--hx .activity-photos {
+    display: flex;
+    gap: calc(16.5 / 1920 * 100cqw);
+}
+
+.brand--hx .activity-photo--square {
+    width: calc(372 / 1920 * 100cqw);
+    aspect-ratio: 1;
+}
+
+/* Science Boat：在 3 張照片下面置中 */
+.brand--hx .activity-item--boat .club-en {
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .brand--hx .activities {
+        padding: calc(151 / 450 * 100cqw) 0 calc(126.9 / 450 * 100cqw);
+    }
+
+    /* 手機版標題置中 */
+    .brand--hx .activity-script {
+        width: calc(358 / 450 * 100cqw);
+        margin: 0 auto;
+    }
+
+    .brand--hx .activity-heading {
+        margin-top: calc(18 / 450 * 100cqw);
+        text-align: center;
+    }
+
+    /* 一排左右滑，照片寬、左右留白同明星設施 */
+    .brand--hx .activity-list {
+        flex-wrap: nowrap;
+        align-items: stretch;
+        gap: calc(38 / 450 * 100cqw);
+        margin-top: calc(45 / 450 * 100cqw);
+        padding: 0 calc(29 / 450 * 100cqw);
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding: 0 calc(29 / 450 * 100cqw);
+        scrollbar-width: none;
+    }
+
+    .brand--hx .activity-list::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* 直排：說明 flex-grow: 1 佔滿剩下的高度，把照片推到底，3 項的照片才會對齊 */
+    .brand--hx .activity-item {
+        display: flex;
+        flex: 0 0 calc(285.6 / 450 * 100cqw);
+        flex-direction: column;
+        margin: 0;
+        scroll-snap-align: start;
+    }
+
+    /* 科學船活動有 3 張照片，寬度由照片撐開；停點改放在每張照片上，才滑得到最後一張 */
+    .brand--hx .activity-item--boat {
+        flex-basis: auto;
+        width: auto;
+        scroll-snap-align: none;
+    }
+
+    .brand--hx .activities .facility-head {
+        gap: calc(14 / 450 * 100cqw);
+    }
+
+    .brand--hx .activity-text {
+        flex-grow: 1;
+        padding: 0 calc(19 / 450 * 100cqw);
+    }
+
+    /* 選擇器寫到 .activity-item，才蓋得掉上面極地跳水的電腦版數字 */
+    .brand--hx .activity-item .activity-text .club-desc {
+        max-width: calc(248 / 450 * 100cqw);
+        margin-top: calc(23 / 450 * 100cqw);
+        padding-bottom: calc(26 / 450 * 100cqw);
+    }
+
+    .brand--hx .activity-photos {
+        gap: calc(14 / 450 * 100cqw);
+    }
+
+    /* 手機版也裁成直式，和前兩項的照片一樣高 */
+    .brand--hx .activity-photo--square {
+        flex: 0 0 calc(285.6 / 450 * 100cqw);
+        aspect-ratio: 409 / 513;
+        scroll-snap-align: start;
+    }
+
+    /* 照片比畫面寬，置中會跑到畫面外，改成靠左 */
+    .brand--hx .activity-item--boat .club-en {
+        text-align: left;
+    }
+}
