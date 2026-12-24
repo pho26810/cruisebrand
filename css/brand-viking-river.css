@@ -1,0 +1,588 @@
+@charset "UTF-8";
+
+/* =================================================
+   維京河輪（Viking River Cruises）品牌頁專屬樣式（viking-river.html）
+   載入順序：base.css → default.css → brand.css → brand-viking-river.css
+
+   - 7 個品牌頁共用的樣式寫在 brand.css；只有維京河輪頁才需要的寫在這裡。
+   - 每條規則都以 .brand--viking-river 開頭（viking-river.html 的 <body> 上的 class），
+     這樣就算不小心被別的頁面載入，也不會影響其他品牌。
+   - 設計稿只有電腦版（Figma 檔 fC8M5jb87UfcOKWIp2NT4Z，node 1:2，寬 1350 = 面板），
+     所以設計稿的 x 就是面板內的 x，不用再減 570。
+     手機版沒有設計稿，照公主頁的手機版排法。
+   - 主題色：淺米色底 #f4ebdf、三大特色棕色字 #a5815e
+================================================= */
+
+/* ---------- 主視覺 ---------- */
+
+/* 米色底 */
+.brand--viking-river .brand-kv::before {
+    background: #f4ebdf;
+}
+
+/* 照片貼齊面板右邊（公主頁右邊留 22） */
+.brand--viking-river .brand-kv-photo {
+    right: 0;
+}
+
+/* logo 中心在 x = 668 */
+.brand--viking-river .brand-kv-logo {
+    left: calc(668 / 1920 * 100cqw);
+    top: calc(56 / 1920 * 100cqw); /* 281 */
+    width: calc(182 / 1920 * 100cqw);
+}
+
+/* 標語中心在 x = 675 */
+.brand--viking-river .brand-kv-lead {
+    left: calc(675 / 1920 * 100cqw);
+    top: calc(197 / 1920 * 100cqw); /* 字頂 423 */
+    letter-spacing: 0.2em;
+}
+
+/* 手寫 Viking River Cruises（文字轉成的 SVG，四周有留白，
+   所以位置比設計稿的字偏左上：字的左邊 x = 67、字頂 y = 631） */
+.brand--viking-river .brand-kv-title {
+    left: calc(51 / 1920 * 100cqw);
+    top: calc(379.5 / 1920 * 100cqw); /* 604.5 */
+    width: calc(995 / 1920 * 100cqw);
+}
+
+@media (max-width: 768px) {
+    .brand--viking-river .brand-kv-logo {
+        left: 50%;
+        top: calc(24 / 450 * 100cqw); /* logo、標語都放在教堂右邊的天空 */
+        width: calc(150 / 450 * 100cqw);
+    }
+
+    .brand--viking-river .brand-kv-lead {
+        left: 50%;
+        top: calc(114 / 450 * 100cqw);
+        font-size: calc(17 / 450 * 100cqw);
+        letter-spacing: 0.1em;
+    }
+
+    .brand--viking-river .brand-kv-title {
+        left: calc(12 / 450 * 100cqw);
+        top: calc(262 / 450 * 100cqw);
+        width: calc(426 / 450 * 100cqw);
+    }
+}
+
+/* ---------- 02 小檔案：大人系 Boutique 精品河輪 ----------
+   文字和手寫字互相重疊，所以 .boutique 只寫整體比例，裡面用 position: absolute。
+   整塊在設計稿 x = 494 → 859、y = 1533 → 1642 */
+
+.brand--viking-river .boutique {
+    position: relative;
+    width: calc(365 / 1920 * 100cqw);
+    aspect-ratio: 365 / 109;
+    margin-top: calc(244 / 1920 * 100cqw);
+    margin-left: calc(494 / 1920 * 100cqw);
+    line-height: 1;
+}
+
+.brand--viking-river .boutique-main {
+    position: absolute;
+    left: calc(135 / 1920 * 100cqw);
+    top: 0;
+    font-size: calc(26 / 1920 * 100cqw);
+    font-weight: 700;
+    letter-spacing: 0.55em;
+    white-space: nowrap;
+    color: #a37f58;
+}
+
+/* 手寫 Boutique（文字轉成的 SVG） */
+.brand--viking-river .boutique-script {
+    position: absolute;
+    left: 0;
+    top: calc(15 / 1920 * 100cqw);
+    width: calc(201 / 1920 * 100cqw);
+}
+
+/* 膠囊外框 */
+.brand--viking-river .boutique-tag {
+    position: absolute;
+    right: 0;
+    top: calc(37 / 1920 * 100cqw);
+    display: flex;
+    align-items: center;
+    height: calc(40 / 1920 * 100cqw);
+    padding: 0 calc(14 / 1920 * 100cqw) 0 calc(25 / 1920 * 100cqw);
+    border: 1px solid #a37f58;
+    border-radius: 999px;
+    font-size: calc(22 / 1920 * 100cqw);
+    font-weight: 700;
+    letter-spacing: 0.5em;
+    white-space: nowrap;
+    color: #a37f58;
+}
+
+.brand--viking-river .boutique-en {
+    position: absolute;
+    left: calc(209.5 / 1920 * 100cqw);
+    top: calc(86 / 1920 * 100cqw);
+    font-family: "Perpetua Titling MT", serif;
+    font-size: calc(11 / 1920 * 100cqw);
+    font-weight: 700;
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #222;
+}
+
+@media (max-width: 768px) {
+    /* 電腦版的數字直接換成 ÷ 450，大小剛好 */
+    .brand--viking-river .boutique {
+        width: calc(365 / 450 * 100cqw);
+        margin: calc(120 / 450 * 100cqw) auto 0;
+    }
+
+    .brand--viking-river .boutique-main {
+        left: calc(135 / 450 * 100cqw);
+        font-size: calc(26 / 450 * 100cqw);
+    }
+
+    .brand--viking-river .boutique-script {
+        top: calc(15 / 450 * 100cqw);
+        width: calc(201 / 450 * 100cqw);
+    }
+
+    .brand--viking-river .boutique-tag {
+        top: calc(37 / 450 * 100cqw);
+        height: calc(40 / 450 * 100cqw);
+        padding: 0 calc(14 / 450 * 100cqw) 0 calc(25 / 450 * 100cqw);
+        font-size: calc(22 / 450 * 100cqw);
+    }
+
+    .brand--viking-river .boutique-en {
+        left: calc(209.5 / 450 * 100cqw);
+        top: calc(86 / 450 * 100cqw);
+        font-size: calc(11 / 450 * 100cqw);
+    }
+}
+
+/* ---------- 02 小檔案：三大特色 ----------
+   每欄由上往下：數字 → 小字（只有第 1 欄有）→ 大字（兩行中間夾英文）→ 小字 → 照片 */
+
+/* 淺米色底、棕色字，右下角圓角同 brand.css */
+.brand--viking-river .features {
+    margin-top: calc(93 / 1920 * 100cqw); /* 1642 → 米色底頂 1733 */
+    padding: calc(70 / 1920 * 100cqw) 0 calc(95 / 1920 * 100cqw); /* 米色底高 744（1733 → 2477） */
+    background: #f4ebdf;
+    color: #a5815e;
+}
+
+.brand--viking-river .features-title {
+    color: #534741;
+}
+
+/* 三欄各 279 寬，中心在 x = 381、660、939 */
+.brand--viking-river .features-inner {
+    margin-left: calc(241 / 1920 * 100cqw);
+}
+
+.brand--viking-river .feature-num {
+    margin-top: calc(15 / 1920 * 100cqw);
+    font-size: calc(53 / 1920 * 100cqw);
+    color: #cdb69e;
+}
+
+.brand--viking-river .feature-num::before {
+    background: #cdb69e;
+}
+
+/* 以經典的：橫排（brand.css 是直排） */
+.brand--viking-river .feature-pre {
+    margin-top: calc(41 / 1920 * 100cqw);
+    writing-mode: horizontal-tb;
+    font-size: calc(19 / 1920 * 100cqw);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+/* 大字：兩行都靠左，淡淡的白色光暈 */
+.brand--viking-river .feature-key {
+    margin-top: calc(8 / 1920 * 100cqw);
+    font-size: calc(50 / 1920 * 100cqw);
+    text-shadow: 0 0 calc(10 / 1920 * 100cqw) rgba(255, 255, 255, 0.5);
+}
+
+/* 第 2、3 欄沒有上面的小字：多留小字的高度（41 + 19 + 8），三欄的大字才會同高 */
+.brand--viking-river .feature-item:not(:first-child) .feature-key {
+    margin-top: calc(68 / 1920 * 100cqw);
+}
+
+/* 兩行大字中間：固定高 51，英文靠下，三欄才會同高 */
+.brand--viking-river .feature-mid {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: calc(51 / 1920 * 100cqw);
+    padding-bottom: calc(10 / 1920 * 100cqw);
+}
+
+/* 第 1 欄英文只有一行，比其他欄低一點 */
+.brand--viking-river .feature-item:first-child .feature-mid {
+    padding-bottom: calc(5 / 1920 * 100cqw);
+}
+
+/* 與 */
+.brand--viking-river .feature-and {
+    margin-bottom: calc(5 / 1920 * 100cqw);
+    font-size: calc(19 / 1920 * 100cqw);
+    text-align: center;
+}
+
+.brand--viking-river .feature-en {
+    margin-left: calc(2 / 1920 * 100cqw);
+    font-size: calc(11 / 1920 * 100cqw);
+    line-height: 1.18; /* 行距 13 */
+    letter-spacing: 0.45em;
+    white-space: nowrap;
+}
+
+/* 大字下面的小字 */
+.brand--viking-river .feature-zh {
+    margin-top: calc(12 / 1920 * 100cqw);
+    line-height: 1;
+    letter-spacing: 0.04em;
+}
+
+/* 照片是膠囊形（設計稿的遮罩，寬 214、高 167） */
+.brand--viking-river .feature-img {
+    margin-top: calc(39 / 1920 * 100cqw);
+    border-radius: 999px;
+}
+
+@media (max-width: 768px) {
+    /* 間距、左右留白改回 brand.css 的手機版（滿版），不然滑動區只有電腦版那麼窄 */
+    .brand--viking-river .features {
+        margin-top: calc(52 / 450 * 100cqw);
+        padding: calc(69 / 450 * 100cqw) 0 calc(61 / 450 * 100cqw);
+    }
+
+    .brand--viking-river .features-inner {
+        margin-left: 0;
+    }
+
+    /* 手機的字是電腦版的 0.875 倍（同公主頁） */
+    .brand--viking-river .feature-num {
+        margin-top: 0;
+        font-size: calc(46 / 450 * 100cqw);
+    }
+
+    .brand--viking-river .feature-pre {
+        margin-top: calc(28 / 450 * 100cqw);
+        font-size: calc(17 / 450 * 100cqw);
+    }
+
+    .brand--viking-river .feature-key {
+        margin-top: calc(8 / 450 * 100cqw);
+        font-size: calc(44 / 450 * 100cqw);
+        text-shadow: 0 0 calc(9 / 450 * 100cqw) rgba(255, 255, 255, 0.5);
+    }
+
+    /* 同電腦版：28 + 17 + 8 */
+    .brand--viking-river .feature-item:not(:first-child) .feature-key {
+        margin-top: calc(53 / 450 * 100cqw);
+    }
+
+    .brand--viking-river .feature-mid {
+        height: calc(47 / 450 * 100cqw);
+        padding-bottom: calc(9 / 450 * 100cqw);
+    }
+
+    .brand--viking-river .feature-item:first-child .feature-mid {
+        padding-bottom: calc(5 / 450 * 100cqw);
+    }
+
+    .brand--viking-river .feature-and {
+        margin-bottom: calc(4 / 450 * 100cqw);
+        font-size: calc(17 / 450 * 100cqw);
+    }
+
+    .brand--viking-river .feature-en {
+        margin-left: calc(2 / 450 * 100cqw);
+        font-size: calc(11 / 450 * 100cqw);
+        letter-spacing: 0.3em; /* 再寬會比大字還寬，把大字推歪 */
+    }
+
+    .brand--viking-river .feature-zh {
+        margin-top: calc(9 / 450 * 100cqw);
+    }
+
+    .brand--viking-river .feature-img {
+        margin-top: calc(22 / 450 * 100cqw);
+    }
+}
+
+/* ---------- 02 小檔案：遊輪氛圍、適合旅客 ----------
+   .profile 裡面全部 position: absolute（brand.css），top = 設計稿 y − 2477。
+   三大特色底在 y = 2477，大照片底 4418。手機版改回由上往下排，top、left 不會有作用 */
+
+.brand--viking-river .profile {
+    aspect-ratio: 1350 / 1941;
+}
+
+/* 膠囊是黑底、白字、沒有外框 */
+.brand--viking-river .profile-tag {
+    border: 0;
+    background: #000;
+    color: #fff;
+}
+
+.brand--viking-river .profile-tag--mood {
+    top: calc(147 / 1920 * 100cqw); /* 2624 */
+}
+
+.brand--viking-river .profile-tag--guest {
+    top: calc(989 / 1920 * 100cqw); /* 3466 */
+}
+
+.brand--viking-river .profile-lead--mood {
+    top: calc(222 / 1920 * 100cqw); /* 字頂 2709 */
+}
+
+.brand--viking-river .profile-lead--guest {
+    top: calc(1059 / 1920 * 100cqw); /* 字頂 3550 */
+}
+
+.brand--viking-river .profile-photos {
+    top: calc(356 / 1920 * 100cqw); /* 2833 */
+}
+
+.brand--viking-river .profile-en--mood {
+    top: calc(441 / 1920 * 100cqw); /* 字頂 2922 */
+}
+
+.brand--viking-river .profile-en--guest {
+    left: calc(917 / 1920 * 100cqw);
+    top: calc(1184 / 1920 * 100cqw); /* 字頂 3665 */
+}
+
+.brand--viking-river .profile-glacier {
+    top: calc(1252 / 1920 * 100cqw); /* 3729 */
+}
+
+@media (max-width: 768px) {
+    .brand--viking-river .profile {
+        aspect-ratio: auto;
+    }
+}
+
+/* ---------- 區塊標題置中 ----------
+   這頁的標題中心在 x = 675，就是面板正中間，不用像公主頁右邊多留 42 */
+.brand--viking-river .brand-heading--center {
+    padding-right: 0;
+}
+
+/* ---------- 章節側欄 ----------
+   「一價全包服務」有 6 個字，白色膠囊要往左加寬才包得住（同維京遊輪頁）。
+   只改電腦版：手機版的膠囊寬度本來就由文字撐開。側欄在 .brand 外面，所以用 vw */
+@media (min-width: 769px) {
+    .brand--viking-river .brand-sidebar-item:nth-child(3) .brand-sidebar-link.is-active::before {
+        left: calc(-150 / 1920 * 100vw);
+    }
+}
+
+/* 03 一價全包服務：和維京遊輪頁共用，樣式在 brand.css（.included-*） */
+
+/* ---------- 04 明星設施 ----------
+   只有 2 張（x = 200、715），左上、右上圓角，位置同 brand.css 的上排。
+   底色是淺米色、字是深色。 */
+
+/* 一價全包底 5215 → 標題 5480；米色底到 y = 6420 */
+.brand--viking-river .facilities {
+    padding: calc(265 / 1920 * 100cqw) 0 calc(98 / 1920 * 100cqw);
+}
+
+/* 米色底從 y = 5840 開始，左上角大圓角同 brand.css */
+.brand--viking-river .facilities::before {
+    top: calc(625 / 1920 * 100cqw);
+    background: #f4ebdf;
+}
+
+.brand--viking-river .facility-head {
+    gap: calc(11 / 1920 * 100cqw);
+}
+
+/* 說明比公主頁窄一點，換行位置才會和設計稿相同（每行 23、22 個字） */
+.brand--viking-river .facility-desc {
+    max-width: calc(368 / 1920 * 100cqw);
+}
+
+.brand--viking-river .facility-item:nth-child(2) .facility-desc {
+    max-width: calc(353 / 1920 * 100cqw);
+}
+
+/* 英文都只有一行，不用保留兩行高度 */
+.brand--viking-river .facility-en {
+    min-height: 0;
+    margin-top: calc(11 / 1920 * 100cqw);
+}
+
+@media (max-width: 768px) {
+    /* 手機版：整區淺米色底、深色字（brand.css 是深藍底白字） */
+    .brand--viking-river .facilities {
+        padding: calc(70 / 450 * 100cqw) 0 calc(55 / 450 * 100cqw);
+        background: #f4ebdf;
+    }
+
+    .brand--viking-river .facilities .brand-heading,
+    .brand--viking-river .facility-item {
+        color: #222;
+    }
+
+    /* 米色底上的英文改深一點的棕色才看得清楚 */
+    .brand--viking-river .facility-en {
+        margin-top: calc(10 / 450 * 100cqw);
+        color: #a5815e;
+    }
+
+    .brand--viking-river .facility-head {
+        gap: calc(14 / 450 * 100cqw);
+    }
+
+    /* 兩張都要寫：上面第 2 張的電腦版寬度才蓋得掉 */
+    .brand--viking-river .facility-item:nth-child(n) .facility-desc {
+        max-width: calc(248 / 450 * 100cqw);
+    }
+}
+
+/* ---------- 05 餐廳介紹 ----------
+   版面同公主頁（3 欄）。只有第 1 格有英文和名稱，第 2、3 格是接續的說明 */
+
+/* 米色底底部 6420 → 標題 6614 */
+.brand--viking-river .dining {
+    padding-top: calc(194 / 1920 * 100cqw);
+}
+
+.brand--viking-river .dining-list {
+    margin-top: calc(64 / 1920 * 100cqw);
+}
+
+/* 固定英文的行高（13），下面才算得出第 2、3 格要補多少 */
+.brand--viking-river .dining-en {
+    line-height: calc(13 / 1920 * 100cqw);
+}
+
+/* 第 2、3 格沒有英文：照片往下補「英文 13 + 間距 15」，三張照片才會同高 */
+.brand--viking-river .dining-item:not(:first-child) .dining-photo {
+    margin-top: calc(28 / 1920 * 100cqw);
+}
+
+/* 免費：設計稿第 1 格比較低，改成三格同高 */
+.brand--viking-river .dining-price {
+    padding-top: calc(21 / 1920 * 100cqw);
+}
+
+/* 第 2、3 格沒有名稱：說明往下補「間距 38 + 名稱 28.6 + 間距 22」，三段說明才會同高 */
+.brand--viking-river .dining-item:not(:first-child) .dining-desc {
+    margin-top: calc(88.6 / 1920 * 100cqw);
+}
+
+@media (max-width: 768px) {
+    /* 上方距離改回 brand.css 的手機版 */
+    .brand--viking-river .dining {
+        padding-top: calc(92 / 450 * 100cqw);
+    }
+
+    .brand--viking-river .dining-list {
+        margin-top: calc(8 / 450 * 100cqw);
+    }
+
+    .brand--viking-river .dining-en {
+        line-height: calc(13 / 450 * 100cqw);
+    }
+
+    /* 同電腦版：英文 13 + 間距 3，左右滑時照片高度才不會跳動 */
+    .brand--viking-river .dining-item:not(:first-child) .dining-photo {
+        margin-top: calc(16 / 450 * 100cqw);
+    }
+
+    .brand--viking-river .dining-price {
+        padding-top: calc(8 / 450 * 100cqw);
+    }
+
+    /* 手機一次只看一張，不用和第 1 格對齊，說明直接接在照片下面 */
+    .brand--viking-river .dining-item:not(:first-child) .dining-desc {
+        margin-top: calc(16 / 450 * 100cqw);
+    }
+}
+
+/* ---------- 06 艙房亮點 ----------
+   版面同公主頁（3 欄），共 7 張（3 + 3 + 1）：前 2 張是特色（照片上壓手寫英文 SVG），
+   後 5 張是艙房型錄（黑色英文標籤、條列）。照片圓角同 brand.css（左欄左上、右欄右下）。
+   這是最後一區，下方要留白 */
+
+/* 餐廳「免費」底線 7288 → 標題 7472；下方留白各品牌頁統一 128 */
+.brand--viking-river .cabins {
+    padding: calc(183 / 1920 * 100cqw) 0 calc(128 / 1920 * 100cqw);
+}
+
+.brand--viking-river .cabin-list {
+    row-gap: calc(46 / 1920 * 100cqw);
+    margin-top: calc(62 / 1920 * 100cqw);
+}
+
+/* 手寫英文：位置是設計稿上相對照片左上角的距離，寬度 = SVG 原始寬度 */
+.brand--viking-river .cabin-script--river-views {
+    left: calc(113 / 1920 * 100cqw);
+    top: calc(231 / 1920 * 100cqw);
+    width: calc(252 / 1920 * 100cqw);
+}
+
+.brand--viking-river .cabin-script--room-to-choose {
+    left: calc(96 / 1920 * 100cqw);
+    top: calc(232 / 1920 * 100cqw);
+    width: calc(286 / 1920 * 100cqw);
+}
+
+/* 條列比 brand.css 寬一點點，「…浴袍及拖」才放得進一行（同設計稿） */
+.brand--viking-river .cabin-points {
+    max-width: calc(308 / 1920 * 100cqw);
+}
+
+/* 第 2 排（第 4～6 張）：第 4 張的名稱有兩行，另外兩張也保留兩行高度，條列才會同高 */
+.brand--viking-river .cabin-item:nth-child(n + 4):nth-child(-n + 6) .cabin-name {
+    max-width: calc(366 / 1920 * 100cqw); /* 換行位置同設計稿（…無外部踏／出空間） */
+    min-height: 2.4em; /* 行高 1.2 × 2 行 */
+    margin-top: calc(33 / 1920 * 100cqw);
+    line-height: 1.2;
+}
+
+@media (max-width: 768px) {
+    /* 上方距離改回 brand.css 的手機版；下方留白各品牌頁統一 126.9 */
+    .brand--viking-river .cabins {
+        padding: calc(151 / 450 * 100cqw) 0 calc(126.9 / 450 * 100cqw);
+    }
+
+    .brand--viking-river .cabin-list {
+        margin-top: calc(11.4 / 450 * 100cqw);
+    }
+
+    /* 手機版沒有設計稿：照片寬 342.5（電腦版 379.5），手寫英文的位置、大小都照比例縮小（× 0.9） */
+    .brand--viking-river .cabin-script--river-views {
+        left: calc(103 / 450 * 100cqw);
+        top: calc(205 / 450 * 100cqw);
+        width: calc(227 / 450 * 100cqw);
+    }
+
+    .brand--viking-river .cabin-script--room-to-choose {
+        left: calc(86 / 450 * 100cqw);
+        top: calc(205 / 450 * 100cqw);
+        width: calc(257 / 450 * 100cqw);
+    }
+
+    .brand--viking-river .cabin-points {
+        max-width: calc(308 / 450 * 100cqw);
+    }
+
+    /* 一次只看一張，不用保留兩行高度 */
+    .brand--viking-river .cabin-item:nth-child(n + 4):nth-child(-n + 6) .cabin-name {
+        max-width: none;
+        min-height: 0;
+        margin-top: calc(25.5 / 450 * 100cqw);
+    }
+}
