@@ -456,6 +456,12 @@
         background: #e1dad1;
     }
 
+    /* 米色底，字改回和電腦版一樣的深色（brand.css 手機版是深藍底白字） */
+    .brand--ej .facilities .brand-heading,
+    .brand--ej .facility-item {
+        color: #222;
+    }
+
     /* 左右留白改回 brand.css 的手機版 */
     .brand--ej .facility-list {
         padding-left: calc(29 / 450 * 100cqw);

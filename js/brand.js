@@ -199,7 +199,7 @@
     /* ---------- 手機版頁首：依捲動方向切換樣式 ----------
        在最頂端：不加 class（頁籤列，背景不透明）
        往上滑：.is-scrolled（頁籤列，白色漸層背景）
-       往下滑：.is-scrolled + .is-down（產品推薦、報名遊輪講座）
+       往下滑：.is-scrolled + .is-down（點我看行程、報名遊輪講座）
        電腦版的 CSS 沒有用到這兩個 class，所以電腦版不受影響。 */
     var head = document.querySelector(".brand-head");
     var lastY = window.scrollY;

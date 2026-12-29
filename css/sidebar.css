@@ -43,12 +43,12 @@
         display: none;
     }
 
-    /* 淺灰半透明圓角框 */
+    /* 淺灰圓角框 */
     .main_sidebar .main_sidebar_ul {
         margin: 0;
         padding: 35px 0;
         border-radius: 10px 0 0 10px;
-        background: rgba(236, 236, 236, 0.9);
+        background: #eeeeee;
     }
 
     /* ---------- 每一個項目 ---------- */
@@ -121,7 +121,7 @@
     .main_sidebar .ms_item_list_ol {
         top: 60%;
         border-radius: 5px;
-        background: rgba(236, 236, 236, 0.9);
+        background: #eeeeee;
     }
 
     .main_sidebar .ms_item_list_ol-list {
@@ -139,6 +139,13 @@
         margin: 0 auto;
     }
 
+    /* 分享資訊的圖示（LINE、FB、複製連結）：和下面的文字留 5px */
+    .main_sidebar .item-share-line,
+    .main_sidebar .item-share-fb,
+    .main_sidebar .item-share-link {
+        margin-bottom: 5px;
+    }
+
     /* 最愛清單 */
     .main_sidebar .collect {
         right: 90px;
@@ -148,7 +155,7 @@
     /* 顏色和側邊欄一致：淺灰底、深色箭頭 */
     .gotop {
         border: 1px solid #c8c8c8; /* 和參考頁一樣的淺灰細框 */
-        background: rgba(236, 236, 236, 0.9);
+        background: #eeeeee;
         color: #161717; /* 箭頭用 currentColor，跟著文字顏色 */
         opacity: 1;
     }

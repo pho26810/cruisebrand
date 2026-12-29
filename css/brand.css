@@ -189,7 +189,7 @@
     background: linear-gradient(to bottom, #133861 0%, #02627c 100%);
 }
 
-/* 目前品牌下方的「產品推薦⚓」 */
+/* 目前品牌下方的「點我看行程」（點了捲到產品推薦區） */
 .brand-subnav {
     position: absolute;
     left: 50%;
@@ -197,22 +197,25 @@
     transform: translateX(-50%);
     display: flex;
     align-items: center;
-    gap: calc(4 / 1920 * 100cqw);
-    margin-top: calc(12 / 1920 * 100cqw);
-    padding-bottom: calc(5 / 1920 * 100cqw);
-    border-bottom: 1px solid var(--navy);
-    font-size: calc(16 / 1920 * 100cqw);
+    gap: calc(4.5 / 1920 * 100cqw);
+    width: max-content; /* 寬度＝圖示＋文字，底線才會剛好蓋滿（不寫的話會漏算圖示） */
+    margin-top: calc(11 / 1920 * 100cqw);
+    padding-bottom: calc(2 / 1920 * 100cqw);
+    border-bottom: 1px solid #02627c;
+    font-size: calc(17 / 1920 * 100cqw);
     font-weight: 700;
     white-space: nowrap;
-    color: var(--navy);
+    color: #02627c; /* 同膠囊漸層下端的藍綠；圖示 icon-like.svg 裡也是這個色碼，改色要一起改 */
     text-decoration: none;
 }
 
+/* 按讚圖示：高度由圖片比例決定 */
 .brand-subnav-icon {
-    width: calc(14 / 1920 * 100cqw);
+    width: calc(21 / 1920 * 100cqw);
+    height: auto;
 }
 
-/* 錨點小圖示（頁籤下方、側欄共用），線條顏色跟著文字顏色 */
+/* 錨點小圖示（章節側欄用），線條顏色跟著文字顏色 */
 .icon-anchor {
     fill: none;
     stroke: currentColor;
@@ -307,15 +310,15 @@
     /* 手機版頁首有三種狀態（js/brand.js 依捲動方向切換 class）：
        - 在最頂端：沒有 class，頁籤列＋×，背景不透明（就是面板的白底）
        - 往上滑：.is-scrolled，頁籤列＋×，白色漸層背景（設計稿「次頁面_m 3」）
-       - 往下滑：.is-scrolled.is-down，×＋產品推薦、報名遊輪講座（設計稿「次頁面_m 2」）
+       - 往下滑：.is-scrolled.is-down，×＋點我看行程、報名遊輪講座（設計稿「次頁面_m 2」）
        sticky：平常跟著版面走，捲到 top 指定的位置就停住，所以不會讓下面的內容跳動。
-       top 設 -53px，停住時的位置剛好和 margin-top 上移後一樣，畫面不會跳一下。
-       設計稿的 y 是從畫面頂端算，換到頁首裡面要再加 53px。 */
+       網站標頭（.topbanner）固定在畫面最上面、高 53px，會蓋住頁首的最上面 53px，
+       所以頁首裡的 ×、頁籤、按鈕都寫成「比例 + 53px」，從標頭下緣開始算；三種狀態的位置都一樣。 */
     .brand-head {
-        top: -53px;
+        top: 0;
         background: none; /* 不用電腦版的底色，停住時改用下面 ::before 的白色漸層 */
-        height: calc(167 / 450 * 100cqw);
-        margin-top: -53px; /* 整個頁首往上移 53px（下面的內容一起上移）；固定 px，不跟著畫面寬度縮放 */
+        height: calc(106 / 450 * 100cqw + 53px);
+        margin-top: -53px; /* 頁首往上移到畫面最上面，前 53px 在網站標頭後面；固定 px，不跟著畫面寬度縮放 */
     }
 
     /* 停住時頁首下半部是透明的：頁首本身不接收點擊，只有裡面的按鈕可以點，底下的內容才點得到 */
@@ -355,7 +358,7 @@
     .brand-tabs {
         left: 0;
         right: 0;
-        top: calc(101 / 450 * 100cqw);
+        top: calc(40 / 450 * 100cqw + 53px);
         overflow-x: auto;
         scrollbar-width: none; /* 隱藏捲軸（Firefox） */
     }
@@ -394,31 +397,20 @@
 
     .brand-close {
         left: calc(410 / 450 * 100cqw);
-        top: calc(70 / 450 * 100cqw);
+        top: calc(8 / 450 * 100cqw + 53px);
         width: calc(19 / 450 * 100cqw);
     }
 
-    /* 停住時的位置照設計稿：頁籤 y = 54、× 在 411, 21（再加上移的 53px） */
-    .brand-tabs,
-    .brand-close {
+    /* 往下滑時頁籤列淡出、往上滑時淡入 */
+    .brand-tabs {
         transition:
-            top 0.3s,
             opacity 0.3s,
             visibility 0.3s;
-    }
-
-    .brand-head.is-scrolled .brand-tabs {
-        top: calc(54 / 450 * 100cqw + 53px);
     }
 
     /* 停住時頁首背景是半透明漸層，非目前品牌的頁籤加白底，文字才不會和後面的內容混在一起 */
     .brand-head.is-scrolled .brand-tab:not(.is-active) {
         background: #fff;
-    }
-
-    .brand-head.is-scrolled .brand-close {
-        left: calc(411 / 450 * 100cqw);
-        top: calc(21 / 450 * 100cqw + 53px);
     }
 
     /* 往下滑：頁籤列淡出 */
@@ -427,12 +419,12 @@
         opacity: 0;
     }
 
-    /* 產品推薦、報名遊輪講座：只在往下滑時出現 */
+    /* 點我看行程、報名遊輪講座：只在往下滑時出現 */
     .brand-mbtns {
         position: absolute;
         left: calc(21 / 450 * 100cqw);
         right: calc(20 / 450 * 100cqw);
-        top: calc(55 / 450 * 100cqw + 53px);
+        top: calc(40 / 450 * 100cqw + 53px); /* 同頁籤列 */
         display: flex;
         gap: calc(11 / 450 * 100cqw);
         visibility: hidden;
@@ -461,7 +453,7 @@
         text-decoration: none;
     }
 
-    /* 產品推薦：白底深藍框 */
+    /* 點我看行程：白底深藍框、藍綠字 */
     .brand-mbtn--line {
         background: #fff;
         color: #02627c;
@@ -475,8 +467,8 @@
     }
 
     .brand-mbtn-icon {
-        width: calc(19.5 / 450 * 100cqw);
-        height: calc(23 / 450 * 100cqw);
+        width: calc(24 / 450 * 100cqw);
+        height: auto; /* 由圖片比例決定 */
     }
 }
 
@@ -609,10 +601,10 @@
     scroll-margin-top: calc(173 / 1920 * 100cqw + 53px);
 }
 
-/* 手機版：點錨點跳到區塊時，區塊頂端留出頁首的高度（134），標題才不會被蓋住 */
+/* 手機版：點錨點跳到區塊時，區塊頂端留出頁首的高度（106 ＋ 網站標頭 53px），標題才不會被蓋住 */
 @media (max-width: 768px) {
     .brand-section {
-        scroll-margin-top: calc(134 / 450 * 100cqw);
+        scroll-margin-top: calc(106 / 450 * 100cqw + 53px);
     }
 }
 
@@ -1458,11 +1450,12 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center; /* 文字垂直置中 */
     flex-shrink: 0;
     width: calc(91 / 1920 * 100cqw);
     aspect-ratio: 91 / 65;
     margin-bottom: calc(-10 / 1920 * 100cqw);
-    padding: calc(4 / 1920 * 100cqw) calc(3 / 1920 * 100cqw) 0 0;
+    padding: 0 calc(3 / 1920 * 100cqw) calc(16 / 1920 * 100cqw) 0; /* 下方留 16：避開尾巴，文字才會在紅色部分的正中間 */
     background: url("../images/brand/badge-free.svg") center / 100% 100% no-repeat;
     font-size: calc(21 / 1920 * 100cqw);
     font-weight: 700;
@@ -1471,7 +1464,7 @@
 }
 
 .facility-badge-en {
-    margin-bottom: calc(5 / 1920 * 100cqw);
+    margin-bottom: calc(2 / 1920 * 100cqw);
     font-family: "Perpetua Titling MT", serif;
     font-size: calc(11 / 1920 * 100cqw);
     text-transform: uppercase;
@@ -1479,7 +1472,6 @@
 
 /* 自費：外框膠囊，框線跟著文字顏色 */
 .facility-badge--paid {
-    justify-content: center;
     width: calc(85 / 1920 * 100cqw);
     aspect-ratio: 85 / 56;
     margin-bottom: calc(-6 / 1920 * 100cqw);
@@ -1606,12 +1598,12 @@
     .facility-badge {
         width: calc(91 / 450 * 100cqw);
         margin-bottom: calc(-10 / 450 * 100cqw);
-        padding: calc(4 / 450 * 100cqw) calc(3 / 450 * 100cqw) 0 0;
+        padding: 0 calc(3 / 450 * 100cqw) calc(16 / 450 * 100cqw) 0;
         font-size: calc(21 / 450 * 100cqw);
     }
 
     .facility-badge-en {
-        margin-bottom: calc(5 / 450 * 100cqw);
+        margin-bottom: calc(2 / 450 * 100cqw);
         font-size: calc(11 / 450 * 100cqw);
     }
 
