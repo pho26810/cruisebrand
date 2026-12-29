@@ -346,10 +346,10 @@
 }
 
 /* ---------- 03 全包式探險遊輪體驗 ----------
-   版面、圖示和維京兩頁的「一價全包服務」相同（brand.css 的 .included-*），整區往左 27 */
+   版面同維京兩頁的「一價全包服務」（brand.css 的 .included-*），但有 9 項：3 欄 3 列 */
 
 .brand--hx .included {
-    padding-top: calc(182 / 1920 * 100cqw); /* 大照片底 4406 → 標題 4588 */
+    padding-top: calc(250 / 1920 * 100cqw); /* 大照片底 4406 → 標題 4656 */
 }
 
 /* 標題中心在 x = 647 */
@@ -357,14 +357,46 @@
     padding-right: calc(56 / 1920 * 100cqw);
 }
 
-/* 三欄中心在 x = 338、649、960 */
+/* 三欄中心在 x = 334、648、978，間距不相等，所以三欄寬度也不同（fr 依數字比例分配寬度） */
 .brand--hx .included-list {
-    margin-left: calc(182.5 / 1920 * 100cqw);
+    grid-template-columns: 311fr 318fr 341fr;
+    width: calc(970 / 1920 * 100cqw);
+    margin-left: calc(178.5 / 1920 * 100cqw);
 }
 
 /* 上排：說明有一行也有兩行，一律保留兩行高度，下面的大字才會同高 */
 .brand--hx .included-item:nth-child(-n + 3) .included-desc {
     min-height: calc(50 / 1920 * 100cqw);
+}
+
+/* 第 3 排：和第 2 排的距離比 row-gap 少 10 */
+.brand--hx .included-item:nth-child(n + 7) {
+    margin-top: calc(-10 / 1920 * 100cqw);
+}
+
+/* HX 專用圖示的寬度 = SVG 原始寬度 */
+.brand--hx .included-icon-img--hx-drinks {
+    width: calc(223 / 1920 * 100cqw);
+}
+
+.brand--hx .included-icon-img--hx-deck {
+    width: calc(173 / 1920 * 100cqw);
+}
+
+.brand--hx .included-icon-img--hx-expedition {
+    width: calc(148 / 1920 * 100cqw);
+}
+
+.brand--hx .included-icon-img--hx-gear {
+    width: calc(114 / 1920 * 100cqw);
+}
+
+.brand--hx .included-icon-img--hx-science {
+    width: calc(53 / 1920 * 100cqw);
+}
+
+.brand--hx .included-icon-img--hx-photographer {
+    width: calc(68 / 1920 * 100cqw);
 }
 
 @media (max-width: 768px) {
@@ -378,7 +410,18 @@
     }
 
     .brand--hx .included-list {
+        grid-template-columns: repeat(2, 1fr);
+        width: auto;
         margin-left: calc(20 / 450 * 100cqw);
+    }
+
+    .brand--hx .included-item:nth-child(n + 7) {
+        margin-top: 0;
+    }
+
+    /* 第 9 個單獨一排：從第 1 條格線跨到最後一條，內容就會在正中間 */
+    .brand--hx .included-item:nth-child(9) {
+        grid-column: 1 / -1;
     }
 
     /* 手機版一排 2 個：只有第 1 排（第 1、2 個）有兩行說明，第 3 個不用留。
@@ -390,19 +433,44 @@
     .brand--hx .included-item:nth-child(3) .included-desc {
         min-height: 0;
     }
+
+    /* 飲料圖示原寬 223，一欄只有 205，所以縮小 */
+    .brand--hx .included-icon-img--hx-drinks {
+        width: calc(190 / 450 * 100cqw);
+    }
+
+    .brand--hx .included-icon-img--hx-deck {
+        width: calc(173 / 450 * 100cqw);
+    }
+
+    .brand--hx .included-icon-img--hx-expedition {
+        width: calc(148 / 450 * 100cqw);
+    }
+
+    .brand--hx .included-icon-img--hx-gear {
+        width: calc(114 / 450 * 100cqw);
+    }
+
+    .brand--hx .included-icon-img--hx-science {
+        width: calc(53 / 450 * 100cqw);
+    }
+
+    .brand--hx .included-icon-img--hx-photographer {
+        width: calc(68 / 450 * 100cqw);
+    }
 }
 
 /* ---------- 04 明星設施 ----------
    共 7 張（2 + 3 + 2），第 7 張是探險者酒吧的第 2 張照片，沒有名稱和說明。位置同 brand.css */
 
-/* 上一區底 5139 → 標題 5400；深藍底到 y = 7997 */
+/* 上一區底 5430 → 標題 5733；深藍底到 y = 8330 */
 .brand--hx .facilities {
-    padding: calc(261 / 1920 * 100cqw) 0 calc(62 / 1920 * 100cqw);
+    padding: calc(303 / 1920 * 100cqw) 0 calc(62 / 1920 * 100cqw);
 }
 
-/* 深藍底從 y = 5870 開始，左上角大圓角同 brand.css */
+/* 深藍底從 y = 6203 開始，左上角大圓角同 brand.css */
 .brand--hx .facilities::before {
-    top: calc(731 / 1920 * 100cqw);
+    top: calc(773 / 1920 * 100cqw);
     background: #202835;
 }
 
