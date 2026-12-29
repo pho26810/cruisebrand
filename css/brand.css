@@ -1614,7 +1614,36 @@
         font-size: calc(20 / 450 * 100cqw);
     }
 
+    /* 免費標籤移到照片右上角（自費標籤不移，維持在名稱旁邊）。
+       :not(:has(...)) 的意思是「裡面沒有自費標籤的標題列」。
+       display: contents 讓標題列這一層消失，名稱和標籤直接變成卡片的項目，
+       再用 order 排順序：名稱、說明（0）→ 標籤（1）→ 照片、英文（2） */
+    .facility-head:not(:has(.facility-badge--paid)) {
+        display: contents;
+    }
+
+    /* 上方留 26.4：標題列原本由標籤撐到 55 高，標籤移走後補回來，名稱的位置才不變 */
+    .facility-head:not(:has(.facility-badge--paid)) .facility-name {
+        margin-top: calc(26.4 / 450 * 100cqw);
+        padding: 0 calc(19 / 450 * 100cqw);
+    }
+
+    /* 靠右留 19；標籤高 65，負的 margin-bottom 讓照片往上 50，所以標籤凸出照片上緣 15 */
+    .facility-head:not(:has(.facility-badge--paid)) .facility-badge {
+        position: relative;
+        z-index: 1; /* 疊在照片上面 */
+        order: 1;
+        align-self: flex-end;
+        margin: 0 calc(19 / 450 * 100cqw) calc(-50 / 450 * 100cqw) 0;
+    }
+
+    .facility-photo,
+    .facility-en {
+        order: 2;
+    }
+
     .facility-text {
+        flex-grow: 1; /* 佔滿剩下的高度，把標籤和照片推到底，每張照片才會對齊 */
         margin-top: calc(23 / 450 * 100cqw);
         padding-bottom: calc(30 / 450 * 100cqw);
     }

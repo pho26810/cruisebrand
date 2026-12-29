@@ -564,15 +564,19 @@
         padding-left: calc(66.5 / 450 * 100cqw);
     }
 
-    /* 手機版是左右滑的清單（overflow-x: auto），往上凸出的標籤會被切掉，
-       所以改回 brand.css 的寫法：標籤底邊對齊名稱底邊 */
-    .brand--ej .ej-shop-head {
-        align-items: flex-end;
-        gap: calc(8 / 450 * 100cqw);
+    /* 免費標籤移到照片右上角，位置同明星設施（靠右 19、凸出照片上緣 15）。
+       文字區塊佔滿剩下的高度，底邊就是照片上緣，標籤以它為基準往下 50（標籤高 65 − 15） */
+    .brand--ej .shop-text {
+        position: relative;
+        z-index: 1; /* 標籤要疊在照片上面 */
+        flex-grow: 1;
     }
 
     .brand--ej .ej-shop-head .facility-badge {
-        margin: 0 0 calc(-10 / 450 * 100cqw);
+        position: absolute;
+        right: calc(19 / 450 * 100cqw);
+        bottom: calc(-50 / 450 * 100cqw);
+        margin: 0;
     }
 }
 

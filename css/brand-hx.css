@@ -865,8 +865,17 @@
         scroll-snap-align: none;
     }
 
-    .brand--hx .activities .facility-head {
-        gap: calc(14 / 450 * 100cqw);
+    /* 免費標籤在照片右上角（寫在 brand.css 的手機版），照片和英文要排在標籤後面 */
+    .brand--hx .activity-photo,
+    .brand--hx .activity-photos,
+    .brand--hx .activity-item .club-en {
+        order: 2;
+    }
+
+    /* 科學船活動有 3 張照片，標籤放在第 1 張的右上角：285.6 − 右邊 19 − 標籤寬 91 = 175.6 */
+    .brand--hx .activity-item--boat .facility-head .facility-badge {
+        align-self: flex-start;
+        margin-left: calc(175.6 / 450 * 100cqw);
     }
 
     .brand--hx .activity-text {
