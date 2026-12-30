@@ -51,9 +51,16 @@ BBC 不要露出的元素，請加上 class `.no_bbc`。
 - 英文小字用 Perpetua Titling MT Light（`font/Perpetua Titling MT/PERTILI.woff2`（由 `PERTILI.TTF` 以 `woff2_compress` 轉出）），以 `@font-face` 寫在 `base.css`，`font-weight: 300`。品牌分頁的英文小字用 Bold（`PERTIBD.woff2`，由 `PERTIBD.TTF` 以 npm 套件 `ttf2woff2` 轉出），`font-weight: 700`。兩種粗細的網頁使用授權都已確認。
 - 上線後若英文字型或圖片沒出現，檢查 IIS 是否有 `.woff2`（`font/woff2`）與 `.webp`（`image/webp`）的 MIME 類型。
 
-## 網站右側側邊欄（`.main_sidebar`）
+## 首頁專用側邊欄（`.side-nav`）
 
-- HTML 由公司的 `header_sidebar.asp` 產生，不改公用檔；外觀與滑入效果寫在本機的 `css/sidebar.css`、`js/sidebar.js`、`images/sidebar/`（參考 `https://www.bwt.com.tw/action/theme/europe2026/`），首頁和品牌頁共用。`sidebar.css` 必須在 header 引用之後、`brand.css` 之前載入。
+- 只有首頁用，和品牌頁的公司側邊欄（下一節）完全分開：HTML 寫在 `index.html` 底部，樣式 `css/sidebar-home.css`，JS `js/sidebar-home.js`；首頁不載入 `sidebar.css`、`sidebar.js`，並隱藏公司的 `.main_sidebar` 和 `.mobile_footer .bottom-bar`。設計稿：Figma `Br1vSnrDS4EwLniUacvZBO` 的 `3:111`、`3:130`（電腦）、`4:376`、`4:395`（手機）。
+- 4 項：查看遊輪產品（8 個分類，**網址未提供，目前是 `href="#"`**）、報名遊輪講座（藍色流動漸層，新分頁）、聯絡我們、分享資訊（展開後的內容沿用公司原本的樣子，圖示在 `images/sidebar/`，手機版用 `bar-*.png`；手機版文字是「FB客服」「Facebook」，電腦版是「FB私訊」「FB」，用 `.side-nav-word--m`／`--pc` 切換）。
+- 961px 以上是右側直條（捲過主視覺 50% 加 `.is-shown` 滑入，滑鼠移上去展開）；960px 以下是底部橫條（載入 3.8 秒後滑上來，點擊展開，✕ 或點外面關閉）。展開的項目加 `.is-open`，灰色膠囊底是「目前選中」；分類 hover 時往上浮 9px。
+- 分享的網址是目前頁面（公司手機版橫條分享的是固定網址，不沿用）。
+
+## 網站右側側邊欄（`.main_sidebar`，品牌頁用）
+
+- HTML 由公司的 `header_sidebar.asp` 產生，不改公用檔；外觀與滑入效果寫在本機的 `css/sidebar.css`、`js/sidebar.js`、`images/sidebar/`（參考 `https://www.bwt.com.tw/action/theme/europe2026/`），只有品牌頁用（首頁於 2026-12-30 改用自己的 `.side-nav`）。`sidebar.css` 必須在 header 引用之後、`brand.css` 之前載入。
 - 平常藏在右邊外面，捲過主視覺（首頁 `.hero`、品牌頁 `.brand-kv`）高度 70% 後加 `.sidebar-effect` 滑入。769～960px 是底部橫條；768px 以下（電腦縮窄視窗，`www`）維持公司原本樣式。
 - 真正的手機會自動轉到 `m.bwt.com.tw`，輸出的是另一種 HTML：沒有 `.main_sidebar`，改為底部橫條 `.mobile_footer .bottom-bar`（公司樣式 `m.bwt.com.tw/Content/css/mobile_footer.css`，比本機 CSS 晚載入，所以選擇器要多寫 `.mobile_footer`）。外觀寫在 `sidebar.css` 最下面：白底、`nav-icons.png` 線條圖示、載入 3.8 秒後從底部滑入、彈窗加「✕」。聯絡與分享合併成一個按鈕是公司原本的設計。測手機版要用手機的 User-Agent，只縮窄視窗看到的是 `www` 版。
 - 內建的 top 按鈕隱藏，首頁和品牌頁都改用範本的 `.gotop`（`.is-shown` 時顯示，只有電腦版；顏色寫在 `sidebar.css`）。
@@ -90,7 +97,7 @@ BBC 不要露出的元素，請加上 class `.no_bbc`。
 - 手機版區域按鈕：未選中是漸層 `linear-gradient(to top, #012749, #063756)`，選中（`.map-tab.is-active`，JS 同時切換按鈕和區域的 `is-active`）是 `#075e80`。漸層屬於背景圖片，選中樣式要用 `background` 而不是 `background-color` 才蓋得掉。
 - 「報名遊輪講座」（每個品牌頁 2 個；首頁地圖上的圓形按鈕已於 2026-12-30 拿掉）連到 `https://www.bwt.com.tw/action/theme/cruiseslecture/index.asp`，一律用新分頁開啟（`target="_blank" rel="noopener"`），不然在品牌頁的 iframe 裡會直接取代品牌頁。
 
-- 首頁修改稿（2026-12-30）：Figma 檔 key `Br1vSnrDS4EwLniUacvZBO`，電腦版 `3:2`、手機版 `4:256`。使用者決定：電腦版只採用 scroll 按鈕和拿掉講座按鈕；手機版採用主視覺、地圖構圖、桂冠、地圖小標放大；波浪、區域按鈕顏色、側邊欄不改。手機版 `kv-m.webp`（900×1254）已換成使用者提供的圖（圖裡已含太陽）；`section01-m_bg_2x.webp`（900×1448）也已換成使用者提供的圖（不含地名），最上緣和青色浪的色差用 `.map-bg::after` 漸層接起來。
+- 首頁修改稿（2026-12-30）：Figma 檔 key `Br1vSnrDS4EwLniUacvZBO`，電腦版 `3:2`、手機版 `4:256`。使用者決定：電腦版只採用 scroll 按鈕和拿掉講座按鈕；手機版採用主視覺、地圖構圖、桂冠、地圖小標放大；波浪、區域按鈕顏色不改；側邊欄另外做成首頁專用的 `.side-nav`。手機版 `kv-m.webp`（900×1254）已換成使用者提供的圖（圖裡已含太陽）；`section01-m_bg_2x.webp`（900×1448）也已換成使用者提供的圖（不含地名），最上緣和青色浪的色差用 `.map-bg::after` 漸層接起來。
 
 ## 圖片
 

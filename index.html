@@ -19,8 +19,8 @@
         <link rel="stylesheet" href="css/base.css" type="text/css" />
         <link rel="stylesheet" href="css/default.css" type="text/css" />
         <link rel="stylesheet" href="css/style.css" type="text/css" />
-        <!-- 網站右側側邊欄的外觀、滑入效果 -->
-        <link rel="stylesheet" href="css/sidebar.css" type="text/css" />
+        <!-- 首頁專用側邊欄（品牌頁用的是 css/sidebar.css） -->
+        <link rel="stylesheet" href="css/sidebar-home.css" type="text/css" />
 
         <!-- /public裡有共用CSS和JS可以使用，如果需要其他版本可以放在自己資料夾內或使用cdn -->
         <!-- jquery的JS請勿再重複引用，引免造成版本錯誤!! -->
@@ -385,9 +385,119 @@
         </div>
         <script src="js/brand-layer.js"></script>
 
-        <!-- 回到頂端按鈕、網站右側側邊欄：捲過主視覺後出現 -->
+        <!-- 首頁專用側邊欄（電腦版在右側，平板、手機在畫面底部） -->
+        <nav class="side-nav" aria-label="快速選單">
+            <ul class="side-nav-list">
+                <!-- 8 個分類的網址還沒給，先寫 #，之後把 href 換成正確網址即可 -->
+                <li class="side-nav-item">
+                    <button class="side-nav-btn" type="button" aria-expanded="false" aria-controls="side-nav-product">
+                        <span class="side-nav-icon side-nav-icon--product"></span>
+                        <span class="side-nav-text">查看遊輪產品</span>
+                    </button>
+                    <div class="side-nav-panel" id="side-nav-product">
+                        <button class="side-nav-close" type="button" aria-label="關閉"></button>
+                        <ul class="side-nav-links side-nav-links--product">
+                            <li class="side-nav-links-item"><a class="side-nav-link" href="#">台灣<br />出發</a></li>
+                            <li class="side-nav-links-item"><a class="side-nav-link" href="#">日本<br />遊輪</a></li>
+                            <li class="side-nav-links-item"><a class="side-nav-link" href="#">亞洲<br />遊輪</a></li>
+                            <li class="side-nav-links-item"><a class="side-nav-link" href="#">美洲<br />遊輪</a></li>
+                            <li class="side-nav-links-item"><a class="side-nav-link" href="#">歐洲<br />遊輪</a></li>
+                            <li class="side-nav-links-item"><a class="side-nav-link" href="#">紐澳<br />遊輪</a></li>
+                            <li class="side-nav-links-item"><a class="side-nav-link" href="#">歐洲<br />河輪</a></li>
+                            <li class="side-nav-links-item"><a class="side-nav-link" href="#">極地<br />遊輪</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="side-nav-item">
+                    <a
+                        class="side-nav-btn"
+                        href="https://www.bwt.com.tw/action/theme/cruiseslecture/index.asp"
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        <span class="side-nav-icon side-nav-icon--lecture"></span>
+                        <span class="side-nav-text side-nav-text--lecture">報名遊輪講座</span>
+                    </a>
+                </li>
+                <li class="side-nav-item">
+                    <button class="side-nav-btn" type="button" aria-expanded="false" aria-controls="side-nav-contact">
+                        <span class="side-nav-icon side-nav-icon--contact"></span>
+                        <span class="side-nav-text">聯絡我們</span>
+                    </button>
+                    <div class="side-nav-panel side-nav-panel--icon" id="side-nav-contact">
+                        <button class="side-nav-close" type="button" aria-label="關閉"></button>
+                        <ul class="side-nav-links side-nav-links--icon">
+                            <li class="side-nav-links-item">
+                                <a class="side-nav-link" href="https://line.me/R/ti/p/%40bestwaytravel" target="_blank" rel="noopener">
+                                    <picture>
+                                        <source media="(max-width: 960px)" srcset="images/sidebar/bar-com-line.png" />
+                                        <img class="side-nav-link-icon" src="images/sidebar/contact-line.png" alt="" loading="lazy" />
+                                    </picture>
+                                    <span class="side-nav-link-text">LINE<br class="side-nav-br" />客服</span>
+                                </a>
+                            </li>
+                            <li class="side-nav-links-item">
+                                <a class="side-nav-link" href="https://m.facebook.com/messages/thread/456800857725204" target="_blank" rel="noopener">
+                                    <picture>
+                                        <source media="(max-width: 960px)" srcset="images/sidebar/bar-com-msg.png" />
+                                        <img class="side-nav-link-icon" src="images/sidebar/contact-fb.png" alt="" loading="lazy" />
+                                    </picture>
+                                    <span class="side-nav-link-text"><span class="side-nav-word--pc">FB<br />私訊</span><span class="side-nav-word--m">FB客服</span></span>
+                                </a>
+                            </li>
+                            <li class="side-nav-links-item">
+                                <a class="side-nav-link" href="https://www.bwt.com.tw/Company/Store" target="_blank" rel="noopener">
+                                    <picture>
+                                        <source media="(max-width: 960px)" srcset="images/sidebar/bar-com-phone.png" />
+                                        <img class="side-nav-link-icon" src="images/sidebar/contact-store.png" alt="" loading="lazy" />
+                                    </picture>
+                                    <span class="side-nav-link-text">門市<br class="side-nav-br" />電話</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="side-nav-item">
+                    <button class="side-nav-btn" type="button" aria-expanded="false" aria-controls="side-nav-share">
+                        <span class="side-nav-icon side-nav-icon--share"></span>
+                        <span class="side-nav-text">分享資訊</span>
+                    </button>
+                    <div class="side-nav-panel side-nav-panel--icon" id="side-nav-share">
+                        <button class="side-nav-close" type="button" aria-label="關閉"></button>
+                        <ul class="side-nav-links side-nav-links--icon">
+                            <li class="side-nav-links-item">
+                                <button class="side-nav-link" type="button" data-share="line">
+                                    <picture>
+                                        <source media="(max-width: 960px)" srcset="images/sidebar/bar-share-line.png" />
+                                        <img class="side-nav-link-icon" src="images/sidebar/share-line.png" alt="" loading="lazy" />
+                                    </picture>
+                                    <span class="side-nav-link-text">LINE</span>
+                                </button>
+                            </li>
+                            <li class="side-nav-links-item">
+                                <button class="side-nav-link" type="button" data-share="fb">
+                                    <picture>
+                                        <source media="(max-width: 960px)" srcset="images/sidebar/bar-share-fb.png" />
+                                        <img class="side-nav-link-icon" src="images/sidebar/share-fb.png" alt="" loading="lazy" />
+                                    </picture>
+                                    <span class="side-nav-link-text"><span class="side-nav-word--pc">FB</span><span class="side-nav-word--m">Facebook</span></span>
+                                </button>
+                            </li>
+                            <li class="side-nav-links-item">
+                                <button class="side-nav-link js-copy-link" type="button">
+                                    <img class="side-nav-link-icon" src="images/sidebar/share-link.png" alt="" loading="lazy" />
+                                    <span class="side-nav-link-text">複製連結</span>
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- 回到頂端按鈕：捲過主視覺後出現 -->
         <button class="gotop" type="button" aria-label="回到頂端"></button>
-        <script src="js/sidebar.js"></script>
+        <script src="js/sidebar-home.js"></script>
 
         <!-- ↓↓↓ 引用footer ↓↓↓ -->
         <footer class="footer">

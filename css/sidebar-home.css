@@ -1,0 +1,512 @@
+@charset "UTF-8";
+
+/* =================================================
+   首頁專用側邊欄（.side-nav）
+   - 只有首頁用。品牌頁用的是 css/sidebar.css（公司原本的側邊欄），兩個檔案互不影響
+   - HTML 寫在 index.html 最下面，展開、滑入的 JS 在 js/sidebar-home.js
+   - 電腦版（961px 以上）：右側直條，捲過主視覺 50% 才滑入，選單往左浮出
+   - 平板、手機（960px 以下）：畫面底部的橫條，選單往上浮出
+   - 固定在畫面上的元素不跟著畫面縮放，所以尺寸直接寫 px，不用 cqw
+================================================= */
+
+/* ---------- 首頁不用公司原本的側邊欄、手機版底部橫條 ---------- */
+.main_sidebar,
+.mobile_footer .bottom-bar {
+    display: none !important; /* 公司的樣式比較晚載入，要加 !important 才蓋得過 */
+}
+
+/* ---------- 共用 ---------- */
+.side-nav {
+    position: fixed;
+    z-index: 102;
+    background: #eeeeee;
+    color: #161717;
+    /* 黑體：依序找裝置裡有的字型（Windows 是微軟正黑體、iPhone 是蘋方） */
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+    font-weight: 700;
+}
+
+.side-nav-list {
+    display: flex;
+    height: auto; /* default.css 的 ul 是 100% */
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.side-nav-item {
+    margin: 0;
+}
+
+/* 按鈕：圖示＋文字，外框是膠囊形 */
+.side-nav-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    border: 0;
+    border-radius: 28px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--hover-duration);
+}
+
+/* 目前選中（選單展開）：灰色膠囊底 */
+.side-nav-item.is-open .side-nav-btn {
+    background-color: #dcdcdc;
+}
+
+.side-nav-icon {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    background: center / contain no-repeat;
+}
+
+.side-nav-icon--product {
+    background-image: url("../images/sidebar/home-product.svg");
+}
+
+.side-nav-icon--contact {
+    background-image: url("../images/sidebar/home-contact.svg");
+}
+
+.side-nav-icon--share {
+    background-image: url("../images/sidebar/home-share.svg");
+}
+
+/* ---------- 報名遊輪講座：流動的藍色漸層 ---------- */
+/* 做法：鋪一塊比按鈕大的藍色漸層，用動畫移動它的位置，顏色就會流動。
+   圖示用 mask（遮罩）把漸層剪成圖示的形狀，文字用 background-clip: text 剪成字的形狀。
+   漸層頭尾同色、大小是按鈕的 2 倍，剛好移動一整塊（200%）再重來，循環時才不會跳一下 */
+.side-nav-icon--lecture,
+.side-nav-text--lecture {
+    background-image: linear-gradient(to right, #0b4da2, #1e8fe1, #35a8f0, #1e8fe1, #0b4da2);
+    background-size: 200% 100%;
+    background-repeat: repeat; /* 漸層要一塊接一塊，移動時才不會出現空白 */
+    animation: side-nav-flow 3s linear infinite;
+}
+
+.side-nav-icon--lecture {
+    /* 人像圖示直接寫成一串 SVG：遮罩用外部檔案的話，在電腦上直接開 index.html 會被瀏覽器擋住 */
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9.2' fill='none' stroke='%23222' stroke-width='2'/%3E%3Ccircle cx='12' cy='8.6' r='2.7' fill='%23222'/%3E%3Cpath d='M6.8 17.2C6.8 14.2 8.9 12.2 12 12.2C15.1 12.2 17.2 14.2 17.2 17.2C15.8 18.2 14 18.6 12 18.6C10 18.6 8.2 18.2 6.8 17.2Z' fill='%23222'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9.2' fill='none' stroke='%23222' stroke-width='2'/%3E%3Ccircle cx='12' cy='8.6' r='2.7' fill='%23222'/%3E%3Cpath d='M6.8 17.2C6.8 14.2 8.9 12.2 12 12.2C15.1 12.2 17.2 14.2 17.2 17.2C15.8 18.2 14 18.6 12 18.6C10 18.6 8.2 18.2 6.8 17.2Z' fill='%23222'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.side-nav-text--lecture {
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+@keyframes side-nav-flow {
+    from {
+        background-position: 200% 200%;
+    }
+
+    to {
+        background-position: 0% 0%;
+    }
+}
+
+/* ---------- 展開的選單 ---------- */
+/* 平常看不到也點不到；用 visibility 才能有淡入淡出（display 沒有過渡效果） */
+.side-nav-panel {
+    position: absolute;
+    visibility: hidden;
+    opacity: 0;
+    transition:
+        opacity var(--hover-duration),
+        visibility var(--hover-duration);
+}
+
+.side-nav-item.is-open .side-nav-panel {
+    visibility: visible;
+    opacity: 1;
+}
+
+.side-nav-links {
+    display: flex;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.side-nav-links-item {
+    margin: 0;
+}
+
+.side-nav-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 15px;
+    line-height: 18px;
+    letter-spacing: 0.075em;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform var(--hover-duration);
+}
+
+/* 聯絡我們、分享資訊：展開後的內容沿用公司原本側邊欄的樣子（圖示、灰字） */
+.side-nav-links--icon .side-nav-link {
+    color: #75787b;
+    font-size: 14px;
+    line-height: 17px;
+    letter-spacing: 0;
+}
+
+.side-nav-link-icon {
+    width: 28px;
+    height: auto;
+    margin-bottom: 5px;
+}
+
+/* =================================================
+   電腦版：右側直條
+================================================= */
+@media (min-width: 961px) {
+    .side-nav {
+        top: 25%;
+        right: 0;
+        width: 74px;
+        padding: 13px 0 12px;
+        border-radius: 10px 0 0 10px;
+        /* 平常往右移出畫面；加 .is-shown 後滑進來 */
+        translate: 100% 0;
+        visibility: hidden;
+        transition:
+            translate 0.4s ease-out,
+            visibility 0.4s;
+    }
+
+    .side-nav.is-shown {
+        translate: 0 0;
+        visibility: visible;
+        transition-delay: 0.5s; /* 出現前先等 0.5 秒 */
+    }
+
+    .side-nav-list {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .side-nav-item {
+        position: relative; /* 選單的定位基準 */
+    }
+
+    .side-nav-btn {
+        width: 55px;
+        padding: 10px 0 11px;
+    }
+
+    /* 文字直排 */
+    .side-nav-text {
+        margin-top: 2px;
+        writing-mode: vertical-rl;
+        font-size: 14px;
+        line-height: 18px;
+        letter-spacing: 1px;
+    }
+
+    /* 文字是直排，漸層改成由上往下流動 */
+    .side-nav-icon--lecture,
+    .side-nav-text--lecture {
+        background-image: linear-gradient(to bottom, #0b4da2, #1e8fe1, #35a8f0, #1e8fe1, #0b4da2);
+        background-size: 100% 200%;
+    }
+
+    /* 選單在按鈕左邊、上下置中。右邊的 padding 是透明的，
+       滑鼠從按鈕移到選單時不會離開範圍，選單才不會中途收起來 */
+    .side-nav-panel {
+        top: 50%;
+        right: 100%;
+        padding-right: 19px;
+        transform: translateY(-50%);
+        /* 從右往左展開：平常把左邊 100% 剪掉，展開時不剪 */
+        clip-path: inset(0 0 0 100%);
+        transition:
+            clip-path 0.2s,
+            opacity 0.2s,
+            visibility 0.2s;
+    }
+
+    .side-nav-item.is-open .side-nav-panel {
+        clip-path: inset(0);
+    }
+
+    .side-nav-links {
+        padding: 0 4px;
+        border-radius: 5px;
+        background: #eeeeee;
+    }
+
+    .side-nav-links-item {
+        position: relative; /* 分隔線的定位基準 */
+    }
+
+    /* 項目之間的直線 */
+    .side-nav-links-item + .side-nav-links-item::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 13px;
+        bottom: 13px;
+        width: 1px;
+        background: #d5d5d5;
+    }
+
+    .side-nav-link {
+        width: 71px;
+        height: 78px;
+    }
+
+    /* 聯絡我們、分享資訊：和原本一樣寬 340、淺藍色分隔線 */
+    .side-nav-links--icon {
+        width: 340px;
+        padding: 0;
+    }
+
+    .side-nav-links--icon .side-nav-links-item {
+        flex: 1; /* 三個平均分寬度 */
+    }
+
+    .side-nav-links--icon .side-nav-links-item + .side-nav-links-item::before {
+        top: 50%;
+        bottom: auto;
+        width: 2px;
+        height: 50px;
+        margin-top: -25px; /* 往上移一半高，才會置中 */
+        background: #cfd9e2;
+    }
+
+    .side-nav-links--icon .side-nav-link {
+        width: 100%;
+        height: auto;
+        padding: 20px 0;
+    }
+
+    /* ✕、手機版文字：只有底部橫條用 */
+    .side-nav-close,
+    .side-nav-word--m {
+        display: none;
+    }
+
+    /* 鍵盤移到分類上時，和滑鼠移上去一樣往上浮 */
+    .side-nav-links--product .side-nav-link:focus-visible {
+        transform: translateY(-9px);
+    }
+}
+
+/* 滑鼠移上去：展開選單、分類文字往上浮（只在有滑鼠的裝置） */
+@media (hover: hover) and (min-width: 961px) {
+    .side-nav-item:hover .side-nav-btn {
+        background-color: #dcdcdc;
+    }
+
+    .side-nav-item:hover .side-nav-panel {
+        visibility: visible;
+        opacity: 1;
+        clip-path: inset(0);
+    }
+
+    /* 往上浮只用在 8 個分類，聯絡、分享維持原本的樣子 */
+    .side-nav-links--product .side-nav-links-item:hover .side-nav-link {
+        transform: translateY(-9px);
+    }
+}
+
+/* 一般筆電寬度：縮小成 0.9 倍、位置往上（和品牌頁的側邊欄一致） */
+@media (min-width: 961px) and (max-width: 1600px) {
+    .side-nav {
+        top: 10%;
+        scale: 0.9;
+        transform-origin: right top;
+    }
+}
+
+/* =================================================
+   平板、手機：底部橫條
+================================================= */
+@media (max-width: 960px) {
+    .side-nav {
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        /* 載入後先等 3.8 秒再滑上來；both：等待時停在藏起來的位置 */
+        animation: side-nav-up 0.4s ease-out 3.8s both;
+    }
+
+    .side-nav-list {
+        justify-content: space-around;
+        padding: 5px 8px;
+    }
+
+    .side-nav-item {
+        flex: 1 1 auto; /* 字多的按鈕寬一點，剩下的寬度平均分 */
+        max-width: 140px;
+    }
+
+    .side-nav-btn {
+        width: 100%;
+        padding: 7px 2px 6px;
+    }
+
+    .side-nav-text {
+        margin-top: 1px;
+        font-size: clamp(13px, 3.6vw, 15px); /* 跟著畫面寬度，最小 13、最大 15 */
+        line-height: 18px;
+        white-space: nowrap;
+    }
+
+    /* 選單：橫條上方、和畫面一樣寬 */
+    .side-nav-panel {
+        left: 0;
+        bottom: 100%;
+        width: 100%;
+        padding: 0 27px;
+        background: #ffffff;
+    }
+
+    .side-nav-links {
+        flex-wrap: wrap;
+    }
+
+    /* 8 個分類：一排 4 個 */
+    .side-nav-links-item {
+        width: 25%;
+    }
+
+    /* 第一排下面的橫線 */
+    .side-nav-links-item:nth-child(-n + 4) {
+        border-bottom: 1px solid #d5d5d5;
+    }
+
+    .side-nav-link {
+        width: 100%;
+        height: 75px;
+    }
+
+    /* 聯絡我們、分享資訊：一排 3 個，不用橫線 */
+    .side-nav-links--icon .side-nav-links-item {
+        width: 33.33%;
+        border-bottom: 0;
+    }
+
+    .side-nav-links--icon .side-nav-link {
+        height: 112px;
+        color: #333333;
+        font-size: 12px;
+    }
+
+    .side-nav-panel--icon {
+        background: #eeeeee;
+        border-bottom: 1px solid #d5d5d5; /* 和下面同色的橫條分開 */
+    }
+
+    .side-nav-link-icon {
+        width: 48px;
+        margin-bottom: 7px;
+    }
+
+    /* 手機版文字不換行（LINE客服），也不顯示電腦版的文字 */
+    .side-nav-br,
+    .side-nav-word--pc {
+        display: none;
+    }
+
+    .side-nav-close {
+        position: absolute;
+        top: 0;
+        right: 0;
+        z-index: 1; /* 疊在選單文字上面才點得到 */
+        width: 40px;
+        height: 38px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--navy);
+        cursor: pointer;
+    }
+
+    /* 用兩條斜線畫 ✕ */
+    .side-nav-close::before,
+    .side-nav-close::after {
+        content: "";
+        position: absolute;
+        left: 12px;
+        top: 18px;
+        width: 16px;
+        height: 1.5px;
+        background: currentColor;
+        rotate: 45deg;
+    }
+
+    .side-nav-close::after {
+        rotate: -45deg;
+    }
+}
+
+/* 從底部滑上來 */
+@keyframes side-nav-up {
+    from {
+        translate: 0 100%;
+        visibility: hidden;
+    }
+
+    to {
+        translate: 0 0;
+        visibility: visible;
+    }
+}
+
+/* =================================================
+   回到頂端按鈕（大小、位置在 default.css；手機版不顯示）
+================================================= */
+@media (min-width: 769px) {
+    .gotop {
+        border: 1px solid #c8c8c8;
+        background: #eeeeee;
+        color: #161717; /* 箭頭用 currentColor，跟著文字顏色 */
+        opacity: 1;
+    }
+
+    .gotop.is-shown {
+        display: block;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 960px) {
+    .gotop {
+        bottom: 86px; /* 避開底部橫條 */
+    }
+}
+
+/* default.css 在 1921 以上把 .gotop 往內移 21rem，但本頁在大螢幕是滿版，改回靠右 */
+@media (min-width: 1921px) {
+    .gotop {
+        right: 2rem;
+    }
+}
+
+/* ---------- 減少動態效果：直接出現、漸層不流動 ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .side-nav,
+    .side-nav-icon--lecture,
+    .side-nav-text--lecture {
+        animation: none;
+        transition: none;
+    }
+}
