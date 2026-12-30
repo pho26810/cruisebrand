@@ -178,6 +178,9 @@
         top: calc(555 / 450 * 100cqw); /* 設計稿 561，往上留 6 */
         height: calc(79 / 450 * 100cqw); /* 設計稿 77，多 6；再少 4，底部對齊 banner 底（555+79=634），不超出 */
         background-image: url("../images/wave-dark-m.svg");
+        /* 底部剪掉 3px（藏在青色浪後面，看不到）：兩個浪的底部原本切在同一條線上，
+           手機把小數點的高度畫成半透明邊緣時，深藍色會透出來變成一條細線 */
+        clip-path: inset(0 0 3px 0);
     }
 
     .hero-wave--teal {
@@ -200,7 +203,7 @@
 @media (max-width: 768px) {
     .hero-title {
         left: calc(4 / 450 * 100cqw);
-        top: calc(61 / 450 * 100cqw);
+        top: calc(48 / 450 * 100cqw);
         width: calc(434 / 450 * 100cqw);
     }
 }
@@ -517,7 +520,15 @@
         top: 0;
         width: 100%;
         height: calc(60 / 450 * 100cqw);
-        background: linear-gradient(to bottom, #02647e 4px, rgba(2, 100, 126, 0));
+        /* 中間多放幾個透明度，讓顏色一開始變得很慢，交界才不會看起來像一條線 */
+        background: linear-gradient(
+            to bottom,
+            #02647e 4px,
+            rgba(2, 100, 126, 0.95) 25%,
+            rgba(2, 100, 126, 0.75) 45%,
+            rgba(2, 100, 126, 0.35) 70%,
+            rgba(2, 100, 126, 0)
+        );
     }
 }
 
