@@ -34,11 +34,11 @@
     【高度】
     圖片高度都交給圖片原始比例撐開（height: auto），
     只有 .hero 本身寫一次整體比例。
-    banner 高度只算到青色浪的底部（電腦 831+59=890、手機 566+42=608），
+    banner 高度只算到青色浪的底部（電腦 831+59=890、手機 592+42=634），
     下面直接接航線地圖，中間不留白。
 
     【沒有 overflow: hidden】
-    scroll 按鈕是固定大小，螢幕變窄時會超出 banner 底部，
+    scroll 按鈕會超出 banner 底部，
     所以 .hero 不裁切，讓按鈕壓在地圖上（z-index: 1 讓 banner 疊在地圖上面）。
     需要裁切的圖層各自處理：陽光由 .hero-kv 裁、稜鏡由 .hero-prisms 裁。
 
@@ -72,7 +72,7 @@
 
 @media (max-width: 768px) {
     .hero {
-        aspect-ratio: 450 / 608;
+        aspect-ratio: 450 / 634;
     }
 }
 
@@ -120,9 +120,9 @@
 }
 
 @media (max-width: 768px) {
-    /* 依原始設計，手機版主視覺高度為 601） */
+    /* 手機版主視覺高度 627（圖片 900 × 1254 的一半） */
     .hero-kv {
-        height: calc(601 / 450 * 100cqw);
+        height: calc(627 / 450 * 100cqw);
     }
 
     .hero-kv-img {
@@ -142,7 +142,7 @@
 @media (max-width: 768px) {
     .hero-logos {
         left: calc(33 / 450 * 100cqw);
-        top: calc(186 / 450 * 100cqw);
+        top: calc(207 / 450 * 100cqw);
         width: calc(373 / 450 * 100cqw);
     }
 }
@@ -175,13 +175,13 @@
 
 @media (max-width: 768px) {
     .hero-wave--dark {
-        top: calc(529 / 450 * 100cqw); /* 設計稿 575，往上留 6，再整體上移 40 */
-        height: calc(79 / 450 * 100cqw); /* 設計稿 77，多 6；再少 4，底部對齊 banner 底（529+79=608），不超出 */
+        top: calc(555 / 450 * 100cqw); /* 設計稿 561，往上留 6 */
+        height: calc(79 / 450 * 100cqw); /* 設計稿 77，多 6；再少 4，底部對齊 banner 底（555+79=634），不超出 */
         background-image: url("../images/wave-dark-m.svg");
     }
 
     .hero-wave--teal {
-        top: calc(566 / 450 * 100cqw); /* 設計稿 612，往上留 6，再整體上移 40 */
+        top: calc(592 / 450 * 100cqw); /* 青色浪底部對齊 banner 底（592+42=634） */
         height: calc(42 / 450 * 100cqw); /* 設計稿 36，多 6 */
         background-image: url("../images/wave-teal-m.svg");
     }
@@ -200,7 +200,7 @@
 @media (max-width: 768px) {
     .hero-title {
         left: calc(4 / 450 * 100cqw);
-        top: calc(22 / 450 * 100cqw);
+        top: calc(61 / 450 * 100cqw);
         width: calc(434 / 450 * 100cqw);
     }
 }
@@ -217,9 +217,9 @@
 
 @media (max-width: 768px) {
     .hero-subtitle {
-        left: calc(102 / 450 * 100cqw);
-        top: calc(471 / 450 * 100cqw); /* 設計稿 511，整體上移 40 */
-        width: calc(256 / 450 * 100cqw);
+        left: calc(77 / 450 * 100cqw);
+        top: calc(477 / 450 * 100cqw);
+        width: calc(313 / 450 * 100cqw);
     }
 }
 
@@ -258,10 +258,10 @@
     .hero-laurels {
         left: 0;
         right: 0; /* 左右貼齊 banner，再用 justify-content 讓每行置中 */
-        top: calc(420 / 450 * 100cqw); /* 設計稿 460，整體上移 40 */
+        top: calc(413 / 450 * 100cqw);
         flex-wrap: wrap;
         justify-content: center;
-        column-gap: calc(6 / 450 * 100cqw);
+        column-gap: calc(9 / 450 * 100cqw);
     }
 
     /* 在第 4 個後面強制換行：
@@ -269,7 +269,7 @@
     .hero-laurel:nth-child(n + 5) {
         order: 1;
         /* 兩行之間的距離（不用 row-gap，因為換行的空元素也算一行，會多算一次） */
-        margin-top: calc(33 / 450 * 100cqw);
+        margin-top: calc(38 / 450 * 100cqw);
     }
 
     .hero-laurels::after {
@@ -278,11 +278,11 @@
     }
 
     .hero-laurel {
-        width: calc(72 / 450 * 100cqw);
-        aspect-ratio: 144 / 88;
-        background-image: url("../images/laurel01-m.png");
-        font-size: calc(10 / 450 * 100cqw);
-        padding-bottom: calc(6 / 450 * 100cqw);
+        width: calc(95 / 450 * 100cqw);
+        font-size: calc(15 / 450 * 100cqw);
+        line-height: calc(16 / 450 * 100cqw);
+        letter-spacing: 0.05em;
+        padding-bottom: calc(7 / 450 * 100cqw);
     }
 }
 
@@ -436,13 +436,12 @@
     left: 0;
     right: 0;
     margin-inline: auto; /* 左右自動留白 → 水平置中（不用 transform，避免和浮動動畫衝突） */
-    top: calc(828 / 1920 * 100cqw);
-    width: 62px; /* 例外：按鈕固定大小，不隨 banner 縮放 */
+    top: calc(811 / 1920 * 100cqw);
+    width: calc(100 / 1920 * 100cqw);
+    min-width: 62px; /* 螢幕變窄時最小 62px，才不會太小不好點 */
     aspect-ratio: 1; /* 正圓 */
     border-radius: 50%;
-    background-color: var(--navy);
-    color: #fff;
-    font-size: 13px;
+    background: #fff url("../images/scroll-arrow.svg") center / contain no-repeat; /* 白底＋箭頭 */
     animation: hero-float 1s ease-in-out infinite alternate; /* 上 1 秒、下 1 秒 = 來回 2 秒 */
     transition: none; /* 取消 default.css 對所有 a 設的 transition，避免載入時樣式漸變閃一下 */
 }
@@ -454,15 +453,15 @@
 
 @keyframes hero-float {
     to {
-        transform: translateY(-40%);
+        transform: translateY(-25px);
     }
 }
 
 @media (max-width: 768px) {
     .hero-scroll {
-        top: calc(573 / 450 * 100cqw); /* 設計稿 613，整體上移 40 */
-        width: 55px;
-        font-size: 11px;
+        top: calc(597 / 450 * 100cqw);
+        width: 61px; /* 手機版固定大小，不隨 banner 縮放 */
+        min-width: 0;
     }
 }
 
@@ -490,7 +489,7 @@
 
 @media (max-width: 768px) {
     .map {
-        aspect-ratio: 450 / 748;
+        aspect-ratio: 450 / 724;
     }
 }
 
@@ -507,57 +506,18 @@
     width: 100%;
 }
 
-/*-----------------------------------------------
-    報名遊輪講座（白色圓形按鈕）
------------------------------------------------*/
-
-.map-seminar {
-    position: absolute;
-    z-index: 1; /* 疊在區域清單上面 */
-    left: calc(1634 / 1920 * 100cqw);
-    top: calc(86 / 1920 * 100cqw);
-    width: calc(135 / 1920 * 100cqw);
-    aspect-ratio: 135 / 134;
-    display: flex;
-    flex-direction: column; /* 兩行字上下排 */
-    padding-bottom: calc(8 / 1920 * 100cqw); /* 文字稍微往上，對齊設計稿 */
-    color: #021d4c;
-    font-weight: 700;
-    font-size: calc(19 / 1920 * 100cqw);
-    line-height: calc(22 / 1920 * 100cqw);
-    letter-spacing: 0.05em;
-}
-
-/* 不規則的圓形底：放在 ::before，只轉底圖、文字不動 */
-.map-seminar::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1; /* 在文字後面（.map-seminar 有 z-index，不會跑到地圖後面） */
-    background: url("../images/btn-circle.svg") center / contain no-repeat;
-    animation: map-seminar-spin 10s linear infinite; /* 10 秒轉一圈，等速 */
-}
-
-@keyframes map-seminar-spin {
-    to {
-        rotate: 360deg;
-    }
-}
-
-.map-seminar:focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: 3px;
-}
-
+/* 手機版：地圖最上面疊一段漸層，讓青色浪和地圖的顏色接起來，看不出交界線
+   #02647e 是青色浪的顏色（images/wave-teal-m.svg），改波浪顏色時這裡要一起改
+   前 4px 藏在青色浪底下（.map 的 margin-top: -4px），所以從 4px 才開始變透明 */
 @media (max-width: 768px) {
-    .map-seminar {
-        left: calc(337 / 450 * 100cqw);
-        top: calc(19 / 450 * 100cqw);
-        width: calc(101 / 450 * 100cqw);
-        aspect-ratio: 1;
-        padding-bottom: 0;
-        font-size: calc(16 / 450 * 100cqw);
-        line-height: calc(20 / 450 * 100cqw);
+    .map-bg::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: calc(60 / 450 * 100cqw);
+        background: linear-gradient(to bottom, #02647e 4px, rgba(2, 100, 126, 0));
     }
 }
 
@@ -955,40 +915,40 @@
     .map-label {
         position: absolute;
         font-weight: 700;
-        font-size: calc(11 / 450 * 100cqw);
-        line-height: calc(12 / 450 * 100cqw);
+        font-size: calc(16 / 450 * 100cqw);
+        line-height: calc(15 / 450 * 100cqw);
         letter-spacing: 0.05em;
         white-space: nowrap;
     }
 
     .map-label--med {
-        left: calc(59 / 450 * 100cqw);
-        top: calc(193 / 450 * 100cqw);
+        left: calc(55 / 450 * 100cqw);
+        top: calc(196.5 / 450 * 100cqw);
     }
 
     .map-label--polar {
-        left: calc(114 / 450 * 100cqw);
-        top: calc(135 / 450 * 100cqw);
+        left: calc(124 / 450 * 100cqw);
+        top: calc(125.5 / 450 * 100cqw);
     }
 
     .map-label--alaska {
-        left: calc(305 / 450 * 100cqw);
-        top: calc(144 / 450 * 100cqw);
+        left: calc(341 / 450 * 100cqw);
+        top: calc(135.5 / 450 * 100cqw);
     }
 
     .map-label--river {
-        left: calc(96 / 450 * 100cqw);
-        top: calc(164 / 450 * 100cqw);
+        left: calc(101 / 450 * 100cqw);
+        top: calc(159.5 / 450 * 100cqw);
     }
 
     .map-label--japan {
-        left: calc(241 / 450 * 100cqw);
-        top: calc(168 / 450 * 100cqw);
+        left: calc(264 / 450 * 100cqw);
+        top: calc(166.5 / 450 * 100cqw);
     }
 
     .map-label--keelung {
-        left: calc(217 / 450 * 100cqw);
-        top: calc(193 / 450 * 100cqw);
+        left: calc(236 / 450 * 100cqw);
+        top: calc(196.5 / 450 * 100cqw);
     }
 }
 
@@ -1000,7 +960,7 @@
     .map-tabs {
         position: absolute;
         left: calc(20 / 450 * 100cqw);
-        top: calc(280.5 / 450 * 100cqw);
+        top: calc(258.5 / 450 * 100cqw);
         width: calc(411 / 450 * 100cqw);
         display: grid;
         grid-template-columns: repeat(3, 1fr); /* 3 欄等寬 */
@@ -1042,7 +1002,7 @@
     .map-region {
         display: none;
         left: calc(21 / 450 * 100cqw);
-        top: calc(409 / 450 * 100cqw);
+        top: calc(387 / 450 * 100cqw);
         width: calc(408 / 450 * 100cqw);
     }
 
@@ -1122,9 +1082,6 @@
         transition: none; /* 大小直接切換，不播縮放過程 */
     }
 
-    .map-seminar::before {
-        animation: none;
-    }
 }
 
 /* 減少動態效果：區域標題不模糊 */

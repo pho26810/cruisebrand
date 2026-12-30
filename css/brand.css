@@ -243,7 +243,7 @@
     text-decoration: none;
 }
 
-/* 不規則的圓形底：放在 ::before，只轉底圖、文字不動（和首頁 .map-seminar 一樣） */
+/* 不規則的圓形底：放在 ::before，只轉底圖、文字不動 */
 .brand-seminar::before {
     content: "";
     position: absolute;
