@@ -59,8 +59,8 @@
     }
 
     .brand--msc .brand-kv-lead {
-        font-size: calc(17 / 450 * 100cqw);
-        letter-spacing: 0.1em;
+        font-size: calc(18 / 450 * 100cqw);
+        letter-spacing: 0.08em;
     }
 
     .brand--msc .brand-kv-title {
@@ -276,7 +276,8 @@
 
     /* 第二行有 16 個字，共用的字距 0.16em 會超出畫面，縮小到整行放得下 */
     .brand--msc .profile-lead--mood {
-        letter-spacing: 0.03em;
+        letter-spacing: 0;
+        font-size: calc(24 / 450 * 100cqw);
     }
 
     .brand--msc .profile-glacier {
@@ -346,7 +347,7 @@
 @media (max-width: 768px) {
     /* 上下距離改回 brand.css 的手機版（上面電腦版的數字手機版不用） */
     .brand--msc .facilities {
-        padding: calc(70 / 450 * 100cqw) 0 calc(55 / 450 * 100cqw);
+        padding: calc(70 / 450 * 100cqw) 0 calc(43 / 450 * 100cqw);
         background: #011e41;
     }
 
@@ -361,7 +362,7 @@
     }
 
     .brand--msc .facility-desc {
-        max-width: calc(224 / 450 * 100cqw);
+        max-width: calc(248 / 450 * 100cqw);
     }
 
     /* 手機版英文有兩張會折成兩行（第 3、11 張），改回 brand.css 的手機版：
@@ -425,17 +426,17 @@
 @media (max-width: 768px) {
     /* 上方距離改回 brand.css 的手機版（上面電腦版的數字手機版不用） */
     .brand--msc .dining {
-        padding-top: calc(92 / 450 * 100cqw);
+        padding-top: calc(119 / 450 * 100cqw);
     }
 
     .brand--msc .shops {
-        padding-top: calc(98 / 450 * 100cqw);
+        padding-top: calc(84 / 450 * 100cqw);
     }
 
     /* 文字左右和照片一樣留 66.5 */
     .brand--msc .shop-text {
-        margin-top: calc(46.5 / 450 * 100cqw);
-        padding: 0 calc(66.5 / 450 * 100cqw) calc(13 / 450 * 100cqw);
+        margin-top: calc(39 / 450 * 100cqw);
+        padding: 0 calc(66.5 / 450 * 100cqw) calc(18 / 450 * 100cqw);
     }
 
     /* 英文靠右，右邊留 66.5（第 2 張照片滑到最右時的右邊） */
@@ -445,7 +446,7 @@
     }
 }
 
-/* ---------- 06 艙房和亮點 ----------
+/* ---------- 06 艙房亮點 ----------
    版面同公主頁（3 欄，x = 90.5、485.3、881），共 12 張：
    第 1 張是特色（船中船，手寫字沿用公主的 Sea Breeze），後 11 張是艙房型錄 */
 
@@ -462,7 +463,7 @@
 @media (max-width: 768px) {
     /* 上方距離改回 brand.css 的手機版（上面電腦版的數字手機版不用） */
     .brand--msc .cabins {
-        padding-top: calc(151 / 450 * 100cqw);
+        padding-top: calc(112 / 450 * 100cqw);
     }
 }
 
@@ -501,20 +502,20 @@
 @media (max-width: 768px) {
     /* 上方距離改回 brand.css 的手機版；下方留白同公主頁最後一區（09 其他消費） */
     .brand--msc .kids {
-        padding-top: calc(147.8 / 450 * 100cqw);
+        padding-top: calc(172 / 450 * 100cqw);
         padding-bottom: calc(126.9 / 450 * 100cqw);
     }
 
     .brand--msc .kids-list {
-        margin-top: calc(67.3 / 450 * 100cqw);
+        margin-top: calc(65 / 450 * 100cqw);
     }
 
     /* 文字到照片的距離改回 brand.css 的手機版 */
     .brand--msc .kids-photo {
-        margin-top: calc(20.3 / 450 * 100cqw);
+        margin-top: calc(31 / 450 * 100cqw);
     }
 
     .brand--msc .kids-item--kids .kids-photo {
-        margin-top: calc(32.2 / 450 * 100cqw);
+        margin-top: calc(31 / 450 * 100cqw);
     }
 }

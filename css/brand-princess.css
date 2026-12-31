@@ -10,3 +10,11 @@
      例：.brand--princess .facility-photo { ... }
    - 其他品牌頁照同樣規則：<body class="brand-body brand--msc"> 配 css/brand-msc.css，以此類推。
 ================================================= */
+
+@media (max-width: 768px) {
+    /* 夾英文的窄欄位，左右對齊會把某些行的字距拉得很開，改靠左 */
+    .brand--princess .facility-desc,
+    .brand--princess .others-text {
+        text-align: left;
+    }
+}

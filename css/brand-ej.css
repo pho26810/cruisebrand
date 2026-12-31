@@ -58,8 +58,8 @@
     .brand--ej .brand-kv-lead {
         left: 50%;
         top: calc(170 / 450 * 100cqw);
-        font-size: calc(17 / 450 * 100cqw);
-        letter-spacing: 0.1em;
+        font-size: calc(18 / 450 * 100cqw);
+        letter-spacing: 0.08em;
     }
 
     .brand--ej .brand-kv-title {
@@ -452,7 +452,7 @@
 @media (max-width: 768px) {
     /* 手機版：整區米色底（上面電腦版的數字手機版不用） */
     .brand--ej .facilities {
-        padding: calc(70 / 450 * 100cqw) 0 calc(55 / 450 * 100cqw);
+        padding: calc(70 / 450 * 100cqw) 0 calc(43 / 450 * 100cqw);
         background: #e1dad1;
     }
 
@@ -473,7 +473,7 @@
     }
 
     .brand--ej .facility-desc {
-        max-width: calc(224 / 450 * 100cqw);
+        max-width: calc(248 / 450 * 100cqw);
     }
 
     /* 手機版只有第一張和最後一張有圓角（brand.css 已設定）。
@@ -511,19 +511,19 @@
 @media (max-width: 768px) {
     /* 上方距離改回 brand.css 的手機版 */
     .brand--ej .dining {
-        padding-top: calc(92 / 450 * 100cqw);
+        padding-top: calc(119 / 450 * 100cqw);
     }
 
     .brand--ej .ej-dining-lead {
         margin-top: calc(14 / 450 * 100cqw);
         padding: 0 calc(25 / 450 * 100cqw);
-        font-size: calc(14 / 450 * 100cqw);
+        font-size: calc(17 / 450 * 100cqw);
     }
 
     /* 左右留白改回 brand.css 的手機版 */
     .brand--ej .dining-list {
         margin-top: calc(8 / 450 * 100cqw);
-        padding-left: calc(54.2 / 450 * 100cqw);
+        padding-left: calc(35.5 / 450 * 100cqw);
     }
 }
 
@@ -556,7 +556,7 @@
 @media (max-width: 768px) {
     /* 上方距離、間距、左右留白改回 brand.css 的手機版 */
     .brand--ej .shops {
-        padding-top: calc(98 / 450 * 100cqw);
+        padding-top: calc(84 / 450 * 100cqw);
     }
 
     .brand--ej .shop-list {
@@ -612,24 +612,24 @@
 @media (max-width: 768px) {
     /* 上方距離、左右留白改回 brand.css 的手機版 */
     .brand--ej .cabins {
-        padding-top: calc(151 / 450 * 100cqw);
+        padding-top: calc(112 / 450 * 100cqw);
     }
 
     .brand--ej .cabin-list {
-        padding-left: calc(53.8 / 450 * 100cqw);
+        padding-left: calc(35.5 / 450 * 100cqw);
     }
 
-    /* 手機版沒有設計稿：照片寬 331（電腦版 379.5），手寫英文的位置、大小都照比例縮小（× 0.872） */
+    /* 手機版沒有設計稿：照片和電腦版一樣是 379 寬，手寫英文的位置、大小也和電腦版相同 */
     .brand--ej .cabin-script--sea {
-        left: calc(66 / 450 * 100cqw);
-        top: calc(201 / 450 * 100cqw);
-        width: calc(252 / 450 * 100cqw);
+        left: calc(76 / 450 * 100cqw);
+        top: calc(231 / 450 * 100cqw);
+        width: calc(289 / 450 * 100cqw);
     }
 
     .brand--ej .cabin-script--comfor {
-        left: calc(79 / 450 * 100cqw);
-        top: calc(201 / 450 * 100cqw);
-        width: calc(242 / 450 * 100cqw);
+        left: calc(91 / 450 * 100cqw);
+        top: calc(231 / 450 * 100cqw);
+        width: calc(278 / 450 * 100cqw);
     }
 }
 
@@ -664,19 +664,19 @@
 @media (max-width: 768px) {
     /* 上方距離、清單位置改回 brand.css 的手機版；下方留白同公主頁最後一區（同 MSC） */
     .brand--ej .kids {
-        padding: calc(147.8 / 450 * 100cqw) 0 calc(126.9 / 450 * 100cqw);
+        padding: calc(172 / 450 * 100cqw) 0 calc(126.9 / 450 * 100cqw);
     }
 
     .brand--ej .kids-list {
-        margin-top: calc(67.3 / 450 * 100cqw);
+        margin-top: calc(65 / 450 * 100cqw);
     }
 
     .brand--ej .kids-item--kids .kids-photo {
-        margin-top: calc(32.2 / 450 * 100cqw);
+        margin-top: calc(31 / 450 * 100cqw);
     }
 
     /* 手機版一排左右滑：第 2 張往下推到和第 1 張照片同高 */
     .brand--ej .kids-item--tweens {
-        margin-top: calc(137 / 450 * 100cqw);
+        margin-top: calc(277.3 / 450 * 100cqw);
     }
 }

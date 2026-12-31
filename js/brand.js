@@ -12,6 +12,33 @@
     var inFrame = window.parent !== window;
     var SLIDE_TIME = 600; // 要和 brand.css 的 .brand-panel transition 時間一樣
 
+    /* ---------- 捲動 ----------
+       電腦版：整個頁面捲動。手機版：頁面不動，只有面板（.brand-panel）裡面捲動（css/brand.css）。
+       下面幾個功能都用這裡的函式，不用分別判斷是哪一種 */
+    var panel = document.querySelector(".brand-panel");
+
+    // 是不是手機版的「面板裡面捲動」
+    function isPanelScroll() {
+        return !!panel && getComputedStyle(panel).overflowY === "auto";
+    }
+
+    // 目前捲了多少
+    function getScrollY() {
+        return isPanelScroll() ? panel.scrollTop : window.scrollY;
+    }
+
+    // 是不是捲到底了
+    function isAtBottom() {
+        var box = isPanelScroll() ? panel : document.documentElement;
+        return getScrollY() + box.clientHeight >= box.scrollHeight - 2;
+    }
+
+    // 兩種捲動都監聽
+    function onScroll(callback) {
+        window.addEventListener("scroll", callback, { passive: true });
+        if (panel) panel.addEventListener("scroll", callback, { passive: true });
+    }
+
     /* ---------- 開啟動畫 ---------- */
     // 先加 .brand-anim（面板在右邊外面），等瀏覽器畫完一格再加 .is-open 滑進來
     // .brand-anim 其實已經由品牌頁 <head> 的 inline script 加過（避免本檔載太慢、面板先畫在原位），這裡重複加不影響
@@ -145,7 +172,7 @@
             if (section && section.getBoundingClientRect().top <= line) current = link;
         });
         // 最後一區（其他消費）很短，捲到底時頂端還過不了中線，所以捲到底就直接選最後一個
-        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+        if (isAtBottom()) {
             current = links[links.length - 1];
         }
 
@@ -166,7 +193,7 @@
         });
     }
 
-    window.addEventListener("scroll", queueSidebar, { passive: true });
+    onScroll(queueSidebar);
     window.addEventListener("resize", queueSidebar);
     updateSidebar();
 
@@ -202,14 +229,14 @@
        往下滑：.is-scrolled + .is-down（點我看行程、報名遊輪講座）
        電腦版的 CSS 沒有用到這兩個 class，所以電腦版不受影響。 */
     var head = document.querySelector(".brand-head");
-    var lastY = window.scrollY;
+    var lastY = getScrollY();
     var MIN_MOVE = 5; // 移動小於 5px 不切換，免得手指輕微晃動時一直閃
 
     function updateHead() {
         if (!head) return;
-        var y = window.scrollY;
+        var y = getScrollY();
 
-        // 到頂了（iOS 往下拉過頭時 scrollY 會是負的）：恢復原本的樣子
+        // 到頂了（iOS 往下拉過頭時會是負的）：恢復原本的樣子
         if (y <= 0) {
             head.classList.remove("is-scrolled", "is-down");
             lastY = y;
@@ -222,7 +249,7 @@
         lastY = y;
     }
 
-    window.addEventListener("scroll", updateHead, { passive: true });
+    onScroll(updateHead);
     updateHead();
 
     /* ---------- 手機版輪播（.js-carousel） ----------
@@ -324,8 +351,8 @@
                     slideObserver.unobserve(list);
                 });
             },
-            // root 要指定 document：品牌頁在 iframe 裡，不指定的話 rootMargin 不會生效
-            { root: document, rootMargin: "100% 0px" }
+            // root 要指定（手機版是面板、電腦版是 document）：品牌頁在 iframe 裡，不指定的話 rootMargin 不會生效
+            { root: isPanelScroll() ? panel : document, rootMargin: "100% 0px" }
         );
         document.querySelectorAll(SLIDE_LISTS).forEach(function (list) {
             slideObserver.observe(list);

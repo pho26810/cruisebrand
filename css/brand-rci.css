@@ -79,8 +79,8 @@
     .brand--rci .brand-kv-lead {
         left: 50%;
         top: calc(160 / 450 * 100cqw);
-        font-size: calc(17 / 450 * 100cqw);
-        letter-spacing: 0.1em;
+        font-size: calc(18 / 450 * 100cqw);
+        letter-spacing: 0.08em;
     }
 
     .brand--rci .brand-kv-title {
@@ -406,6 +406,12 @@
     .brand--rci .profile {
         aspect-ratio: auto;
     }
+
+    /* 第一行有 16 個字，縮小到整行放得下 */
+    .brand--rci .profile-lead--guest {
+        font-size: calc(24 / 450 * 100cqw);
+        letter-spacing: 0;
+    }
 }
 
 /* ---------- 03 明星設施 ----------
@@ -492,7 +498,7 @@
 @media (max-width: 768px) {
     /* 上下距離改回 brand.css 的手機版（上面電腦版的數字手機版不用）；手機整區是紫粉漸層 */
     .brand--rci .facilities {
-        padding: calc(70 / 450 * 100cqw) 0 calc(55 / 450 * 100cqw);
+        padding: calc(70 / 450 * 100cqw) 0 calc(43 / 450 * 100cqw);
         background:
             radial-gradient(
                 ellipse calc(450 / 450 * 100cqw) calc(400 / 450 * 100cqw) at 100% 0%,
@@ -525,7 +531,7 @@
     }
 
     .brand--rci .facility-desc {
-        max-width: calc(224 / 450 * 100cqw);
+        max-width: calc(248 / 450 * 100cqw);
     }
 
     /* 手機版英文有的會折成兩行，改回 brand.css 的手機版：保留兩行高度，照片才會對齊 */
@@ -579,20 +585,20 @@
 @media (max-width: 768px) {
     /* 上方距離和間距改回 brand.css 的手機版（上面電腦版的數字手機版不用） */
     .brand--rci .dining {
-        padding-top: calc(92 / 450 * 100cqw);
+        padding-top: calc(119 / 450 * 100cqw);
     }
 
     .brand--rci .shops {
-        padding-top: calc(98 / 450 * 100cqw);
+        padding-top: calc(84 / 450 * 100cqw);
     }
 
     .brand--rci .dining-price {
-        padding-top: calc(8 / 450 * 100cqw);
+        padding-top: calc(15 / 450 * 100cqw);
     }
 
     .brand--rci .shop-list {
         gap: calc(47 / 450 * 100cqw);
-        margin-top: calc(46.5 / 450 * 100cqw);
+        margin-top: calc(39 / 450 * 100cqw);
     }
 }
 
@@ -650,7 +656,7 @@
 @media (max-width: 768px) {
     /* 上方距離改回 brand.css 的手機版 */
     .brand--rci .cabins {
-        padding-top: calc(151 / 450 * 100cqw);
+        padding-top: calc(112 / 450 * 100cqw);
     }
 
     /* 手機版照片都沒有圓角：上面第 5 張的規則優先順序比 brand.css 手機版高，這裡改回直角 */
@@ -658,35 +664,34 @@
         border-radius: 0;
     }
 
-    /* 手機版沒有設計稿：大小和電腦版相同，位置照公主頁手機版的比例
-       （比電腦版左移約 33、照片變矮所以往上約 42） */
+    /* 照片和電腦版一樣是 379 寬，手寫英文的位置、大小也和電腦版相同 */
     .brand--rci .cabin-script--ocean {
-        left: calc(60 / 450 * 100cqw);
-        top: calc(189.3 / 450 * 100cqw);
+        left: calc(93 / 450 * 100cqw);
+        top: calc(231 / 450 * 100cqw);
         width: calc(276 / 450 * 100cqw);
     }
 
     .brand--rci .cabin-script--perch {
-        left: calc(105.6 / 450 * 100cqw);
-        top: calc(189.3 / 450 * 100cqw);
+        left: calc(138.6 / 450 * 100cqw);
+        top: calc(231 / 450 * 100cqw);
         width: calc(228 / 450 * 100cqw);
     }
 
     .brand--rci .cabin-script--play {
-        left: calc(52 / 450 * 100cqw);
-        top: calc(190.3 / 450 * 100cqw);
+        left: calc(85 / 450 * 100cqw);
+        top: calc(232 / 450 * 100cqw);
         width: calc(279 / 450 * 100cqw);
     }
 
     .brand--rci .cabin-script--luxury {
-        left: calc(6.6 / 450 * 100cqw);
-        top: calc(182.3 / 450 * 100cqw);
+        left: calc(39.6 / 450 * 100cqw);
+        top: calc(224 / 450 * 100cqw);
         width: calc(351 / 450 * 100cqw);
     }
 
     .brand--rci .cabin-script--tap {
-        left: calc(70 / 450 * 100cqw);
-        top: calc(182.3 / 450 * 100cqw);
+        left: calc(103 / 450 * 100cqw);
+        top: calc(224 / 450 * 100cqw);
         width: calc(262 / 450 * 100cqw);
     }
 }
@@ -748,15 +753,15 @@
 @media (max-width: 768px) {
     /* 上方距離、清單位置改回 brand.css 的手機版；下方留白同公主頁最後一區（同 MSC） */
     .brand--rci .kids {
-        padding-top: calc(147.8 / 450 * 100cqw);
+        padding-top: calc(172 / 450 * 100cqw);
     }
 
     .brand--rci .kids-list {
-        margin-top: calc(67.3 / 450 * 100cqw);
+        margin-top: calc(65 / 450 * 100cqw);
     }
 
     .brand--rci .kids-item--kids .kids-photo {
-        margin-top: calc(32.2 / 450 * 100cqw);
+        margin-top: calc(31 / 450 * 100cqw);
     }
 
     /* 手機版一排左右滑：第 2 張往下推到和第 1 張照片同高 */
@@ -774,6 +779,6 @@
     }
 
     .brand--rci .adults-photos {
-        margin-top: calc(24.1 / 450 * 100cqw);
+        margin-top: calc(32 / 450 * 100cqw);
     }
 }

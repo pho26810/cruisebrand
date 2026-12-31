@@ -57,8 +57,8 @@
     .brand--viking-river .brand-kv-lead {
         left: 50%;
         top: calc(114 / 450 * 100cqw);
-        font-size: calc(17 / 450 * 100cqw);
-        letter-spacing: 0.1em;
+        font-size: calc(18 / 450 * 100cqw);
+        letter-spacing: 0.08em;
     }
 
     .brand--viking-river .brand-kv-title {
@@ -425,7 +425,7 @@
 @media (max-width: 768px) {
     /* 手機版：整區淺米色底、深色字（brand.css 是深藍底白字） */
     .brand--viking-river .facilities {
-        padding: calc(70 / 450 * 100cqw) 0 calc(55 / 450 * 100cqw);
+        padding: calc(70 / 450 * 100cqw) 0 calc(43 / 450 * 100cqw);
         background: #f4ebdf;
     }
 
@@ -485,7 +485,7 @@
 @media (max-width: 768px) {
     /* 上方距離改回 brand.css 的手機版 */
     .brand--viking-river .dining {
-        padding-top: calc(92 / 450 * 100cqw);
+        padding-top: calc(119 / 450 * 100cqw);
     }
 
     .brand--viking-river .dining-list {
@@ -502,7 +502,7 @@
     }
 
     .brand--viking-river .dining-price {
-        padding-top: calc(8 / 450 * 100cqw);
+        padding-top: calc(15 / 450 * 100cqw);
     }
 
     /* 手機一次只看一張，不用和第 1 格對齊，說明直接接在照片下面 */
@@ -555,34 +555,34 @@
 @media (max-width: 768px) {
     /* 上方距離改回 brand.css 的手機版；下方留白各品牌頁統一 126.9 */
     .brand--viking-river .cabins {
-        padding: calc(151 / 450 * 100cqw) 0 calc(126.9 / 450 * 100cqw);
+        padding: calc(112 / 450 * 100cqw) 0 calc(126.9 / 450 * 100cqw);
     }
 
     .brand--viking-river .cabin-list {
         margin-top: calc(11.4 / 450 * 100cqw);
     }
 
-    /* 手機版沒有設計稿：照片寬 342.5（電腦版 379.5），手寫英文的位置、大小都照比例縮小（× 0.9） */
+    /* 手機版沒有設計稿：照片和電腦版一樣是 379 寬，手寫英文的位置、大小也和電腦版相同 */
     .brand--viking-river .cabin-script--river-views {
-        left: calc(103 / 450 * 100cqw);
-        top: calc(205 / 450 * 100cqw);
-        width: calc(227 / 450 * 100cqw);
+        left: calc(113 / 450 * 100cqw);
+        top: calc(231 / 450 * 100cqw);
+        width: calc(252 / 450 * 100cqw);
     }
 
     .brand--viking-river .cabin-script--room-to-choose {
-        left: calc(86 / 450 * 100cqw);
-        top: calc(205 / 450 * 100cqw);
-        width: calc(257 / 450 * 100cqw);
+        left: calc(96 / 450 * 100cqw);
+        top: calc(232 / 450 * 100cqw);
+        width: calc(286 / 450 * 100cqw);
     }
 
     .brand--viking-river .cabin-points {
-        max-width: calc(308 / 450 * 100cqw);
+        max-width: none;
     }
 
     /* 一次只看一張，不用保留兩行高度 */
     .brand--viking-river .cabin-item:nth-child(n + 4):nth-child(-n + 6) .cabin-name {
         max-width: none;
         min-height: 0;
-        margin-top: calc(25.5 / 450 * 100cqw);
+        margin-top: calc(22.7 / 450 * 100cqw);
     }
 }

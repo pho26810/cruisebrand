@@ -57,8 +57,8 @@
     .brand--viking-ocean .brand-kv-lead {
         left: 50%;
         top: calc(180 / 450 * 100cqw);
-        font-size: calc(17 / 450 * 100cqw);
-        letter-spacing: 0.1em;
+        font-size: calc(18 / 450 * 100cqw);
+        letter-spacing: 0.08em;
     }
 
     .brand--viking-ocean .brand-kv-title {
@@ -315,7 +315,7 @@
 @media (max-width: 768px) {
     /* 手機版：整區米色底、深色字（brand.css 是深藍底白字） */
     .brand--viking-ocean .facilities {
-        padding: calc(70 / 450 * 100cqw) 0 calc(55 / 450 * 100cqw);
+        padding: calc(70 / 450 * 100cqw) 0 calc(43 / 450 * 100cqw);
         background: #e1dad1;
     }
 
@@ -365,7 +365,7 @@
 @media (max-width: 768px) {
     /* 上方距離改回 brand.css 的手機版 */
     .brand--viking-ocean .dining {
-        padding-top: calc(92 / 450 * 100cqw);
+        padding-top: calc(119 / 450 * 100cqw);
     }
 
     .brand--viking-ocean .dining-list {
@@ -394,12 +394,12 @@
 @media (max-width: 768px) {
     /* 上方距離、間距改回 brand.css 的手機版 */
     .brand--viking-ocean .shops {
-        padding-top: calc(98 / 450 * 100cqw);
+        padding-top: calc(84 / 450 * 100cqw);
     }
 
     .brand--viking-ocean .shop-list {
         gap: calc(47 / 450 * 100cqw);
-        margin-top: calc(46.5 / 450 * 100cqw);
+        margin-top: calc(39 / 450 * 100cqw);
     }
 
     .brand--viking-ocean .shop-text {
@@ -443,23 +443,23 @@
 @media (max-width: 768px) {
     /* 上方距離改回 brand.css 的手機版；下方留白同 MSC 頁最後一區 */
     .brand--viking-ocean .cabins {
-        padding: calc(151 / 450 * 100cqw) 0 calc(126.9 / 450 * 100cqw);
+        padding: calc(112 / 450 * 100cqw) 0 calc(126.9 / 450 * 100cqw);
     }
 
     .brand--viking-ocean .cabin-list {
         margin-top: calc(11.4 / 450 * 100cqw);
     }
 
-    /* 手機版沒有設計稿：照片寬 342.5（電腦版 379.5），手寫英文的位置、大小都照比例縮小（× 0.9） */
+    /* 手機版沒有設計稿：照片和電腦版一樣是 379 寬，手寫英文的位置、大小也和電腦版相同 */
     .brand--viking-ocean .cabin-script--sea-stillness {
-        left: calc(72 / 450 * 100cqw);
-        top: calc(210 / 450 * 100cqw);
-        width: calc(260 / 450 * 100cqw);
+        left: calc(79.5 / 450 * 100cqw);
+        top: calc(233 / 450 * 100cqw);
+        width: calc(289 / 450 * 100cqw);
     }
 
     .brand--viking-ocean .cabin-script--comfortable-space {
-        left: calc(61 / 450 * 100cqw);
-        top: calc(210 / 450 * 100cqw);
-        width: calc(289 / 450 * 100cqw);
+        left: calc(67.5 / 450 * 100cqw);
+        top: calc(233 / 450 * 100cqw);
+        width: calc(321 / 450 * 100cqw);
     }
 }
